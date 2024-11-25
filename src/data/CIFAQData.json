@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What is compound interest?",
+    "answer": "Compound interest is the interest you earn on both your initial investment (called the principal) and the interest that has already been added to it. Over time, this creates a \"snowball effect,\" where your money grows faster as it compounds.\n\nFor example if you deposit $1,000 into a savings account earning 5% interest per year:\n- After the first year, you will earn $50 in accrued interest and will have $1,050.\n- In the second year, you'll earn 5% on $1,050 thereby earning $52.50 in accrued interest giving you $1,102.50.\n\nThis compounding effect continues, meaning the longer you leave your money invested, the more it will grow."
+  },
+  {
+    "question": "What are the benefits of using a compound interest calculator?",
+    "answer": "A compound interest calculator helps you:\n\n- See how your savings or investments will grow over time.\n- Understand how small, regular contributions can lead to significant growth.\n- Make better financial decisions by showing the impact of interest rates and investment periods.\n\nLet's say you’re saving for a home deposit, the calculator can show you how much your savings will grow if you add $500 a month into a high-interest savings account over 5 years."
+  },
+  {
+    "question": "Who should use the compound interest calculator?",
+    "answer": "Anyone.\n\n- Young adults starting to invest: Learn how small investments grow over time.\n- Homebuyers: See how savings for a deposit can grow faster with compounding.\n- Retirees: Understand how superannuation and other retirement savings will grow.\n- Students: Learn the basics of how money can grow over time.\n- Business owners: Understand how compounding works for business investments.\n\nThe list goes on."
+  },
+  {
+    "question": "What are ways that I can earn compound interest?",
+    "answer": "You can earn compound interest through:\n\n- Savings accounts: Grow your savings quickly using your savings interest.\n- Share Market: Invest your money in shares or ETFs, which grow over time.\n- Superannuation: Your retirement fund grows through investments and compounding.\n- Rental property income: Reinvesting rental income can grow your property portfolio.\n- Bonds and Term Deposits: Fixed deposits or government bonds with reinvested interest."
+  },
+  {
+    "question": "What is inflation and how does it affect my investments?",
+    "answer": "Inflation is the increase in the price of goods and services over time, which reduces the value of money. Inflation typically averages around 3-4% per year.\n\nFor example, if a cup of coffee costs $4 today, in 10 years it might cost $5 due to inflation. If your investments grow at 5% annually but inflation is 3%, your real growth is only 2%. This is why earning a higher interest rate than inflation is important for growing wealth."
+  },
+  {
+    "question": "Why does the calculator use average interest rate?",
+    "answer": "Interest rates can vary over time, especially in investments like the stock market or property. The calculator uses an average rate to give a realistic estimate of how your money might grow.\n\nThe share market returns might average 7% annually over a decade, but some years may have higher or lower returns. Using an average helps smooth out these fluctuations for long-term planning."
+  },
+  {
+    "question": "How is compound interest calculated?",
+    "answer": "Compound interest is calculated using this formula:\n\nA = P (1 + r/n)^(n*t)\n\nWhere:\n\n- A = Total amount after interest\n- P = Principal (initial amount)\n- r = Annual interest rate (in decimal form)\n- n = Number of compounding periods per year\n- t = Number of years\n\nIf you invest $5,000 in a savings account at 6% interest, compounded monthly for 2 years:\nP = $5,000, r = 0.06, n = 12, t = 2\nA = 5,000 × (1 + 0.06/12)^(12×2) = $5,632.98\n\nAfter 2 years, you’d have $5,632.98, earning $632.98 in interest."
+  }
+]
