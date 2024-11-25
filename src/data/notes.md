@@ -19,7 +19,7 @@ Add page footer (need to think what this could be)
 
 <!-- Manage when year input not provided or 0 -->
 
-Add code to Github and create working pipeline + dev and prod environments
+<!-- Add code to Github and create working pipeline + dev and prod environments -->
 
 Possible value statements:
 
