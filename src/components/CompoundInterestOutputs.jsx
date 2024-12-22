@@ -8,35 +8,25 @@ import CalcTable from "./CalcTable";
 import CalcToggle from "./CalcToggle";
 import CalcStackedChart from "./CalcStackedChart";
 
-function CompoundInterestOutputs({ compoundInterestYears }) {
+function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   const graphData = convertToStackedChartFormat(compoundInterestYears);
   const labels = graphData[0];
   const datasets = graphData[1];
   const colors = ["#451e70", "#008080", "#F5B041"];
 
-  const total_amount =
-    "$" + compoundInterestYears["totalAmount"].toLocaleString();
+  const total_amount = compoundInterestYears["totalAmount"];
   const initial_investment =
-    "$" +
-    compoundInterestYears["yearlyData"]
-      .at(-1)
-      ["initialInvestment"].toLocaleString();
+    compoundInterestYears["yearlyData"].at(-1)["initialInvestment"];
   const total_deposits =
-    "$" +
-    compoundInterestYears["yearlyData"]
-      .at(-1)
-      ["totalDeposits"].toLocaleString();
+    compoundInterestYears["yearlyData"].at(-1)["totalDeposits"];
   const total_interest =
-    "$" +
-    compoundInterestYears["yearlyData"]
-      .at(-1)
-      ["interestAccrued"].toLocaleString();
+    compoundInterestYears["yearlyData"].at(-1)["interestAccrued"];
 
   var calc_stat_color = "#451e70";
 
   return (
     <div className="results-container">
-      <div className="metrics-container">
+      <div className="metrics-container" ref={calculateRef}>
         <CalcStat
           label="Investment Value:"
           text={total_amount}

@@ -6,22 +6,21 @@ import {
 import CalcTable from "./CalcTable";
 import { FaDownload } from "react-icons/fa"; // FontAwesome Download Icon
 
-function CompoundInterestTableDisplay({ compoundInterestYears }) {
+function TableDisplay({ data, convertingFunction, title, fileName }) {
   const [showTooltip, setShowTooltip] = useState(false);
 
-  const tableData = convertToTableFormat(compoundInterestYears);
+  const tableData = convertingFunction(data);
   const headers = tableData[0];
   const rows = tableData[1];
-  console.log(rows);
 
   const handleDownloadCSV = () => {
-    downloadTableAsCSV(headers, rows, "compound_interest_breakdown.csv");
+    downloadTableAsCSV(headers, rows, fileName);
   };
 
   return (
     <div className="table-display">
       <div className="table-display-header">
-        <h1 className="table-display-heading">Yearly Investment Breakdown</h1>
+        <h1 className="table-display-heading">{title}</h1>
         <div
           className="download-button-container"
           onMouseEnter={() => setShowTooltip(true)}
@@ -44,4 +43,4 @@ function CompoundInterestTableDisplay({ compoundInterestYears }) {
   );
 }
 
-export default CompoundInterestTableDisplay;
+export default TableDisplay;

@@ -1,71 +1,66 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import CompoundInterestInputs from "./CompoundInterestInputs";
 import CompoundInterestOutputs from "./CompoundInterestOutputs";
 import CalcHeader from "./CalcHeader";
-import CompoundInterestTableDisplay from "./CompoundInterestTableDisplay";
+import TableDisplay from "./TableDisplay";
 import FAQSection from "./FAQSection";
 import PageTitle from "./PageTitle";
+import { convertToTableFormat } from "../scripts/compoundInterest";
+import CIFAQData from "../data/CIFAQData.json";
+import CalculatorGrid from "./CalculatorGrid";
+import {
+  defaultCompoundInterestYears,
+  links,
+  moneyGrowth,
+  homeLoan,
+  homeGrowth,
+} from "../data/initialData";
 
 function CompoundInterestDisplay() {
-  const defaultCompoundInterestYears = {
-    totalAmount: 14176.25,
-    yearlyData: [
-      {
-        year: 1,
-        totalAmount: 10722.9,
-        initialInvestment: 10000,
-        interestAccrued: 722.9,
-        totalDeposits: 0,
-      },
-      {
-        year: 2,
-        totalAmount: 11498.06,
-        initialInvestment: 10000,
-        interestAccrued: 1498.06,
-        totalDeposits: 0,
-      },
-      {
-        year: 3,
-        totalAmount: 12329.26,
-        initialInvestment: 10000,
-        interestAccrued: 2329.26,
-        totalDeposits: 0,
-      },
-      {
-        year: 4,
-        totalAmount: 13220.54,
-        initialInvestment: 10000,
-        interestAccrued: 3220.54,
-        totalDeposits: 0,
-      },
-      {
-        year: 5,
-        totalAmount: 14176.25,
-        initialInvestment: 10000,
-        interestAccrued: 4176.25,
-        totalDeposits: 0,
-      },
-    ],
-  };
+  const calculateRef = useRef(null);
   const [compoundInterestYears, setCompoundInterestYears] = useState(
     defaultCompoundInterestYears
   );
 
+  const scrollToResults = () => {
+    if (calculateRef.current) {
+      calculateRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const calculators = [homeGrowth, homeLoan, moneyGrowth];
+
   return (
-    <div className="compound-interest-main">
-      <PageTitle />
-      <div className="compound-interest-display">
-        <CompoundInterestInputs
-          setCompoundInterestYears={setCompoundInterestYears}
+    <div>
+      <CalcHeader links={links} />
+      <div className="compound-interest-main">
+        <PageTitle
+          title="Compound Interest Calculator"
+          subtitle="Small steps today, big returns tomorrow. Discover the potential of
+        compounding made simple."
         />
-        <CompoundInterestOutputs
-          compoundInterestYears={compoundInterestYears}
+        <div className="compound-interest-display">
+          <CompoundInterestInputs
+            setCompoundInterestYears={setCompoundInterestYears}
+            scrollToResults={scrollToResults}
+          />
+
+          <CompoundInterestOutputs
+            compoundInterestYears={compoundInterestYears}
+            calculateRef={calculateRef}
+          />
+        </div>
+
+        <TableDisplay
+          data={compoundInterestYears}
+          convertingFunction={convertToTableFormat}
+          title="Yearly Investment Breakdown"
+          fileName="compound_interest_breakdown.csv"
         />
+
+        <FAQSection data={CIFAQData} />
+        <CalculatorGrid calculators={calculators} />
       </div>
-      <CompoundInterestTableDisplay
-        compoundInterestYears={compoundInterestYears}
-      />
-      <FAQSection />
     </div>
   );
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "question": "How is Net Profit Calculated?",
+    "answer": "Net profit at any given year is calculated as follows:\n\nNet Profit = Current Property Price + Annual Rental Income - Remaining Debt - Principal paid (including deposit) - Total Cost\n\n Annual rental income and rent paid by you are both 0 for owner occupied properties."
+  },
+  {
+    "question": "What does the Property Growth Calculator aim to do?",
+    "answer": "The Property Growth Calculator helps you understand how your property's value might grow over time while factoring in costs like mortgage repayments and ongoing expenses.\n\nIt shows you:\n- How much equity you are building in the property.\n- The impact of interest rates and property appreciation.\n- The effect of different repayment strategies on your loan term and total costs.\n\nThis allows you to make informed decisions, compare scenarios, and plan better for your financial future."
+  },
+  {
+    "question": "What does having Equity in the Property mean?",
+    "answer": "Equity is the portion of your property that you own outright.\n\nIt is calculated as:\n\nProperty Value - Outstanding Loan Amount = Equity\n\nFor example, if your property is worth $500,000 and you still owe $350,000 on your mortgage, your equity is $150,000.\n\nAs you repay your loan and your property appreciates, your equity grows. Equity can be used to refinance or invest in other properties."
+  },
+  {
+    "question": "Why does the calculator use the same rate of property appreciation for each year?",
+    "answer": "The calculator assumes a steady appreciation rate to provide a clear and simple estimate of your property's growth.\n\nIn reality, property values may fluctuate due to market conditions, location, or economic changes. Using an average rate helps you plan for the long term without getting distracted by short-term changes."
+  },
+  {
+    "question": "How does paying more than the Minimum Monthly Mortgage affect my Property Investment?",
+    "answer": "Paying more than the minimum mortgage repayment reduces the loan principal faster.\n\nThis has two major benefits:\n\n1. Shorter loan term: You pay off the loan sooner, saving years of repayments.\n2. Less interest paid: By reducing the principal faster, you pay less interest over the life of the loan.\n\nFor example, on a $400,000 loan at 5% interest over 30 years, paying an extra $200 per month could save you over $70,000 in interest and shorten the loan term by 5-6 years."
+  },
+  {
+    "question": "How can changing the Repayment Frequency affect my Property Investment?",
+    "answer": "Changing the repayment frequency to weekly or fortnightly instead of monthly can help reduce the total interest you pay and shorten your loan term.\n\nThis works because there are 52 weeks or 26 fortnights in a year, meaning you make extra repayments compared to monthly (12 payments). These extra payments reduce your loan balance faster.\n\nFor example:\n- Monthly repayment: $2,000 × 12 = $24,000 per year\n- Fortnightly repayment: $1,000 × 26 = $26,000 per year\n\nThe additional $2,000 paid reduces the principal and saves you interest over time."
+  }
+]

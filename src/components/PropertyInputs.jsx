@@ -1,0 +1,337 @@
+import React, { useEffect, useState, useRef } from "react";
+import CalcInput from "./CalcInput";
+import CalcDropDownMenu from "./CalcDropDownMenu";
+import CalcButton from "./CalcButton";
+import "../index.css";
+import { calculatePropertyGrowth } from "../scripts/propertyCalculations";
+
+function PropertyInputs({ setPropertyData, scrollToResults }) {
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
+
+  const [propertyPurchaseReason, setPropertyPurchaseReason] =
+    useState("Investment");
+  const [propertyType, setPropertyType] = useState("House");
+  const [propertyPrice, setPropertyPrice] = useState(500000);
+  const [deposit, setDeposit] = useState(50000);
+  const [interestRate, setInterestRate] = useState(6.34);
+  const [repaymentFrequency, setRepaymentFrequency] = useState("Monthly");
+  const [loanTerm, setLoanTerm] = useState("30");
+  const [propertyAppreciation, setPropertyAppreciation] = useState(7);
+  const [rentalIncome, setRentalIncome] = useState(550);
+  const [repaymentType, setRepaymentType] = useState("Principal and Interest");
+  const [rentPaid, setRentPaid] = useState(350);
+  const [inflation, setInflation] = useState("Yes");
+
+  const [stampDuty, setStampDuty] = useState("");
+  const [lmi, setlmi] = useState("");
+  const [solicitorFees, setSolicitorFees] = useState("");
+  const [landTax, setLandTax] = useState("");
+  const [quarterlyRates, setQuarterlyRates] = useState("");
+  const [quarterlyStrata, setQuarterlyStrata] = useState("");
+  const [propertyMaintenanceFees, setPropertyMaintenanceFees] = useState("");
+  const [propertyManagerFees, setPropertyManagerFees] = useState("");
+  const [homeInsurance, setHomeInsurance] = useState("");
+
+  const [onlyInvestment, setOnlyInvestment] = useState(false);
+  const [noPayStrata, setNoPayStrata] = useState(false);
+
+  useEffect(() => {
+    if (propertyPurchaseReason == "Owner Occupied") {
+      setOnlyInvestment(true);
+      setRentalIncome("");
+      setRentPaid("");
+      setLandTax("");
+      setPropertyManagerFees("");
+    } else {
+      setOnlyInvestment(false);
+    }
+    if (propertyType == "House") {
+      setNoPayStrata(true);
+      setQuarterlyStrata("");
+    } else {
+      setNoPayStrata(false);
+    }
+    console.log({
+      rentalIncome,
+      rentPaid,
+      propertyType,
+      propertyPurchaseReason,
+    });
+  }, [propertyPurchaseReason, propertyType]);
+
+  const property_purchase_reason_items = ["Owner Occupied", "Investment"];
+  const property_type_items = ["Apartment/Unit", "Townhouse", "House"];
+  const repayment_frequncy_items = ["Weekly", "Fortnightly", "Monthly"];
+  const repayment_types = [
+    "1 year Interest only",
+    "2 year Interest only",
+    "3 year Interest only",
+    "Principal and Interest",
+  ];
+  const inflation_values = ["Yes", "No"];
+  const inputWidth = "180px";
+  const dropdownWidth = "215px";
+
+  const processPropertyData = () => {
+    const data = {
+      propertyPurchaseReason: propertyPurchaseReason,
+      propertyType: propertyType,
+      propertyPrice: Number(propertyPrice),
+      deposit: Number(deposit),
+      borrowedAmount: Number(propertyPrice) - Number(deposit),
+      interestRate: Number(interestRate),
+      repaymentType: repaymentType,
+      repaymentFrequency: repaymentFrequency,
+      loanTerm: Number(loanTerm),
+      propertyAppreciation: Number(propertyAppreciation),
+      rentalIncome: Number(rentalIncome),
+      rentPaid: Number(rentPaid),
+      inflation: inflation,
+      stampDuty: Number(stampDuty),
+      lmi: Number(lmi),
+      solicitorFees: Number(solicitorFees),
+      landTax: Number(landTax),
+      quarterlyRates: Number(quarterlyRates),
+      quarterlyStrata: Number(quarterlyStrata),
+      propertyMaintenaceFees: Number(propertyMaintenanceFees),
+      propertyManagerFees: Number(propertyManagerFees),
+      homeInsurance: Number(homeInsurance),
+    };
+
+    let propertyData = {
+      propertyInputData: data,
+      propertyGrowthData: calculatePropertyGrowth(data),
+    };
+
+    setPropertyData(propertyData);
+    if (scrollToResults) {
+      scrollToResults();
+    }
+  };
+  return (
+    <div className="property-input-section">
+      <h2 className="property-input-title">Property Details</h2>
+      <div className="property-inputs">
+        <div className="standard-input-section">
+          <div className="input-grid">
+            <CalcDropDownMenu
+              dropdownWidth={dropdownWidth}
+              dropdownLabel="Property Purchase Reason:"
+              dropdownValue={propertyPurchaseReason}
+              dropdownChange={(e) => setPropertyPurchaseReason(e.target.value)}
+              items={property_purchase_reason_items}
+            />
+            <CalcDropDownMenu
+              dropdownWidth={dropdownWidth}
+              dropdownLabel="Property Type:"
+              dropdownValue={propertyType}
+              dropdownChange={(e) => setPropertyType(e.target.value)}
+              items={property_type_items}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Property Price:"
+              icon="$"
+              position="left"
+              value={propertyPrice}
+              onChange={setPropertyPrice}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Deposit:"
+              icon="$"
+              position="left"
+              value={deposit}
+              onChange={setDeposit}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Interest Rate on Loan:"
+              icon="%"
+              position="right"
+              value={interestRate}
+              onChange={setInterestRate}
+            />
+            <CalcDropDownMenu
+              dropdownWidth={dropdownWidth}
+              dropdownLabel="Repayment Type:"
+              dropdownValue={repaymentType}
+              dropdownChange={(e) => setRepaymentType(e.target.value)}
+              items={repayment_types}
+            />
+            <CalcDropDownMenu
+              dropdownWidth={dropdownWidth}
+              dropdownLabel="Repayment Frequency:"
+              dropdownValue={repaymentFrequency}
+              dropdownChange={(e) => setRepaymentFrequency(e.target.value)}
+              items={repayment_frequncy_items}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Loan Term:"
+              labelFaded="(Up to 30 years)"
+              icon="Years"
+              position="right"
+              value={loanTerm}
+              onChange={setLoanTerm}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Annual rate of Property Appreciation:"
+              icon="%"
+              position="right"
+              value={propertyAppreciation}
+              onChange={setPropertyAppreciation}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Weekly Rental Income:"
+              labelFaded="(Optional)"
+              icon="$"
+              position="left"
+              value={rentalIncome}
+              onChange={setRentalIncome}
+              isDisabled={onlyInvestment}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Weekly Rent Paid by You:"
+              labelFaded="(Optional)"
+              icon="$"
+              position="left"
+              value={rentPaid}
+              onChange={setRentPaid}
+              isDisabled={onlyInvestment}
+            />
+            <CalcDropDownMenu
+              dropdownWidth={dropdownWidth}
+              dropdownLabel="Account for Inflation:"
+              dropdownValue={inflation}
+              dropdownChange={(e) => setInflation(e.target.value)}
+              items={inflation_values}
+            />
+          </div>
+          {/* Calculate Button */}
+          <div
+            className={`calculate-button-container ${
+              isAdvancedOpen ? "hidden" : ""
+            }`}
+          >
+            <CalcButton
+              color="#461e70"
+              text="Calculate"
+              width="120px"
+              onClick={processPropertyData}
+            />
+          </div>
+        </div>
+        {/* Advanced Section Toggle */}
+        <h3
+          className="advanced-toggle"
+          onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
+        >
+          Advanced Details (Optional)
+          <span className={`toggle-arrow ${isAdvancedOpen ? "open" : ""}`}>
+            ▼
+          </span>
+        </h3>
+        {/* Advanced Input Section */}
+        <div
+          className={`advanced-input-section ${isAdvancedOpen ? "open" : ""}`}
+        >
+          <h3>
+            Fill in as many fields as you can. The more you fill, the more
+            accurate the estimate.
+          </h3>
+          <div className="advanced-input-grid">
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Stamp Duty:"
+              icon="$"
+              position="left"
+              value={stampDuty}
+              onChange={setStampDuty}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Lenders Mortgage Insurance:"
+              icon="$"
+              position="left"
+              value={lmi}
+              onChange={setlmi}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Solicitor Fees:"
+              icon="$"
+              position="left"
+              value={solicitorFees}
+              onChange={setSolicitorFees}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Land Tax:"
+              icon="$"
+              position="left"
+              value={landTax}
+              onChange={setLandTax}
+              isDisabled={onlyInvestment}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Quarterly Rates:"
+              icon="$"
+              position="left"
+              value={quarterlyRates}
+              onChange={setQuarterlyRates}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Quarterly Strata:"
+              icon="$"
+              position="left"
+              value={quarterlyStrata}
+              onChange={setQuarterlyStrata}
+              isDisabled={noPayStrata}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Annual Property Maintenance Fees:"
+              icon="$"
+              position="left"
+              value={propertyMaintenanceFees}
+              onChange={setPropertyMaintenanceFees}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Monthly Property Manager Fees:"
+              icon="$"
+              position="left"
+              value={propertyManagerFees}
+              onChange={setPropertyManagerFees}
+              isDisabled={onlyInvestment}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Annual Home Insurance:"
+              icon="$"
+              position="left"
+              value={homeInsurance}
+              onChange={setHomeInsurance}
+            />
+          </div>
+          <div className="calculate-button-container">
+            <CalcButton
+              color="#461e70"
+              text="Calculate"
+              width="120px"
+              onClick={processPropertyData}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default PropertyInputs;

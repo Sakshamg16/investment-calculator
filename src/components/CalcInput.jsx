@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "../index.css";
 
 function CalcInput({
@@ -10,10 +10,33 @@ function CalcInput({
   value,
   onChange,
   errorMessage,
+  isDisabled = false,
 }) {
-  // Handle key down to prevent invalid characters from being typed
+  const [displayValue, setDisplayValue] = useState("");
+
+  // Format number with commas
+  const formatNumberWithCommas = (number) => {
+    if (!number) return ""; // Return empty string for empty input
+    return Number(number).toLocaleString(); // Format with commas
+  };
+
+  // Synchronize displayValue with the value prop
+  useEffect(() => {
+    setDisplayValue(formatNumberWithCommas(value));
+  }, [value]);
+
+  const handleInputChange = (e) => {
+    if (isDisabled) return; // Prevent input changes if disabled
+    const rawInput = e.target.value.replace(/,/g, ""); // Remove commas
+    if (/^\d*\.?\d*$/.test(rawInput)) {
+      setDisplayValue(formatNumberWithCommas(rawInput)); // Update displayValue with commas
+      onChange(rawInput); // Pass raw value without commas to parent
+    }
+  };
+
   const handleKeyDown = (e) => {
-    // Allow only numbers and a single decimal point
+    if (isDisabled) return; // Prevent all key inputs if disabled
+
     const char = e.key;
     if (
       !/^\d$/.test(char) && // Allow digits (0-9)
@@ -31,16 +54,6 @@ function CalcInput({
     }
   };
 
-  // Validate input on change and pass valid values to the parent component
-  const handleInputChange = (e) => {
-    const inputValue = e.target.value;
-
-    // Validate to ensure it's a positive number or a decimal
-    if (/^\d*\.?\d*$/.test(inputValue)) {
-      onChange(inputValue); // Directly pass inputValue instead of e
-    }
-  };
-
   return (
     <div className="input-container">
       <label htmlFor="inputField" className="input-label">
@@ -55,12 +68,17 @@ function CalcInput({
         <input
           type="text"
           id="inputField"
-          className="input-element"
-          style={{ width: inputWidth }}
-          value={value}
-          onChange={handleInputChange} // Uses local handler to validate
-          onKeyDown={handleKeyDown} // Restrict typing to positive numbers
+          className={`input-element ${isDisabled ? "input-disabled" : ""}`}
+          style={{
+            width: inputWidth,
+            backgroundColor: isDisabled ? "#e0e0e0" : "white", // Grey if disabled
+            cursor: isDisabled ? "not-allowed" : "text",
+          }}
+          value={displayValue} // Display the formatted value with commas
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
           inputMode="decimal" // Show number keyboard on mobile devices
+          disabled={isDisabled}
         />
         {position === "right" && <span className="input-icon">{icon}</span>}
       </div>

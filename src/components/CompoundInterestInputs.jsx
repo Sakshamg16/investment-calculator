@@ -5,7 +5,7 @@ import InlineInputAndDropdown from "./InlineInputAndDropdown";
 import CalcButton from "./CalcButton";
 import { calculateCI, convertToTableFormat } from "../scripts/compoundInterest";
 
-function CompoundInterestInputs({ setCompoundInterestYears }) {
+function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   const [initialInvestment, setInitialInvestment] = useState("10000");
   const [interestRate, setInterestRate] = useState("7");
   const [interestRateFrequency, setInterestRateFrequency] = useState("Yearly");
@@ -48,8 +48,9 @@ function CompoundInterestInputs({ setCompoundInterestYears }) {
 
     var compoundInterestYears = calculateCI(data);
     setCompoundInterestYears(compoundInterestYears);
-    // console.log(convertToTableFormat(compoundInterestYears));
-    console.log(compoundInterestYears);
+    if (scrollToResults) {
+      scrollToResults();
+    }
   };
   return (
     <div className="compound-interest-inputs">
