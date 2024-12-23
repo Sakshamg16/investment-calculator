@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets";
 import "../index.css";
 
@@ -10,10 +9,8 @@ function CalculatorContainer({
   navigateTo,
   bgColor,
 }) {
-  const navigate = useNavigate();
-
   const handleClick = () => {
-    navigate(navigateTo); // Navigate to the provided route
+    window.open(navigateTo, "_blank"); // Open the route in a new tab
   };
 
   return (

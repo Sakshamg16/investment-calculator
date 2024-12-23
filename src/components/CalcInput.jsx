@@ -14,42 +14,45 @@ function CalcInput({
 }) {
   const [displayValue, setDisplayValue] = useState("");
 
-  // Format number with commas
   const formatNumberWithCommas = (number) => {
-    if (!number) return ""; // Return empty string for empty input
-    return Number(number).toLocaleString(); // Format with commas
+    if (number === "") return "";
+    const numberStr = number.toString(); // Ensure it's a string
+    const parts = numberStr.split(".");
+    parts[0] = Number(parts[0]).toLocaleString(); // Format integer part with commas
+    return parts.length > 1 ? parts.join(".") : parts[0]; // Rejoin with decimal if present
   };
 
-  // Synchronize displayValue with the value prop
   useEffect(() => {
     setDisplayValue(formatNumberWithCommas(value));
   }, [value]);
 
   const handleInputChange = (e) => {
-    if (isDisabled) return; // Prevent input changes if disabled
-    const rawInput = e.target.value.replace(/,/g, ""); // Remove commas
+    if (isDisabled) return;
+    const rawInput = e.target.value.replace(/,/g, "");
     if (/^\d*\.?\d*$/.test(rawInput)) {
-      setDisplayValue(formatNumberWithCommas(rawInput)); // Update displayValue with commas
-      onChange(rawInput); // Pass raw value without commas to parent
+      setDisplayValue(formatNumberWithCommas(rawInput));
+      onChange(rawInput);
     }
   };
 
   const handleKeyDown = (e) => {
-    if (isDisabled) return; // Prevent all key inputs if disabled
+    if (isDisabled) return;
 
     const char = e.key;
-    if (
-      !/^\d$/.test(char) && // Allow digits (0-9)
-      char !== "." && // Allow a decimal point
-      char !== "Backspace" && // Allow backspace for deleting
-      char !== "ArrowLeft" && // Allow left arrow for navigation
-      char !== "ArrowRight" // Allow right arrow for navigation
-    ) {
+    const allowedKeys = [
+      "Backspace",
+      "ArrowLeft",
+      "ArrowRight",
+      "Tab",
+      "Delete",
+    ];
+    const isDigit = /^[0-9]$/.test(char);
+
+    if (!isDigit && char !== "." && !allowedKeys.includes(char)) {
       e.preventDefault();
     }
 
-    // Prevent multiple decimal points
-    if (char === "." && value.includes(".")) {
+    if (char === "." && displayValue.includes(".")) {
       e.preventDefault();
     }
   };
@@ -71,13 +74,13 @@ function CalcInput({
           className={`input-element ${isDisabled ? "input-disabled" : ""}`}
           style={{
             width: inputWidth,
-            backgroundColor: isDisabled ? "#e0e0e0" : "white", // Grey if disabled
+            backgroundColor: isDisabled ? "#e0e0e0" : "white",
             cursor: isDisabled ? "not-allowed" : "text",
           }}
-          value={displayValue} // Display the formatted value with commas
+          value={displayValue}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          inputMode="decimal" // Show number keyboard on mobile devices
+          inputMode="decimal"
           disabled={isDisabled}
         />
         {position === "right" && <span className="input-icon">{icon}</span>}

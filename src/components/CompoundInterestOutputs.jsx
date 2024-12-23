@@ -59,7 +59,7 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
         colors={colors}
         x_title="Years"
         y_title="Investment Value"
-        height="20rem"
+        height="21rem"
       />
     </div>
   );

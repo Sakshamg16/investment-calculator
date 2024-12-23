@@ -104,6 +104,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
     };
 
     setPropertyData(propertyData);
+    setIsAdvancedOpen(false);
     if (scrollToResults) {
       scrollToResults();
     }
@@ -135,6 +136,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               position="left"
               value={propertyPrice}
               onChange={setPropertyPrice}
+              errorMessage={!propertyPrice && "Please input the Property Price"}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -143,6 +145,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               position="left"
               value={deposit}
               onChange={setDeposit}
+              errorMessage={!deposit && "Please input the deposit"}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -151,6 +154,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               position="right"
               value={interestRate}
               onChange={setInterestRate}
+              errorMessage={!interestRate && "Please input the interest rate"}
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
@@ -174,6 +178,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               position="right"
               value={loanTerm}
               onChange={setLoanTerm}
+              errorMessage={!loanTerm && "Please input the Loan Term"}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -182,6 +187,10 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               position="right"
               value={propertyAppreciation}
               onChange={setPropertyAppreciation}
+              errorMessage={
+                !propertyAppreciation &&
+                "Please input rate of Property Appreciation"
+              }
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -222,6 +231,13 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               text="Calculate"
               width="120px"
               onClick={processPropertyData}
+              disabled={
+                !propertyPrice ||
+                !deposit ||
+                !interestRate ||
+                !loanTerm ||
+                !propertyAppreciation
+              }
             />
           </div>
         </div>
@@ -326,6 +342,13 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               text="Calculate"
               width="120px"
               onClick={processPropertyData}
+              disabled={
+                !propertyPrice ||
+                !deposit ||
+                !interestRate ||
+                !loanTerm ||
+                !propertyAppreciation
+              }
             />
           </div>
         </div>

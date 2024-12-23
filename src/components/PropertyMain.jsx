@@ -99,7 +99,6 @@ function PropertyMain() {
           <CalcSlider
             startRange={1}
             endRange={Number(loanTermTaken)}
-            sliderLength="650px"
             sliderColor="#451e70"
             title="Investment Timeframe (Years)"
             onChangeFunction={handleTimeframeChange}
@@ -107,7 +106,6 @@ function PropertyMain() {
           <CalcSlider
             startRange={Number(minRepayment)}
             endRange={Number(maxRepayment)}
-            sliderLength="650px"
             sliderColor="#451e70"
             title="Monthly Mortgage Repayment (starting at min)"
             onChangeFunction={handleRepaymentChange}
@@ -134,17 +132,19 @@ function PropertyMain() {
             title="Principal vs Interest paid over the Years"
           />
         </div>
-        <div className="cashflow-property-graph">
-          <CalcLineChart
-            data={cashflowData}
-            xTitle="Years"
-            yTitle="Value ($)"
-            colors={cashflowColors}
-            labels={cashflowLabels}
-            height="700px"
-            title="Yearly Cashflow"
-          />
-        </div>
+        {propertyInputData["propertyPurchaseReason"] == "Investment" && (
+          <div className="cashflow-property-graph">
+            <CalcLineChart
+              data={cashflowData}
+              xTitle="Years"
+              yTitle="Value ($)"
+              colors={cashflowColors}
+              labels={cashflowLabels}
+              height="700px"
+              title="Yearly Cashflow"
+            />
+          </div>
+        )}
         <div className="property-table">
           <TableDisplay
             convertingFunction={convertToPropertyTable}

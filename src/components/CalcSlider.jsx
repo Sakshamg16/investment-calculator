@@ -19,7 +19,7 @@ function CalcSlider({
   };
 
   return (
-    <div className="slider-container" style={{ width: sliderLength }}>
+    <div className="slider-container">
       {/* Slider Title */}
       <p className="slider-title">{title}</p>
 

@@ -1,15 +1,15 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import CompoundInterestDisplay from "./components/CompoundInterestDisplay";
-import CalcHeader from "./components/CalcHeader";
 import PropertyMain from "./components/PropertyMain";
+import ScrollToTop from "./components/ScrollToTop";
 
 import "./index.css";
-/* <CalcHeader link1="Home" link2="FAQ" */
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<PropertyMain />} />
         <Route
