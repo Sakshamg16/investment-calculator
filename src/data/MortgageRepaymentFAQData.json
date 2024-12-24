@@ -1,0 +1,26 @@
+[
+  {
+    "question": "How does paying more than the minimum monthly mortgage affect my property investment?",
+    "answer": "Paying more than the minimum mortgage repayment reduces the loan principal faster.\n\nThis has two major benefits:\n\n1. Shorter loan term: You pay off the loan sooner, saving years of repayments.\n2. Less interest paid: By reducing the principal faster, you pay less interest over the life of the loan.\n\nFor example, on a $400,000 loan at 5% interest over 30 years, paying an extra $200 per month could save you over $70,000 in interest and shorten the loan term by 5-6 years."
+  },
+  {
+    "question": "How can changing the repayment frequency affect my property investment?",
+    "answer": "Changing the repayment frequency to weekly or fortnightly instead of monthly can help reduce the total interest you pay and shorten your loan term.\n\nThis works because there are 52 weeks or 26 fortnights in a year, meaning you make extra repayments compared to monthly (12 payments). These extra payments reduce your loan balance faster.\n\nFor example:\n- Monthly repayment: $2,000 × 12 = $24,000 per year\n- Fortnightly repayment: $1,000 × 26 = $26,000 per year\n\nThe additional $2,000 paid reduces the principal and saves you interest over time."
+  },
+  {
+    "question": "What are interest-only payments?",
+    "answer": "Interest-only payments mean you only pay the interest on your loan for a set period (e.g., 1-5 years), without reducing the loan principal.\n\nDuring this time, your repayments are lower because you're not paying off the borrowed amount (principal). However, after the interest-only period ends, your repayments will increase as you start paying off both the principal and interest.This calculator provides you with the net monthly minimum mortgage repayment though thus it is the net mortgage repayment you pay across the entire loan term accounting for the lower repayment during interest-only periods and higher repayments after the interest-only period."
+  },
+  {
+    "question": "Why does the calculator assume a fixed interest rate?",
+    "answer": "The calculator assumes a fixed interest rate to provide a simple and consistent estimate of your repayments and loan costs over time.\n\nIn reality, interest rates can change, especially with variable-rate loans. A fixed rate helps you see a clear scenario without worrying about fluctuations, making it easier to plan your finances."
+  },
+  {
+    "question": "What is the difference between fixed vs variable rate mortgage?",
+    "answer": "A fixed-rate mortgage has an interest rate that stays the same for a set period (e.g., 1-5 years), meaning your repayments are consistent. This provides stability and makes budgeting easier.\n\nA variable-rate mortgage has an interest rate that can change over time based on market conditions. Your repayments can go up or down, offering flexibility but with more uncertainty."
+  },
+  {
+    "question": "How can an offset account affect my mortgage?",
+    "answer": "An offset account is a savings account linked to your mortgage. The balance in the offset account reduces the amount of your loan on which interest is calculated.\n\nFor example, if your loan balance is $400,000 and you have $50,000 in your offset account, you'll only pay interest on $350,000. This can save you thousands of dollars in interest over the life of your loan and help you pay off your mortgage faster."
+  }
+]

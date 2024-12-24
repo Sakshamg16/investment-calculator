@@ -26,24 +26,23 @@ Compound Interest Page:
 Property Page:
 
 <!-- - Add prop to calcinput to block typing in inputs -->
-
-- Add hover over input when displayed showing message as to why its blocked
 <!-- - FAQ section -->
-- Page layout based on different screen sizes
+<!-- - Page layout based on different screen sizes -->
   <!-- - Add three inputs (rent paid by yourself, repayment type, account for inflation) -->
   <!-- - add 4 metrics (net profit, property price,equity in property, interest paid) -->
   <!-- - Add line graph depicting net profit over the years, equity in property and total cost. -->
   <!-- - Add cashflow graph - rental income vs ongoing costs each year (grouped bar chart) -->
   <!-- - Add stacked chart of interest vs prinicapl paid over years -->
-- Add graph showcasing savings from Rentvesting
   <!-- - Add table showing all values across the board -->
   <!-- - Add message for advanced section telling users to fill in as much as they can -->
   <!-- - Match height of inputs with dropdowns -->
   <!-- - Improve CalcInput such that inputs are more readable (adding commas to inputs) -->
-    <!-- - Create Page header as component and add to property page -->
-    <!-- - Create Other calculators component -->
+<!-- - Create Page header as component and add to property page -->
+<!-- - Create Other calculators component -->
+
 - Verify functions running in backend
-- Check downloded csv is readable in excel
-<!-- - Close advanced section when pressing calculate button from advanced section -->
-- Add error messages to inputs
-- Fix starting point of page when navigating between pages
+  <!-- - Check downloded csv is readable in excel -->
+  <!-- - Close advanced section when pressing calculate button from advanced section -->
+  <!-- - Add error messages to inputs -->
+  <!-- - Fix starting point of page when navigating between pages -->
+  <!-- - commit code to github -->

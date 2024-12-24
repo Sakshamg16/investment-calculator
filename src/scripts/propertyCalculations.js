@@ -42,6 +42,7 @@ export function calculateMortgageDetails(
   let remainingBalance = borrowedAmount;
   let yearlyBreakdown = [];
   let totalInterestPaid = 0;
+  let totalPrincipalPaid = 0; // Initialize total principal paid
 
   for (let year = 1; year <= loanTerm; year++) {
     let interestPaidThisYear = 0;
@@ -84,6 +85,9 @@ export function calculateMortgageDetails(
       }
     }
 
+    // Update total principal paid
+    totalPrincipalPaid += principalPaidThisYear;
+
     // Add yearly data only if repayment occurred
     if (interestPaidThisYear > 0 || principalPaidThisYear > 0) {
       totalInterestPaid += interestPaidThisYear;
@@ -97,6 +101,7 @@ export function calculateMortgageDetails(
           100,
         remainingBalance: Math.max(Math.round(remainingBalance * 100) / 100, 0), // Ensure no negatives
         totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
+        totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100, // Add total principal paid
         remainingYears: loanTerm - year,
       });
     }
@@ -256,6 +261,33 @@ function readableNumber(value) {
     })
   );
 }
+
+export function convertToMortgageTable(mortgageDetails) {
+  const headers = [
+    "Year",
+    "Annual Interest Paid",
+    "Annual Principal Paid",
+    "Total Interest Paid",
+    "Total Principal Paid",
+    "Remaining Balance",
+  ];
+
+  const rows = [];
+  const mortYearlyBreakdown = mortgageDetails["yearlyBreakdown"];
+  for (var data of mortYearlyBreakdown) {
+    const tableRow = [
+      data.year,
+      readableNumber(data.interestPaid),
+      readableNumber(data.principalPaid),
+      readableNumber(data.totalInterestPaid),
+      readableNumber(data.totalPrincipalPaid),
+      readableNumber(data.remainingBalance),
+    ];
+
+    rows.push(tableRow);
+  }
+  return [headers, rows];
+}
 export function convertToPropertyTable(propertyData) {
   const headers = [
     "Year",
@@ -308,12 +340,16 @@ export function convertToIOData(propertyData) {
   return [netProfits, equities, totalCosts];
 }
 
-export function convertToPIData(propertyData) {
+export function convertToPIData(data) {
+  if (data["propertyGrowthData"]) {
+    data = data["propertyGrowthData"];
+  } else {
+    data = data["yearlyBreakdown"];
+  }
   const labels = [];
-  let propertyGrowthData = propertyData["propertyGrowthData"];
-  const interests = propertyGrowthData.map((obj) => obj.totalInterestPaid);
-  const principals = propertyGrowthData.map((obj) => obj.totalPrincipalPaid);
-  for (let i = 0; i < propertyGrowthData.length; i++) {
+  const interests = data.map((obj) => obj.totalInterestPaid);
+  const principals = data.map((obj) => obj.totalPrincipalPaid);
+  for (let i = 0; i < data.length; i++) {
     labels.push("Year " + (i + 1).toString());
   }
   const datasets = [

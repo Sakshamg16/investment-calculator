@@ -245,7 +245,8 @@ body {
   overflow-wrap: break-word;
 }
 
-.metrics-container {
+.metrics-container,
+.mortgage-metrics-container {
   display: grid;
   grid-template-columns: 1fr 1fr;
   justify-content: space-evenly;
@@ -260,7 +261,8 @@ body {
   width: 65%;
 }
 
-.compound-interest-display {
+.compound-interest-display,
+.mortgage-repayment-display {
   display: flex;
   flex-direction: row;
   gap: 2rem;
@@ -492,7 +494,8 @@ body {
   background-color: #f9fafb;
 }
 
-.compound-interest-main {
+.compound-interest-main,
+.mortgage-repayment-main {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -811,6 +814,23 @@ body {
   margin-bottom: 4rem;
 }
 
+.mortgage-repayment-inputs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 25%; /* 400px */
+  border-radius: 2.5rem; /* 40px */
+  background: #f9fafb;
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+.mortgage-results-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
 @media (max-width: 1425px) {
   .property-results {
     flex-direction: column;
@@ -828,13 +848,15 @@ body {
 }
 
 @media (max-width: 1360px) {
-  .compound-interest-display {
+  .compound-interest-display,
+  .mortgage-repayment-display {
     flex-direction: column;
     align-items: center;
     width: 100%;
   }
 
-  .compound-interest-main {
+  .compound-interest-main,
+  .mortgage-repayment-main {
     width: 65rem;
   }
 
@@ -860,16 +882,15 @@ body {
   .results-container {
     width: 85%;
   }
+
+  .mortgage-repayment-inputs {
+    width: 35%;
+  }
 }
 
 @media (max-width: 1064px) {
-  .compound-interest-display {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-  }
-
-  .metrics-container {
+  .metrics-container,
+  .mortgage-metrics-container {
     grid-template-columns: 1fr;
   }
 
@@ -885,7 +906,8 @@ body {
     width: 50rem;
   }
 
-  .compound-interest-main {
+  .compound-interest-main,
+  .mortgage-repayment-main {
     width: 50rem;
   }
   .property-sliders {
@@ -901,6 +923,9 @@ body {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.25rem;
   }
+  .mortgage-repayment-inputs {
+    width: 50%;
+  }
 }
 
 @media (max-width: 800px) {
@@ -908,7 +933,8 @@ body {
     width: 40rem;
   }
 
-  .compound-interest-main {
+  .compound-interest-main,
+  .mortgage-repayment-main {
     width: 40rem;
   }
 
@@ -930,6 +956,9 @@ body {
   .property-inputs {
     align-items: center;
   }
+  .mortgage-repayment-inputs {
+    width: 60%;
+  }
 }
 
 @media (max-width: 600px) {
@@ -937,10 +966,6 @@ body {
     flex-direction: column;
     align-items: center;
     width: 100%;
-  }
-
-  .metrics-container {
-    grid-template-columns: 1fr;
   }
 
   .compound-interest-inputs {
@@ -963,7 +988,11 @@ body {
     width: 25rem;
   }
 
-  .compound-interest-main {
+  .compound-interest-main,
+  .mortgage-repayment-main {
     width: 25rem;
+  }
+  .mortgage-repayment-inputs {
+    width: 80%;
   }
 }

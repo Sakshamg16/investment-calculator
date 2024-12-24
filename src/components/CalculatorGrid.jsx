@@ -4,7 +4,9 @@ import CalculatorContainer from "./CalculatorContainer"; // Assuming you already
 function CalculatorGrid({ calculators }) {
   return (
     <div className="calculators-section">
-      <h3 className="calculator-section-title">Other Related Calculators</h3>
+      <h3 className="calculator-section-title">
+        Calculators That May Interest You
+      </h3>
       <div className="calculator-grid">
         {calculators.map((calculator, index) => (
           <CalculatorContainer

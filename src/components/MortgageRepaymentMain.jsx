@@ -1,0 +1,78 @@
+import React, { useState, useRef } from "react";
+import MortgageRepaymentInputs from "./MortgageRepaymentInputs";
+import CalcHeader from "./CalcHeader";
+import PageTitle from "./PageTitle";
+import {
+  defaultMortgageData,
+  links,
+  moneyGrowth,
+  homeLoan,
+  homeGrowth,
+} from "../data/initialData";
+import {
+  convertToPIData,
+  convertToMortgageTable,
+} from "../scripts/propertyCalculations";
+import MortgageRepaymentOutputs from "./MortgageRepaymentOutputs";
+import TableDisplay from "./TableDisplay";
+import FAQSection from "./FAQSection";
+import CalculatorGrid from "./CalculatorGrid";
+import MortgageRepaymentFAQData from "../data/MortgageRepaymentFAQData.json";
+
+function MortgageRepaymentMain() {
+  const calculateRef = useRef(null);
+  const [mortgageData, setMortgageData] = useState(defaultMortgageData);
+  const mortgageDetails = mortgageData["mortgageDetails"];
+  const mortgageInputs = mortgageData["mortgageInputs"];
+
+  const [labels, datasets] = convertToPIData(mortgageDetails);
+  let colors = ["#451e70", "#f50707"];
+
+  const loanTermTaken = mortgageDetails["loanTermTaken"];
+  const minimumRepayment = mortgageData["mortgageDetails"]["minimumRepayment"];
+  const calculators = [moneyGrowth, homeGrowth, homeLoan];
+
+  const scrollToResults = () => {
+    if (calculateRef.current) {
+      calculateRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div>
+      <CalcHeader links={links} />
+      <div className="mortgage-repayment-main">
+        <PageTitle
+          title="Mortgage Repayment Calculator"
+          subtitle="See how your homeownership journey can be accelerated with extra repayments."
+        />
+        <div className="mortgage-repayment-display">
+          <MortgageRepaymentInputs
+            setMortgageData={setMortgageData}
+            scrollToResults={scrollToResults}
+          />
+          <MortgageRepaymentOutputs
+            minimumRepayment={minimumRepayment}
+            loanTermTaken={loanTermTaken}
+            setMortgageData={setMortgageData}
+            mortgageInputs={mortgageInputs}
+            labels={labels}
+            datasets={datasets}
+            colors={colors}
+            calculateRef={calculateRef}
+          />
+        </div>
+        <TableDisplay
+          data={mortgageDetails}
+          convertingFunction={convertToMortgageTable}
+          title="Yearly Repayment Breakdown"
+          fileName="mortgage_repayment_breakdown.csv"
+        />
+        <FAQSection data={MortgageRepaymentFAQData} />
+        <CalculatorGrid calculators={calculators} />
+      </div>
+    </div>
+  );
+}
+
+export default MortgageRepaymentMain;

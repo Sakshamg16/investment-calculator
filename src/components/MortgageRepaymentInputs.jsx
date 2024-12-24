@@ -1,0 +1,111 @@
+import React, { useState } from "react";
+import CalcInput from "./CalcInput";
+import CalcDropDownMenu from "./CalcDropDownMenu";
+import CalcButton from "./CalcButton";
+import { calculateMortgageDetails } from "../scripts/propertyCalculations";
+
+//   borrowedAmount,
+//   interestRate,
+//   loanTerm,
+//   repaymentFrequency,
+//   repaymentType = "Principal and Interest",
+function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
+  const [interestRate, setInterestRate] = useState(6.34);
+  const [repaymentType, setRepaymentType] = useState("Principal and Interest");
+  const [borrowedAmount, setBorrowedAmount] = useState(450000);
+  const [loanTerm, setLoanTerm] = useState("30");
+  const [repaymentFrequency, setRepaymentFrequency] = useState("Monthly");
+
+  const repayment_types = [
+    "1 year Interest only",
+    "2 year Interest only",
+    "3 year Interest only",
+    "Principal and Interest",
+  ];
+  var inputWidth = "180px";
+  var dropdownWidth = "215px";
+
+  const repayment_frequncy_items = ["Weekly", "Fortnightly", "Monthly"];
+
+  const processMortgageRepaymentData = () => {
+    const data = {
+      borrowedAmount: Number(borrowedAmount),
+      interestRate: Number(interestRate),
+      loanTerm: Number(loanTerm),
+      repaymentFrequency: repaymentFrequency,
+      repaymentType: repaymentType,
+    };
+    const mortgageDetails = calculateMortgageDetails(
+      Number(borrowedAmount),
+      Number(interestRate),
+      Number(loanTerm),
+      repaymentFrequency,
+      repaymentType
+    );
+    const mortgageData = {
+      mortgageInputs: data,
+      mortgageDetails: mortgageDetails,
+    };
+    setMortgageData(mortgageData);
+    if (scrollToResults) {
+      scrollToResults();
+    }
+  };
+  return (
+    <div className="mortgage-repayment-inputs">
+      <CalcInput
+        inputWidth={inputWidth}
+        labelName="Borrowed Amount:"
+        icon="$"
+        position="left"
+        value={borrowedAmount}
+        onChange={setBorrowedAmount}
+        errorMessage={!borrowedAmount && "Please input your Borrowed Amount"}
+      />
+      <CalcInput
+        inputWidth={inputWidth}
+        labelName="Loan Term:"
+        labelFaded="(Up to 30 years)"
+        icon="Years"
+        position="right"
+        value={loanTerm}
+        onChange={setLoanTerm}
+        errorMessage={!loanTerm && "Please input your Loan Term"}
+      />
+      <CalcInput
+        inputWidth={inputWidth}
+        labelName="Interest rate on Loan:"
+        icon="%"
+        position="right"
+        value={interestRate}
+        onChange={setInterestRate}
+        errorMessage={
+          !interestRate && "Please input the interest rate on your loan"
+        }
+      />
+      <CalcDropDownMenu
+        dropdownWidth={dropdownWidth}
+        items={repayment_types}
+        dropdownLabel="Repayment Type:"
+        dropdownValue={repaymentType}
+        dropdownChange={(e) => setRepaymentType(e.target.value)}
+      />
+      <CalcDropDownMenu
+        dropdownWidth={dropdownWidth}
+        items={repayment_frequncy_items}
+        dropdownLabel="Repayment Frequency:"
+        dropdownValue={repaymentFrequency}
+        dropdownChange={(e) => setRepaymentFrequency(e.target.value)}
+      />
+      <CalcButton
+        color="#461e70"
+        width="120px"
+        text="Calculate"
+        onClick={processMortgageRepaymentData}
+        disabled={!borrowedAmount || !loanTerm || !interestRate}
+      />
+    </div>
+  );
+}
+
+export default MortgageRepaymentInputs;
