@@ -11,11 +11,7 @@ Compound Interest Page:
 
 <!-- Adjust page layout based on different screen sizes -->
 
-- Find logo for investulator
-
 <!-- Fix navbar to implement link to FAQ -->
-
-- Add page footer (need to think what this could be)
 
 <!-- Manage when year input not provided or 0 -->
 
@@ -46,3 +42,19 @@ Property Page:
   <!-- - Add error messages to inputs -->
   <!-- - Fix starting point of page when navigating between pages -->
   <!-- - commit code to github -->
+
+General:
+
+- Migrate CSS to TailWind CSS (think about different media sizes)
+- Ask ChatGPT for improvements for entire codebase
+  <!-- - Landing Page -->
+  <!-- - Adjust landing page for different media sizes -->
+  <!-- - Show calculator name in tab -->
+- Implement accounting for inflation
+<!-- - Find logo for investulator -->
+- Add page footer (need to think what this could be)
+- Copywriting
+- Host on AWS
+- Legal disclaimers
+<!-- - Configure Home tab to navigate to home page -->
+- Check how website looks on mobile

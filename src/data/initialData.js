@@ -1,19 +1,3 @@
-// export const allCalculators = [
-//   {
-//     logo: PropertyGrowthIcon,
-//     name: "Property Growth Calculator",
-//     description:
-//       "Track your property growth over time and maximize your returns.",
-//     navigateTo: "/property-growth",
-//   },
-//   {
-//     logo: MortgageIcon,
-//     name: "Mortgage Calculator",
-//     description: "Calculate your mortgage repayments and manage your finances.",
-//     navigateTo: "/mortgage-calculator",
-//   },
-// ];
-
 export const moneyGrowth = {
   logoKey: "moneyGrowth",
   name: "Compound Interest Calculator",
@@ -26,7 +10,7 @@ export const homeGrowth = {
   name: "Property Growth Calculator",
   description:
     "Track your property growth over time and maximize your returns.",
-  navigateTo: "/",
+  navigateTo: "/property-growth-calculator",
 };
 
 export const homeLoan = {
@@ -38,8 +22,8 @@ export const homeLoan = {
 };
 
 export const links = [
-  { name: "Home", href: "#home" },
-  { name: "FAQ", href: "#faq" },
+  { name: "Home", href: "/", type: "external" },
+  { name: "FAQ", href: "#faq", type: "internal" },
 ];
 
 export const defaultMortgageData = {

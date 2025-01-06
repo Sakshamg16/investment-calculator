@@ -68,6 +68,7 @@ const calculateFlexibleCompoundInterest = ({
   regularDeposits,
   regularDepositFrequency,
   annualDepositIncrease,
+  inflation = "No", // New parameter for inflation adjustment
 }) => {
   const annualInterestRate = convertToAnnualRate(
     interestRate,
@@ -93,6 +94,7 @@ const calculateFlexibleCompoundInterest = ({
   let totalInterest = 0;
 
   const yearlyData = [];
+  let cumulativeInflationFactor = 1; // Tracks inflation over time
 
   // Loop through each year
   for (let year = 1; year <= years; year++) {
@@ -126,17 +128,35 @@ const calculateFlexibleCompoundInterest = ({
     // Update total deposits made so far
     totalDeposits += depositsThisYear;
 
+    // Update cumulative inflation factor (3% annual inflation)
+    if (inflation === "Yes") {
+      cumulativeInflationFactor *= 1.03;
+    }
+
+    // Adjust total amount and interest accrued for inflation
+    const inflationAdjustedTotalAmount =
+      inflation === "Yes"
+        ? totalAmount / cumulativeInflationFactor
+        : totalAmount;
+    const inflationAdjustedInterestAccrued =
+      inflation === "Yes"
+        ? totalInterest / cumulativeInflationFactor
+        : totalInterest;
+
     // Store yearly data
     yearlyData.push({
       year: year,
-      totalAmount: Math.round(totalAmount * 100) / 100,
-      initialInvestment: Math.round(initialInvestment * 100) / 100,
-      interestAccrued: Math.round(totalInterest * 100) / 100,
-      totalDeposits: Math.round(totalDeposits * 100) / 100,
+      totalAmount: Math.round(inflationAdjustedTotalAmount * 100) / 100, // Inflation-adjusted investment value
+      initialInvestment: Math.round(initialInvestment * 100) / 100, // Unchanged
+      interestAccrued: Math.round(inflationAdjustedInterestAccrued * 100) / 100, // Inflation-adjusted interest
+      totalDeposits: Math.round(totalDeposits * 100) / 100, // Unchanged
     });
   }
 
-  return { totalAmount: Math.round(totalAmount * 100) / 100, yearlyData };
+  return {
+    totalAmount: Math.round(totalAmount * 100) / 100, // Final totalAmount without inflation adjustment
+    yearlyData,
+  };
 };
 
 export function calculateCI(data) {

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import CompoundInterestInputs from "./CompoundInterestInputs";
 import CompoundInterestOutputs from "./CompoundInterestOutputs";
 import CalcHeader from "./CalcHeader";
@@ -15,8 +15,15 @@ import {
   homeLoan,
   homeGrowth,
 } from "../data/initialData";
+import { assets } from "../assets/assets";
+import { setFavicon } from "../scripts/setFavicon";
 
 function CompoundInterestDisplay() {
+  useEffect(() => {
+    document.title = "Compound Interest Calculator";
+    setFavicon(assets.moneyGrowth);
+  }, []);
+
   const calculateRef = useRef(null);
   const [compoundInterestYears, setCompoundInterestYears] = useState(
     defaultCompoundInterestYears
@@ -59,7 +66,10 @@ function CompoundInterestDisplay() {
         />
 
         <FAQSection data={CIFAQData} />
-        <CalculatorGrid calculators={calculators} />
+        <CalculatorGrid
+          calculators={calculators}
+          title="Calculators that might interest you"
+        />
       </div>
     </div>
   );

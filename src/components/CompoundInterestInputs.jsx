@@ -15,6 +15,8 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   const [regularDepositFrequency, setRegularDepositFrequency] =
     useState("Monthly");
   const [annualDepositIncrease, setAnnualDepositIncrease] = useState("");
+  const [inflation, setInflation] = useState("No");
+
   const interest_rate_frequencies = [
     "Daily",
     "Weekly",
@@ -34,6 +36,8 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
     errorMessage = "Please enter a value up to 100";
   }
 
+  const inflation_values = ["Yes", "No"];
+
   const calculateCompoundInterest = () => {
     const data = {
       initialInvestment: Number(initialInvestment),
@@ -44,6 +48,7 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
       regularDeposits: Number(regularDeposits),
       regularDepositFrequency: regularDepositFrequency,
       annualDepositIncrease: Number(annualDepositIncrease),
+      inflation: inflation,
     };
 
     var compoundInterestYears = calculateCI(data);
@@ -114,6 +119,13 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         position="right"
         value={annualDepositIncrease}
         onChange={setAnnualDepositIncrease}
+      />
+      <CalcDropDownMenu
+        dropdownWidth="215px"
+        dropdownLabel="Account for Inflation (3% p.a.):"
+        dropdownValue={inflation}
+        dropdownChange={(e) => setInflation(e.target.value)}
+        items={inflation_values}
       />
       <CalcButton
         color="#461e70"

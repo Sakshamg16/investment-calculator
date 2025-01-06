@@ -1,12 +1,10 @@
 import React from "react";
 import CalculatorContainer from "./CalculatorContainer"; // Assuming you already have this component
 
-function CalculatorGrid({ calculators }) {
+function CalculatorGrid({ calculators, title }) {
   return (
     <div className="calculators-section">
-      <h3 className="calculator-section-title">
-        Calculators That May Interest You
-      </h3>
+      <h3 className="calculator-section-title">{title}</h3>
       <div className="calculator-grid">
         {calculators.map((calculator, index) => (
           <CalculatorContainer

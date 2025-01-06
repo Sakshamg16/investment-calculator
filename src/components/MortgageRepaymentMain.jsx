@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import MortgageRepaymentInputs from "./MortgageRepaymentInputs";
 import CalcHeader from "./CalcHeader";
 import PageTitle from "./PageTitle";
@@ -18,8 +18,14 @@ import TableDisplay from "./TableDisplay";
 import FAQSection from "./FAQSection";
 import CalculatorGrid from "./CalculatorGrid";
 import MortgageRepaymentFAQData from "../data/MortgageRepaymentFAQData.json";
+import { assets } from "../assets/assets";
+import { setFavicon } from "../scripts/setFavicon";
 
 function MortgageRepaymentMain() {
+  useEffect(() => {
+    document.title = "Mortgage Repayment Calculator";
+    setFavicon(assets.homeLoan);
+  }, []);
   const calculateRef = useRef(null);
   const [mortgageData, setMortgageData] = useState(defaultMortgageData);
   const mortgageDetails = mortgageData["mortgageDetails"];
@@ -69,7 +75,10 @@ function MortgageRepaymentMain() {
           fileName="mortgage_repayment_breakdown.csv"
         />
         <FAQSection data={MortgageRepaymentFAQData} />
-        <CalculatorGrid calculators={calculators} />
+        <CalculatorGrid
+          calculators={calculators}
+          title="Calculators that might interest you"
+        />
       </div>
     </div>
   );

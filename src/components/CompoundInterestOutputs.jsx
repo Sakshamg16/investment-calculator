@@ -4,9 +4,8 @@ import {
   convertToStackedChartFormat,
 } from "../scripts/compoundInterest";
 import CalcStat from "./CalcStat";
-import CalcTable from "./CalcTable";
-import CalcToggle from "./CalcToggle";
 import CalcStackedChart from "./CalcStackedChart";
+import { setFavicon } from "../scripts/setFavicon";
 
 function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   const graphData = convertToStackedChartFormat(compoundInterestYears);
@@ -14,7 +13,8 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   const datasets = graphData[1];
   const colors = ["#451e70", "#008080", "#F5B041"];
 
-  const total_amount = compoundInterestYears["totalAmount"];
+  const total_amount =
+    compoundInterestYears["yearlyData"].at(-1)["totalAmount"];
   const initial_investment =
     compoundInterestYears["yearlyData"].at(-1)["initialInvestment"];
   const total_deposits =

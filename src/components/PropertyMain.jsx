@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import PropertyInputAndResult from "./PropertyInputAndResult";
+import { setFavicon } from "../scripts/setFavicon";
 import {
   calculatePropertyGrowth,
   convertToIOData,
@@ -23,8 +24,14 @@ import PropertyGrowthFAQData from "../data/PropertyGrowthFAQData.json";
 import FAQSection from "./FAQSection";
 import CalculatorGrid from "./CalculatorGrid";
 import CalcHeader from "./CalcHeader";
+import { assets } from "../assets/assets";
 
 function PropertyMain() {
+  useEffect(() => {
+    document.title = "Property Growth Calculator";
+    setFavicon(assets.homeGrowth);
+  }, []);
+
   const [propertyData, setPropertyData] = useState(initialPropertyData);
 
   let propertyInputData = propertyData["propertyInputData"];
@@ -77,7 +84,7 @@ function PropertyMain() {
   const cashflowColors = ["#F5B041", "#451e70", "#f50707"];
   const cashflowLabels = ["Cashflow", "Annual Rental Income", "Annual Costs"];
 
-  const calculators = [moneyGrowth, homeGrowth, homeLoan];
+  const calculators = [moneyGrowth, homeLoan, homeGrowth];
 
   return (
     <div>
@@ -157,7 +164,10 @@ function PropertyMain() {
           <FAQSection data={PropertyGrowthFAQData} />
         </div>
         <div className="calculators-section-full">
-          <CalculatorGrid calculators={calculators} />
+          <CalculatorGrid
+            calculators={calculators}
+            title="Calculators that might interest you"
+          />
         </div>
       </div>
     </div>

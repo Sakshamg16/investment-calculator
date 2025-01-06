@@ -20,7 +20,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
   const [rentalIncome, setRentalIncome] = useState(550);
   const [repaymentType, setRepaymentType] = useState("Principal and Interest");
   const [rentPaid, setRentPaid] = useState(350);
-  const [inflation, setInflation] = useState("Yes");
+  const [inflation, setInflation] = useState("No");
 
   const [stampDuty, setStampDuty] = useState("");
   const [lmi, setlmi] = useState("");
@@ -51,12 +51,6 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
     } else {
       setNoPayStrata(false);
     }
-    console.log({
-      rentalIncome,
-      rentPaid,
-      propertyType,
-      propertyPurchaseReason,
-    });
   }, [propertyPurchaseReason, propertyType]);
 
   const property_purchase_reason_items = ["Owner Occupied", "Investment"];
@@ -214,7 +208,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
-              dropdownLabel="Account for Inflation:"
+              dropdownLabel="Account for Inflation (3% p.a.):"
               dropdownValue={inflation}
               dropdownChange={(e) => setInflation(e.target.value)}
               items={inflation_values}

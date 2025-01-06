@@ -158,6 +158,7 @@ export function calculatePropertyGrowth(
   let totalPrincipalPaid = 0;
   let yearlyData = [];
   let mortgageDetails = null;
+
   if (newRepayment) {
     mortgageDetails = calculateMortgageDetails(
       borrowedAmount,
@@ -176,37 +177,43 @@ export function calculatePropertyGrowth(
       repaymentType
     );
   }
+
   let minimumRepayment = mortgageDetails["minimumRepayment"];
   let lastYearPropertyPrice = propertyPrice;
   let loanTermTaken = mortgageDetails["loanTermTaken"];
   let totalInterestPaid = 0;
+  let cumulativeInflationFactor = 1; // Tracks inflation over time
 
   for (let year = 1; year <= loanTermTaken; year++) {
     let annualCost = 0;
     let cashflow = 0;
     let annualEquityInProperty = 0;
-    if (year == 1) {
+
+    if (year === 1) {
       annualCost += upfrontCost;
       annualEquityInProperty += deposit;
     }
 
     let annualInterestPaid =
       mortgageDetails["yearlyBreakdown"][year - 1]["interestPaid"];
-
     let annualPrincipalPaid =
       mortgageDetails["yearlyBreakdown"][year - 1]["principalPaid"];
     let remainingBalance =
       mortgageDetails["yearlyBreakdown"][year - 1]["remainingBalance"];
 
+    // Adjust property price for appreciation
     let appreciatedPropertyPrice =
       lastYearPropertyPrice +
       lastYearPropertyPrice * (propertyAppreciation / 100);
+
     annualEquityInProperty =
       annualEquityInProperty +
       annualPrincipalPaid +
       (appreciatedPropertyPrice - lastYearPropertyPrice);
+
     lastYearPropertyPrice = appreciatedPropertyPrice;
 
+    // Calculate annual costs
     annualCost =
       annualCost +
       annualRates +
@@ -222,13 +229,34 @@ export function calculatePropertyGrowth(
     totalPrincipalPaid += annualPrincipalPaid;
     totalInterestPaid += annualInterestPaid;
     cashflow = annualRentalIncome - annualCost;
-    let netProfit =
-      appreciatedPropertyPrice +
-      annualRentalIncome -
-      remainingBalance -
-      totalCost -
-      deposit -
-      totalPrincipalPaid;
+
+    // Update cumulative inflation factor (3% inflation annually)
+    if (inflation === "Yes") {
+      cumulativeInflationFactor *= 1.03;
+    }
+
+    // Inflation-adjusted equity
+    const inflationAdjustedEquity =
+      inflation === "Yes"
+        ? equityInProperty / cumulativeInflationFactor
+        : equityInProperty;
+
+    // Inflation-adjusted net profit
+    const inflationAdjustedNetProfit =
+      inflation === "Yes"
+        ? (appreciatedPropertyPrice +
+            annualRentalIncome -
+            remainingBalance -
+            totalCost -
+            deposit -
+            totalPrincipalPaid) /
+          cumulativeInflationFactor
+        : appreciatedPropertyPrice +
+          annualRentalIncome -
+          remainingBalance -
+          totalCost -
+          deposit -
+          totalPrincipalPaid;
 
     yearlyData.push({
       year: year,
@@ -239,17 +267,18 @@ export function calculatePropertyGrowth(
       minimumRepayment: minimumRepayment,
       annualInterestPaid: annualInterestPaid,
       annualPrincipalPaid: annualPrincipalPaid,
-      equityInProperty: Math.round(equityInProperty * 100) / 100,
+      equityInProperty: Math.round(inflationAdjustedEquity * 100) / 100, // Updated key for equity
       totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
       totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
       loanTermTaken: loanTermTaken,
-      annualRentalIncome: annualRentalIncome,
+      annualRentalIncome: Math.round(annualRentalIncome * 100) / 100,
       remainingBalance: remainingBalance,
       deposit: deposit,
       cashflow: Math.round(cashflow * 100) / 100,
-      netProfit: Math.round(netProfit * 100) / 100,
+      netProfit: Math.round(inflationAdjustedNetProfit * 100) / 100, // Updated key for net profit
     });
   }
+
   return yearlyData;
 }
 
