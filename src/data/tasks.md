@@ -58,3 +58,4 @@ General:
 - Legal disclaimers
 <!-- - Configure Home tab to navigate to home page -->
 - Check how website looks on mobile
+- Refactor folder structure

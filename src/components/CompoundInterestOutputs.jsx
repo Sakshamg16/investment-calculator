@@ -25,32 +25,15 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   var calc_stat_color = "#451e70";
 
   return (
-    <div className="results-container">
-      <div className="metrics-container" ref={calculateRef}>
-        <CalcStat
-          label="Investment Value:"
-          text={total_amount}
-          size="50px"
-          color={calc_stat_color}
-        />
-        <CalcStat
-          label="Accrued Interest:"
-          text={total_interest}
-          size="50px"
-          color={calc_stat_color}
-        />
-        <CalcStat
-          label="Initial Investment:"
-          text={initial_investment}
-          size="50px"
-          color={calc_stat_color}
-        />
-        <CalcStat
-          label="Total Deposits:"
-          text={total_deposits}
-          size="50px"
-          color={calc_stat_color}
-        />
+    <div className="flex flex-col c-mob:w-full c-lg:w-[65%]">
+      <div
+        className="grid c-mob:grid-cols-1 c-lg:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
+        ref={calculateRef}
+      >
+        <CalcStat label="Investment Value:" text={total_amount} />
+        <CalcStat label="Accrued Interest:" text={total_interest} />
+        <CalcStat label="Initial Investment:" text={initial_investment} />
+        <CalcStat label="Total Deposits:" text={total_deposits} />
       </div>
 
       <CalcStackedChart
@@ -59,7 +42,7 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
         colors={colors}
         x_title="Years"
         y_title="Investment Value"
-        height="21rem"
+        height="26rem"
       />
     </div>
   );

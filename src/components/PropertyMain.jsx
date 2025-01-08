@@ -89,7 +89,7 @@ function PropertyMain() {
   return (
     <div>
       <CalcHeader links={links} />
-      <div className="property-main">
+      <div className="flex flex-col justify-center mx-auto c-mob:w-[28rem] c-xs:w-[35rem] c-sm:w-[45rem] c-md:w-[60rem] c-lg:w-[90rem]">
         <PageTitle
           title="Property Growth Calculator"
           subtitle="Plan smarter, invest better – understand how your property’s value can grow over time."
@@ -102,7 +102,7 @@ function PropertyMain() {
           totalInterestPaid={totalInterestPaid}
           propertyPrice={propertyPrice}
         />
-        <div className="property-sliders">
+        <div className="flex c-mob:flex-col c-lg:flex-row gap-12">
           <CalcSlider
             startRange={1}
             endRange={Number(loanTermTaken)}
@@ -118,7 +118,7 @@ function PropertyMain() {
             onChangeFunction={handleRepaymentChange}
           />
         </div>
-        <div className="io-property-graph">
+        <div className="w-full mt-20">
           <CalcLineChart
             data={IOData}
             xTitle="Years"
@@ -129,7 +129,7 @@ function PropertyMain() {
             title="Property Investment Overview"
           />
         </div>
-        <div className="pi-property-graph">
+        <div className="w-full mt-20">
           <CalcStackedChart
             labels={PILabels}
             datasets={PIDatasets}
@@ -140,7 +140,7 @@ function PropertyMain() {
           />
         </div>
         {propertyInputData["propertyPurchaseReason"] == "Investment" && (
-          <div className="cashflow-property-graph">
+          <div className="w-full mt-20">
             <CalcLineChart
               data={cashflowData}
               xTitle="Years"
@@ -152,7 +152,7 @@ function PropertyMain() {
             />
           </div>
         )}
-        <div className="property-table">
+        <div className="w-full mt-20">
           <TableDisplay
             convertingFunction={convertToPropertyTable}
             data={propertyData}
@@ -160,10 +160,10 @@ function PropertyMain() {
             fileName="property_breakdown.csv"
           />
         </div>
-        <div className="property-faq">
+        <div className="w-full mt-20">
           <FAQSection data={PropertyGrowthFAQData} />
         </div>
-        <div className="calculators-section-full">
+        <div className="w-full mt-20">
           <CalculatorGrid
             calculators={calculators}
             title="Calculators that might interest you"

@@ -1,8 +1,7 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import CalcInput from "./CalcInput";
 import CalcDropDownMenu from "./CalcDropDownMenu";
 import CalcButton from "./CalcButton";
-import "../index.css";
 import { calculatePropertyGrowth } from "../scripts/propertyCalculations";
 
 function PropertyInputs({ setPropertyData, scrollToResults }) {
@@ -36,7 +35,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
   const [noPayStrata, setNoPayStrata] = useState(false);
 
   useEffect(() => {
-    if (propertyPurchaseReason == "Owner Occupied") {
+    if (propertyPurchaseReason === "Owner Occupied") {
       setOnlyInvestment(true);
       setRentalIncome("");
       setRentPaid("");
@@ -45,7 +44,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
     } else {
       setOnlyInvestment(false);
     }
-    if (propertyType == "House") {
+    if (propertyType === "House") {
       setNoPayStrata(true);
       setQuarterlyStrata("");
     } else {
@@ -64,7 +63,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
   ];
   const inflation_values = ["Yes", "No"];
   const inputWidth = "180px";
-  const dropdownWidth = "215px";
+  const dropdownWidth = "200px";
 
   const processPropertyData = () => {
     const data = {
@@ -92,23 +91,26 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
       homeInsurance: Number(homeInsurance),
     };
 
-    let propertyData = {
+    const propertyData = {
       propertyInputData: data,
       propertyGrowthData: calculatePropertyGrowth(data),
     };
 
     setPropertyData(propertyData);
     setIsAdvancedOpen(false);
-    if (scrollToResults) {
-      scrollToResults();
-    }
+    if (scrollToResults) scrollToResults();
   };
+
   return (
-    <div className="property-input-section">
-      <h2 className="property-input-title">Property Details</h2>
-      <div className="property-inputs">
-        <div className="standard-input-section">
-          <div className="input-grid">
+    <div className="flex flex-col gap-5 c-mob:w-[24rem] c-sm:w-[40rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
+      <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">
+        Property Details
+      </h2>
+
+      <div className="flex flex-col bg-[#f9fafb] gap-5 rounded-xl p-5">
+        {/* Standard Inputs */}
+        <div className="flex flex-col">
+          <div className="grid gap-3 c-mob:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3">
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Property Purchase Reason:"
@@ -208,17 +210,22 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
-              dropdownLabel="Account for Inflation (3% p.a.):"
+              dropdownLabel="Inflation (3% p.a.):"
               dropdownValue={inflation}
               dropdownChange={(e) => setInflation(e.target.value)}
               items={inflation_values}
             />
           </div>
-          {/* Calculate Button */}
+
+          {/* Calculate Button (Hidden if advanced is open) */}
           <div
-            className={`calculate-button-container ${
-              isAdvancedOpen ? "hidden" : ""
-            }`}
+            className={`flex justify-end mt-5 h-[50px] transition-opacity transform duration-300 ease-in-out
+              ${
+                isAdvancedOpen
+                  ? "opacity-0 -translate-y-5 pointer-events-none"
+                  : ""
+              }
+            `}
           >
             <CalcButton
               color="#461e70"
@@ -235,25 +242,48 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
             />
           </div>
         </div>
+
         {/* Advanced Section Toggle */}
         <h3
-          className="advanced-toggle"
+          className="text-xl font-bold cursor-pointer text-[#461e70] text-center flex items-center justify-center m-0"
           onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
         >
           Advanced Details (Optional)
-          <span className={`toggle-arrow ${isAdvancedOpen ? "open" : ""}`}>
+          <span
+            className={`ml-[10px] text-base transition-transform duration-300 ease-in-out ${
+              isAdvancedOpen ? "rotate-180" : ""
+            }`}
+          >
             ▼
           </span>
         </h3>
+
         {/* Advanced Input Section */}
         <div
-          className={`advanced-input-section ${isAdvancedOpen ? "open" : ""}`}
+          className={`
+            overflow-hidden
+            transition-[height,opacity]
+            duration-300
+            ease-in-out
+            opacity-0
+            h-0
+            bg-[#f9fafb]
+            border-t
+            border-[#ccc]
+            rounded-b-[10px]
+            flex
+            flex-col
+            gap-[20px]
+            px-[20px]
+            ${isAdvancedOpen ? "opacity-100 h-auto p-[20px]" : ""}
+          `}
         >
-          <h3>
-            Fill in as many fields as you can. The more you fill, the more
-            accurate the estimate.
+          <h3 className="font-bold">
+            All fields are optional. Fill in as many as you can. The more you
+            fill, the more accurate the estimate.
           </h3>
-          <div className="advanced-input-grid">
+
+          <div className="grid c-mob:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3 gap-3">
             <CalcInput
               inputWidth={inputWidth}
               labelName="Stamp Duty:"
@@ -330,7 +360,9 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
               onChange={setHomeInsurance}
             />
           </div>
-          <div className="calculate-button-container">
+
+          {/* Calculate Button (Advanced) */}
+          <div className="flex justify-end mt-5 h-[50px] transition-opacity transform duration-300 ease-in-out">
             <CalcButton
               color="#461e70"
               text="Calculate"

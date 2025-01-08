@@ -4,24 +4,28 @@ import { assets } from "../assets/assets";
 
 function CalcHeader({ links }) {
   return (
-    <div className="calc-header">
-      <div className="calc-header-left">
-        <img
-          src={assets.growth} // Use the growth logo from assets
-          alt="Investulator Logo"
-          className="calc-header-logo"
-        />
-        <div className="calc-product-name">Investulator</div>
+    <div class="bg-[#e6ecf2] text-[#451e70] flex justify-between items-center px-7 py-4 font-bold font-sans ">
+      <div class="flex items-center gap-2">
+        <img src={assets.growth} alt="Investulator Logo" class="h-10 w-10" />
+        <div class="text-2xl text-[#451e70]">Investulator</div>
       </div>
-      <div className="calc-nav-links">
+      <div class="flex gap-5">
         {links.map((link, index) =>
           link.type === "external" ? ( // Check if the link is for an external route
-            <Link key={index} to={link.href} className="calc-nav-link">
+            <Link
+              key={index}
+              to={link.href}
+              class="text-[#451e70] text-lg px-3 py-2 rounded-md hover:bg-[#d0b3e1] transition ease-in-out duration-300"
+            >
               {link.name}
             </Link>
           ) : (
             // Otherwise, use a regular anchor link
-            <a key={index} href={link.href} className="calc-nav-link">
+            <a
+              key={index}
+              href={link.href}
+              class="text-[#451e70] text-lg px-3 py-2 rounded-md hover:bg-[#d0b3e1] transition ease-in-out duration-300"
+            >
               {link.name}
             </a>
           )

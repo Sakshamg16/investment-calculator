@@ -18,23 +18,25 @@ function TableDisplay({ data, convertingFunction, title, fileName }) {
   };
 
   return (
-    <div className="table-display">
-      <div className="table-display-header">
-        <h1 className="table-display-heading">{title}</h1>
+    <div className="flex flex-col p-6 rounded-lg bg-[#f9fafb] pb-10">
+      <div className="flex justify-between items-center mb-4 relative">
+        <h1 className="text-2xl font-bold text-black m-4">{title}</h1>
         <div
-          className="download-button-container"
+          className="relative group"
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
         >
           <button
-            className="download-button"
+            className="bg-[#451e70] text-white border-none rounded-lg p-2 text-lg cursor-pointer transition-opacity ease-in-out duration-300 flex items-center justify-center hover:opacity-50"
             onClick={handleDownloadCSV}
             aria-label="Download CSV"
           >
             <FaDownload />
           </button>
           {showTooltip && (
-            <span className="download-tooltip">Download to CSV</span>
+            <span className="absolute top-[85%] -translate-x-1/2 mt-3 bg-black text-white text-sm px-2 py-1 rounded-sm whitespace-nowrap opacity-90 shadow-md">
+              Download to CSV
+            </span>
           )}
         </div>
       </div>

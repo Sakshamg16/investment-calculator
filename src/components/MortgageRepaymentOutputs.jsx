@@ -36,8 +36,11 @@ function MortgageRepaymentOutputs({
   };
 
   return (
-    <div className="mortgage-results-container">
-      <div className="mortgage-metrics-container" ref={calculateRef}>
+    <div className="flex flex-col w-full">
+      <div
+        className="grid c-mob:grid-cols-1 c-md:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
+        ref={calculateRef}
+      >
         <CalcStat
           label="Net Monthly Minimum Mortgage Repayment:"
           text={minimumRepayment}
@@ -65,7 +68,7 @@ function MortgageRepaymentOutputs({
         datasets={datasets}
         colors={colors}
         x_title="Years"
-        height="20rem"
+        height="25rem"
         title="Principal vs Interest paid over the Years"
       />
     </div>

@@ -17,7 +17,7 @@ function InlineInputAndDropdown({
   dropdownChange,
 }) {
   return (
-    <div className="input-and-dropdown-container">
+    <div class="flex items-end">
       <CalcInput
         inputWidth={inputWidth}
         labelName={labelName}

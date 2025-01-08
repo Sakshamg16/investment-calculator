@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "../index.css"; // Assuming you have global styles
 
 function CalcSlider({
   startRange,
@@ -19,13 +18,13 @@ function CalcSlider({
   };
 
   return (
-    <div className="slider-container">
+    <div className="flex flex-col items-center relative my-6 mx-auto c-mob:w-[400px] c-sm:w-[500px] c-md:w-[650px]">
       {/* Slider Title */}
-      <p className="slider-title">{title}</p>
+      <p className="text-lg font-bold text-gray-800 mb-10">{title}</p>
 
       {/* Slider Value Display */}
       <div
-        className="slider-value"
+        className="absolute bottom-8 transform -translate-x-1/2 px-2 py-1 bg-[#451e70] text-white rounded text-sm font-bold text-center pointer-events-none"
         style={{
           left: `${
             ((sliderValue - startRange) / (endRange - startRange)) * 100
@@ -36,8 +35,8 @@ function CalcSlider({
       </div>
 
       {/* Range Start */}
-      <div className="slider-range-labels">
-        <span>{startRange}</span>
+      <div className="flex justify-between items-center w-full relative">
+        <span className="text-sm text-gray-600">{startRange}</span>
 
         {/* Slider */}
         <input
@@ -47,11 +46,11 @@ function CalcSlider({
           value={sliderValue}
           onChange={handleChange}
           style={{ background: sliderColor }}
-          className="slider-input"
+          className="appearance-none w-full h-2 rounded bg-gray-300 outline-none mx-4 cursor-pointer relative"
         />
 
         {/* Range End */}
-        <span>{endRange}</span>
+        <span className="text-sm text-gray-600">{endRange}</span>
       </div>
     </div>
   );

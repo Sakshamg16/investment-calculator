@@ -190,7 +190,7 @@ function CalcStackedChart({
 
   return (
     <div
-      className="chart-container"
+      className="flex items-center justify-center p-3 rounded-lg bg-[#f9fafb]"
       style={{
         height: height,
       }}

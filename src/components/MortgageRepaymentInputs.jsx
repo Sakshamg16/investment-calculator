@@ -23,7 +23,7 @@ function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
     "Principal and Interest",
   ];
   var inputWidth = "180px";
-  var dropdownWidth = "215px";
+  var dropdownWidth = "200px";
 
   const repayment_frequncy_items = ["Weekly", "Fortnightly", "Monthly"];
 
@@ -52,7 +52,7 @@ function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
     }
   };
   return (
-    <div className="mortgage-repayment-inputs">
+    <div className="flex flex-1 flex-col c-mob:w-[24rem] c-lg:w-[1/4] rounded-[2.5rem] bg-[#f9fafb] p-4">
       <CalcInput
         inputWidth={inputWidth}
         labelName="Borrowed Amount:"

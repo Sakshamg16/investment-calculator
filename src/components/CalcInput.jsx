@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import "../index.css";
 
 function CalcInput({
   inputWidth,
@@ -58,20 +57,30 @@ function CalcInput({
   };
 
   return (
-    <div className="input-container">
-      <label htmlFor="inputField" className="input-label">
+    <div className="flex flex-col relative m-5">
+      <label htmlFor="inputField" className="mb-2 text-sm text-black">
         {labelName}{" "}
-        {labelFaded && <span className="input-label-faded">{labelFaded}</span>}
+        {labelFaded && (
+          <span className="ml-1 text-xs font-normal text-gray-500">
+            {labelFaded}
+          </span>
+        )}
       </label>
       <div
-        className={`inputField-container ${position}`}
+        className={`flex items-center relative border-2 border-[#451e70] rounded-lg shadow-sm bg-white p-2 ${
+          position === "left" ? "pr-4" : "pl-4"
+        }`}
         style={{ width: `calc(${inputWidth} + 20px)` }}
       >
-        {position === "left" && <span className="input-icon">{icon}</span>}
+        {position === "left" && (
+          <span className="absolute left-2 text-lg text-gray-700">{icon}</span>
+        )}
         <input
           type="text"
           id="inputField"
-          className={`input-element ${isDisabled ? "input-disabled" : ""}`}
+          className={`flex-1 text-lg outline-none bg-transparent ${
+            position === "left" ? "pl-3" : "pr-3"
+          }`}
           style={{
             width: inputWidth,
             backgroundColor: isDisabled ? "#e0e0e0" : "white",
@@ -83,9 +92,15 @@ function CalcInput({
           inputMode="decimal"
           disabled={isDisabled}
         />
-        {position === "right" && <span className="input-icon">{icon}</span>}
+        {position === "right" && (
+          <span className="absolute right-2 text-lg text-gray-700">{icon}</span>
+        )}
       </div>
-      {errorMessage && <span className="error-message">{errorMessage}</span>}
+      {errorMessage && (
+        <span className="absolute text-sm text-red-500 font-normal -bottom-6">
+          {errorMessage}
+        </span>
+      )}
     </div>
   );
 }

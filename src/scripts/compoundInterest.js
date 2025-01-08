@@ -68,7 +68,7 @@ const calculateFlexibleCompoundInterest = ({
   regularDeposits,
   regularDepositFrequency,
   annualDepositIncrease,
-  inflation = "No", // New parameter for inflation adjustment
+  inflation = "No",
 }) => {
   const annualInterestRate = convertToAnnualRate(
     interestRate,

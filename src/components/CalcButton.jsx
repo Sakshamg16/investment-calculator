@@ -1,13 +1,17 @@
 import React from "react";
-import "../index.css";
 
 function CalcButton({ color, onClick, width, height, text, disabled }) {
   return (
     <button
-      className="button"
+      className={`rounded-md text-base text-white transition-opacity duration-300 ease-in-out 
+        ${
+          disabled
+            ? "bg-gray-300 cursor-not-allowed opacity-70"
+            : "hover:opacity-50"
+        } 
+        m-5 mr-[1.875rem] p-2.5 self-end`}
       style={{
         backgroundColor: disabled ? "#ccc" : color,
-        cursor: disabled ? "not-allowed" : "pointer",
         width: width,
         height: height,
       }}

@@ -3,9 +3,9 @@ import CalculatorContainer from "./CalculatorContainer"; // Assuming you already
 
 function CalculatorGrid({ calculators, title }) {
   return (
-    <div className="calculators-section">
-      <h3 className="calculator-section-title">{title}</h3>
-      <div className="calculator-grid">
+    <div class="flex flex-col items-center bg-[#f9fafb] shadow-md rounded-lg p-8">
+      <h3 class="text-2xl font-bold text-black mb-16">{title}</h3>
+      <div class="flex flex-row justify-evenly w-full flex-wrap">
         {calculators.map((calculator, index) => (
           <CalculatorContainer
             key={index}

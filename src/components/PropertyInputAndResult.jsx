@@ -18,46 +18,23 @@ function PropertyInputAndResult({
       calculateRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
-  var calc_stat_color = "#451e70";
-  var calc_stat_height = "110px";
   return (
-    <div className="property-results">
+    <div className="flex c-mob:flex-col c-lg:flex-row c-mob:items-center c-lg:items-start gap-4 m-6 mb-0">
       <PropertyInputs
         setPropertyData={setPropertyData}
         scrollToResults={scrollToResults}
       />
-      <div className="property-metrics" ref={calculateRef}>
-        <h3 className="property-input-title">
+      <div
+        className="flex flex-col gap-5 c-mob:w-full c-lg:w-[30%]"
+        ref={calculateRef}
+      >
+        <h3 className="ml-4 text-[#451e70;] font-bold text-left text-2xl ">
           Projection of {timeframe} Years
         </h3>
-        <CalcStat
-          label="Net Profit:"
-          text={netProfit}
-          size="50px"
-          color={calc_stat_color}
-          cardHeight={calc_stat_height}
-        />
-        <CalcStat
-          label="Equity in Property:"
-          text={equityInProperty}
-          size="50px"
-          color={calc_stat_color}
-          cardHeight={calc_stat_height}
-        />
-        <CalcStat
-          label="Total Interest Paid:"
-          text={totalInterestPaid}
-          size="50px"
-          color={calc_stat_color}
-          cardHeight={calc_stat_height}
-        />
-        <CalcStat
-          label="Property Price:"
-          text={propertyPrice}
-          size="50px"
-          color={calc_stat_color}
-          cardHeight={calc_stat_height}
-        />
+        <CalcStat label="Net Profit:" text={netProfit} />
+        <CalcStat label="Equity in Property:" text={equityInProperty} />
+        <CalcStat label="Total Interest Paid:" text={totalInterestPaid} />
+        <CalcStat label="Property Price:" text={propertyPrice} />
       </div>
     </div>
   );

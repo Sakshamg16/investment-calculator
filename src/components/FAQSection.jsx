@@ -4,8 +4,13 @@ import CIFAQData from "../data/CIFAQData.json";
 
 function FAQSection({ data }) {
   return (
-    <div id="faq" className="faq-section">
-      <h2 className="faq-heading">Frequently Asked Questions</h2>
+    <div
+      id="faq"
+      className="bg-[#f9fafb] rounded-xl p-6 shadow-md self-stretch"
+    >
+      <h2 className="text-black text-3xl font-bold text-center mb-6 ">
+        Frequently Asked Questions
+      </h2>
       {data.map((item, index) => (
         <FAQItem key={index} question={item.question} answer={item.answer} />
       ))}

@@ -1,5 +1,4 @@
 import React from "react";
-import "../index.css";
 
 function CalcDropDownMenu({
   dropdownWidth,
@@ -9,15 +8,19 @@ function CalcDropDownMenu({
   dropdownChange,
 }) {
   return (
-    <div className="dropdown-container" style={{ width: dropdownWidth }}>
+    <div
+      className={`flex flex-col relative m-5`}
+      style={{ width: dropdownWidth }}
+    >
       {dropdownLabel && (
-        <label htmlFor="dropdown" className="input-label">
+        <label htmlFor="dropdown" className="mb-2 text-sm text-black">
           {dropdownLabel}
         </label>
       )}
-      <div className="dropdown-wrapper">
+      <div className="relative">
         <select
-          className="dropdown"
+          id="dropdown"
+          className="w-full px-3 py-2 text-base border-2 border-[#451e70] rounded-lg shadow-sm bg-white appearance-none h-[46px]"
           value={dropdownValue}
           onChange={dropdownChange}
         >
@@ -27,6 +30,9 @@ function CalcDropDownMenu({
             </option>
           ))}
         </select>
+        <span className="absolute right-2 top-1/2 transform -translate-y-1/2 pointer-events-none text-xs">
+          ▼
+        </span>
       </div>
     </div>
   );
