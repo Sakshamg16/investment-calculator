@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import {
   convertToTableFormat,
   downloadTableAsCSV,
-} from "../scripts/compoundInterest";
+} from "../../scripts/compoundInterest";
 import CalcTable from "./CalcTable";
 import { FaDownload } from "react-icons/fa"; // FontAwesome Download Icon
 

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import CalcInput from "./CalcInput";
-import CalcDropDownMenu from "./CalcDropDownMenu";
-import CalcButton from "./CalcButton";
-import { calculatePropertyGrowth } from "../scripts/propertyCalculations";
+import CalcInput from "../Inputs/CalcInput";
+import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
+import CalcButton from "../Inputs/CalcButton";
+import { calculatePropertyGrowth } from "../../scripts/propertyCalculations";
 
 function PropertyInputs({ setPropertyData, scrollToResults }) {
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);

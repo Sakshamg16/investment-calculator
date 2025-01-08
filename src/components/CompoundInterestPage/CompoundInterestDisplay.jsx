@@ -1,22 +1,22 @@
 import React, { useState, useRef, useEffect } from "react";
 import CompoundInterestInputs from "./CompoundInterestInputs";
 import CompoundInterestOutputs from "./CompoundInterestOutputs";
-import CalcHeader from "./CalcHeader";
-import TableDisplay from "./TableDisplay";
-import FAQSection from "./FAQSection";
-import PageTitle from "./PageTitle";
-import { convertToTableFormat } from "../scripts/compoundInterest";
-import CIFAQData from "../data/CIFAQData.json";
-import CalculatorGrid from "./CalculatorGrid";
+import CalcHeader from "../OtherLayout/CalcHeader";
+import TableDisplay from "../DataVisualisation/TableDisplay";
+import FAQSection from "../FAQ/FAQSection";
+import PageTitle from "../OtherLayout/PageTitle";
+import { convertToTableFormat } from "../../scripts/compoundInterest";
+import CIFAQData from "../../data/CIFAQData.json";
+import CalculatorGrid from "../Calculators/CalculatorGrid";
 import {
   defaultCompoundInterestYears,
   links,
   moneyGrowth,
   homeLoan,
   homeGrowth,
-} from "../data/initialData";
-import { assets } from "../assets/assets";
-import { setFavicon } from "../scripts/setFavicon";
+} from "../../data/initialData";
+import { assets } from "../../assets/assets";
+import { setFavicon } from "../../scripts/setFavicon";
 
 function CompoundInterestDisplay() {
   useEffect(() => {

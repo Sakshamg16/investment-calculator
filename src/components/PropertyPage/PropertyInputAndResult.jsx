@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import PropertyInputs from "./PropertyInputs";
-import CalcStat from "./CalcStat";
+import CalcStat from "../DataVisualisation/CalcStat";
 
 function PropertyInputAndResult({
   setPropertyData,

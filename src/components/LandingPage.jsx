@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
-import CalcHeader from "./CalcHeader";
-import PageTitle from "./PageTitle";
-import CalculatorGrid from "./CalculatorGrid";
+import CalcHeader from "./OtherLayout/CalcHeader";
+import PageTitle from "./OtherLayout/PageTitle";
+import CalculatorGrid from "./Calculators/CalculatorGrid";
 import { links, homeGrowth, homeLoan, moneyGrowth } from "../data/initialData";
 import { assets } from "../assets/assets";
 import { setFavicon } from "../scripts/setFavicon";

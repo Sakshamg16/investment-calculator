@@ -1,11 +1,7 @@
 import React, { useState } from "react";
-import {
-  convertToTableFormat,
-  convertToStackedChartFormat,
-} from "../scripts/compoundInterest";
-import CalcStat from "./CalcStat";
-import CalcStackedChart from "./CalcStackedChart";
-import { setFavicon } from "../scripts/setFavicon";
+import { convertToStackedChartFormat } from "../../scripts/compoundInterest";
+import CalcStat from "../DataVisualisation/CalcStat";
+import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
 
 function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   const graphData = convertToStackedChartFormat(compoundInterestYears);

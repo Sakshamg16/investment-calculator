@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import CalcInput from "./CalcInput";
-import CalcDropDownMenu from "./CalcDropDownMenu";
-import InlineInputAndDropdown from "./InlineInputAndDropdown";
-import CalcButton from "./CalcButton";
-import { calculateCI, convertToTableFormat } from "../scripts/compoundInterest";
+import CalcInput from "../Inputs/CalcInput";
+import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
+import InlineInputAndDropdown from "../Inputs/InlineInputAndDropdown";
+import CalcButton from "../Inputs/CalcButton";
+import { calculateCI } from "../../scripts/compoundInterest";
 
 function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   const [initialInvestment, setInitialInvestment] = useState("10000");

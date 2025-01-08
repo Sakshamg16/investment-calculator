@@ -1,30 +1,30 @@
 import React, { useEffect, useState } from "react";
 import PropertyInputAndResult from "./PropertyInputAndResult";
-import { setFavicon } from "../scripts/setFavicon";
+import { setFavicon } from "../../scripts/setFavicon";
 import {
   calculatePropertyGrowth,
   convertToIOData,
   convertToPIData,
   convertToCashflowData,
   convertToPropertyTable,
-} from "../scripts/propertyCalculations";
+} from "../../scripts/propertyCalculations";
 import {
   initialPropertyData,
   links,
   homeGrowth,
   homeLoan,
   moneyGrowth,
-} from "../data/initialData";
-import CalcSlider from "./CalcSlider";
-import CalcLineChart from "./CalcLineChart";
-import CalcStackedChart from "./CalcStackedChart";
-import TableDisplay from "./TableDisplay";
-import PageTitle from "./PageTitle";
-import PropertyGrowthFAQData from "../data/PropertyGrowthFAQData.json";
-import FAQSection from "./FAQSection";
-import CalculatorGrid from "./CalculatorGrid";
-import CalcHeader from "./CalcHeader";
-import { assets } from "../assets/assets";
+} from "../../data/initialData";
+import CalcSlider from "../Inputs/CalcSlider";
+import CalcLineChart from "../DataVisualisation/CalcLineChart";
+import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
+import TableDisplay from "../DataVisualisation/TableDisplay";
+import PageTitle from "../OtherLayout/PageTitle";
+import PropertyGrowthFAQData from "../../data/PropertyGrowthFAQData.json";
+import FAQSection from "../FAQ/FAQSection";
+import CalculatorGrid from "../Calculators/CalculatorGrid";
+import CalcHeader from "../OtherLayout/CalcHeader";
+import { assets } from "../../assets/assets";
 
 function PropertyMain() {
   useEffect(() => {

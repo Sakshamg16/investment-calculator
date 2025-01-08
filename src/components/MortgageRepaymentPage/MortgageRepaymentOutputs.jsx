@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import CalcStat from "./CalcStat";
-import CalcStackedChart from "./CalcStackedChart";
-import CalcSlider from "./CalcSlider";
-import { calculateMortgageDetails } from "../scripts/propertyCalculations";
-import PropertyInputs from "./PropertyInputs";
+import CalcStat from "../DataVisualisation/CalcStat";
+import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
+import CalcSlider from "../Inputs/CalcSlider";
+import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
+import PropertyInputs from "../PropertyPage/PropertyInputs";
 
 function MortgageRepaymentOutputs({
   minimumRepayment,

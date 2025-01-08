@@ -1,11 +1,10 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import CompoundInterestDisplay from "./components/CompoundInterestDisplay";
-import PropertyMain from "./components/PropertyMain";
-import ScrollToTop from "./components/ScrollToTop";
-import MortgageRepaymentMain from "./components/MortgageRepaymentMain";
+import CompoundInterestDisplay from "./components/CompoundInterestPage/CompoundInterestDisplay";
+import PropertyMain from "./components/PropertyPage/PropertyMain";
+import ScrollToTop from "./components/OtherLayout/ScrollToTop";
+import MortgageRepaymentMain from "./components/MortgageRepaymentPage/MortgageRepaymentMain";
 import LandingPage from "./components/LandingPage";
-
 import "./index.css";
 
 function App() {

@@ -1,6 +1,6 @@
 import React from "react";
 import FAQItem from "./FAQItem";
-import CIFAQData from "../data/CIFAQData.json";
+import CIFAQData from "../../data/CIFAQData.json";
 
 function FAQSection({ data }) {
   return (

@@ -1,25 +1,25 @@
 import React, { useState, useRef, useEffect } from "react";
 import MortgageRepaymentInputs from "./MortgageRepaymentInputs";
-import CalcHeader from "./CalcHeader";
-import PageTitle from "./PageTitle";
+import CalcHeader from "../OtherLayout/CalcHeader";
+import PageTitle from "../OtherLayout/PageTitle";
 import {
   defaultMortgageData,
   links,
   moneyGrowth,
   homeLoan,
   homeGrowth,
-} from "../data/initialData";
+} from "../../data/initialData";
 import {
   convertToPIData,
   convertToMortgageTable,
-} from "../scripts/propertyCalculations";
+} from "../../scripts/propertyCalculations";
 import MortgageRepaymentOutputs from "./MortgageRepaymentOutputs";
-import TableDisplay from "./TableDisplay";
-import FAQSection from "./FAQSection";
-import CalculatorGrid from "./CalculatorGrid";
-import MortgageRepaymentFAQData from "../data/MortgageRepaymentFAQData.json";
-import { assets } from "../assets/assets";
-import { setFavicon } from "../scripts/setFavicon";
+import TableDisplay from "../DataVisualisation/TableDisplay";
+import FAQSection from "../FAQ/FAQSection";
+import CalculatorGrid from "../Calculators/CalculatorGrid";
+import MortgageRepaymentFAQData from "../../data/MortgageRepaymentFAQData.json";
+import { assets } from "../../assets/assets";
+import { setFavicon } from "../../scripts/setFavicon";
 
 function MortgageRepaymentMain() {
   useEffect(() => {
