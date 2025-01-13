@@ -17,6 +17,7 @@ import {
 } from "../../data/initialData";
 import { assets } from "../../assets/assets";
 import { setFavicon } from "../../scripts/setFavicon";
+import CalcFooter from "../OtherLayout/CalcFooter";
 
 function CompoundInterestDisplay() {
   useEffect(() => {
@@ -71,6 +72,7 @@ function CompoundInterestDisplay() {
           title="Calculators that might interest you"
         />
       </div>
+      <CalcFooter />
     </div>
   );
 }

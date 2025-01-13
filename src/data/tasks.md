@@ -48,17 +48,18 @@ General:
 <!-- - Migrate CSS to TailWind CSS (think about different media sizes) -->
 
 - Ask ChatGPT for improvements for entire codebase
-    <!-- - Landing Page -->
-    <!-- - Adjust landing page for different media sizes -->
-    <!-- - Show calculator name in tab -->
-  <!-- - Implement accounting for inflation -->
-  <!-- - Find logo for investulator -->
-- Add page footer (need to think what this could be)
+  <!-- - Landing Page -->
+  <!-- - Adjust landing page for different media sizes -->
+  <!-- - Show calculator name in tab -->
+    <!-- - Implement accounting for inflation -->
+    <!-- - Find logo for investulator -->
+  <!-- - Add page footer (need to think what this could be) -->
 - Copywriting
 - Host on AWS
-- Legal disclaimers
-  <!-- - Configure Home tab to navigate to home page -->
-  <!-- - Check how website looks on mobile -->
-- Refactor folder structure
+  <!-- - Legal disclaimers -->
+    <!-- - Configure Home tab to navigate to home page -->
+    <!-- - Check how website looks on mobile -->
+  <!-- - Refactor folder structure -->
 - Fix CalcInput disable
 - Comeplete README to describe project
+- Update calcstackedchart to accept total as value

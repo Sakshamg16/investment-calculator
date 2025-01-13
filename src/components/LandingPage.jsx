@@ -5,6 +5,7 @@ import CalculatorGrid from "./Calculators/CalculatorGrid";
 import { links, homeGrowth, homeLoan, moneyGrowth } from "../data/initialData";
 import { assets } from "../assets/assets";
 import { setFavicon } from "../scripts/setFavicon";
+import CalcFooter from "./OtherLayout/CalcFooter";
 
 function LandingPage() {
   useEffect(() => {
@@ -19,13 +20,14 @@ function LandingPage() {
       <div class="c-mob:w-[28rem] c-xs:w-[35rem] c-sm:w-[45rem] c-md:w-[60rem] c-lg:w-[90rem] flex flex-col justify center mx-auto">
         <PageTitle
           title="Investulator"
-          subtitle=" Empowering your financial growth with insights that let your money work smarter, not harder."
+          subtitle="Empowering your financial growth with insights that let your money work smarter, not harder."
         />
         <CalculatorGrid
           calculators={calculators}
           title="Transform Numbers into Insights: Explore our Calculators"
         />
       </div>
+      <CalcFooter />
     </div>
   );
 }

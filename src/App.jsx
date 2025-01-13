@@ -5,6 +5,7 @@ import PropertyMain from "./components/PropertyPage/PropertyMain";
 import ScrollToTop from "./components/OtherLayout/ScrollToTop";
 import MortgageRepaymentMain from "./components/MortgageRepaymentPage/MortgageRepaymentMain";
 import LandingPage from "./components/LandingPage";
+import TOS from "./components/OtherLayout/TOS";
 import "./index.css";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           path="/mortgage-repayment-calculator"
           element={<MortgageRepaymentMain />}
         />
+        <Route path="/tos" element={<TOS />} />
       </Routes>
     </Router>
   );

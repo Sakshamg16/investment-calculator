@@ -25,6 +25,7 @@ import FAQSection from "../FAQ/FAQSection";
 import CalculatorGrid from "../Calculators/CalculatorGrid";
 import CalcHeader from "../OtherLayout/CalcHeader";
 import { assets } from "../../assets/assets";
+import CalcFooter from "../OtherLayout/CalcFooter";
 
 function PropertyMain() {
   useEffect(() => {
@@ -170,6 +171,7 @@ function PropertyMain() {
           />
         </div>
       </div>
+      <CalcFooter />
     </div>
   );
 }

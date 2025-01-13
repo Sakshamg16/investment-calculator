@@ -20,6 +20,7 @@ import CalculatorGrid from "../Calculators/CalculatorGrid";
 import MortgageRepaymentFAQData from "../../data/MortgageRepaymentFAQData.json";
 import { assets } from "../../assets/assets";
 import { setFavicon } from "../../scripts/setFavicon";
+import CalcFooter from "../OtherLayout/CalcFooter";
 
 function MortgageRepaymentMain() {
   useEffect(() => {
@@ -80,6 +81,7 @@ function MortgageRepaymentMain() {
           title="Calculators that might interest you"
         />
       </div>
+      <CalcFooter />
     </div>
   );
 }
