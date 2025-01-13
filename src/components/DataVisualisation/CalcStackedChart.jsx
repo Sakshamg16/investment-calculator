@@ -73,6 +73,7 @@ function CalcStackedChart({
   x_title,
   y_title,
   title,
+  stacked_title,
   height = 500,
 }) {
   const barData = datasets.map((dataset, index) => ({
@@ -84,7 +85,7 @@ function CalcStackedChart({
   }));
 
   const lineData = {
-    label: "Investment Value",
+    label: stacked_title,
     data: labels.map((_, i) =>
       datasets.reduce((sum, dataset) => sum + dataset.data[i], 0)
     ),

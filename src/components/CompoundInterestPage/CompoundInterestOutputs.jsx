@@ -39,6 +39,7 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
         x_title="Years"
         y_title="Investment Value"
         height="26rem"
+        stacked_title=" Investment Value"
       />
     </div>
   );

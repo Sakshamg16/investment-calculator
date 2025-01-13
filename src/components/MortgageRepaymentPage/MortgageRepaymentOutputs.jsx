@@ -70,6 +70,7 @@ function MortgageRepaymentOutputs({
         x_title="Years"
         height="25rem"
         title="Principal vs Interest paid over the Years"
+        stacked_title=" Total Paid"
       />
     </div>
   );

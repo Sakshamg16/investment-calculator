@@ -138,6 +138,7 @@ function PropertyMain() {
             x_title="Years"
             height="44rem"
             title="Principal vs Interest paid over the Years"
+            stacked_title=" Total Paid"
           />
         </div>
         {propertyInputData["propertyPurchaseReason"] == "Investment" && (
