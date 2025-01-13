@@ -1,5 +1,5 @@
 import React from "react";
-import CalculatorContainer from "./CalculatorContainer"; // Assuming you already have this component
+import CalculatorContainer from "./CalculatorContainer"; 
 
 function CalculatorGrid({ calculators, title }) {
   return (

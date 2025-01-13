@@ -5,7 +5,6 @@ function FAQItem({ question, answer }) {
 
   const toggleDropdown = () => setIsOpen(!isOpen);
 
-  // Convert newlines to `<br />` elements
   const renderAnswer = (text) =>
     text.split("\n").map((line, index) => (
       <span key={index}>
