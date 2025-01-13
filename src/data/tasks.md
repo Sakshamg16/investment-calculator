@@ -56,10 +56,10 @@ General:
   <!-- - Add page footer (need to think what this could be) -->
 - Copywriting
 - Host on AWS
-  <!-- - Legal disclaimers -->
-    <!-- - Configure Home tab to navigate to home page -->
-    <!-- - Check how website looks on mobile -->
-  <!-- - Refactor folder structure -->
-- Fix CalcInput disable
+    <!-- - Legal disclaimers -->
+      <!-- - Configure Home tab to navigate to home page -->
+      <!-- - Check how website looks on mobile -->
+    <!-- - Refactor folder structure -->
+  <!-- - Fix CalcInput disable -->
 - Comeplete README to describe project
-- Update calcstackedchart to accept total as value
+<!-- - Update calcstackedchart to accept total as value -->

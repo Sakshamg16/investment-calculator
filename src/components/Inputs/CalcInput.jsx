@@ -70,7 +70,10 @@ function CalcInput({
         className={`flex items-center relative border-2 border-[#451e70] rounded-lg shadow-sm bg-white p-2 ${
           position === "left" ? "pr-4" : "pl-4"
         }`}
-        style={{ width: `calc(${inputWidth} + 20px)` }}
+        style={{
+          width: `calc(${inputWidth} + 20px)`,
+          backgroundColor: isDisabled ? "#e0e0e0" : "white",
+        }}
       >
         {position === "left" && (
           <span className="absolute left-2 text-lg text-gray-700">{icon}</span>
@@ -83,7 +86,6 @@ function CalcInput({
           }`}
           style={{
             width: inputWidth,
-            backgroundColor: isDisabled ? "#e0e0e0" : "white",
             cursor: isDisabled ? "not-allowed" : "text",
           }}
           value={displayValue}
