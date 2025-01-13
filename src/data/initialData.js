@@ -16,8 +16,7 @@ export const homeGrowth = {
 export const homeLoan = {
   logoKey: "homeLoan",
   name: "Mortgage Repayment Calculator",
-  description:
-    "Track your property growth over time and maximize your returns.",
+  description: "Simplify your mortgage planning with real-time calculations.",
   navigateTo: "/mortgage-repayment-calculator",
 };
 
