@@ -61,6 +61,7 @@ function MortgageRepaymentOutputs({
         sliderColor="#451e70"
         title="Monthly Mortgage Repayment (starting at min)"
         onChangeFunction={handleRepaymentChange}
+        startValue={Number(minimumRepayment)}
       />
 
       <CalcStackedChart

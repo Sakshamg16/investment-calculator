@@ -9,6 +9,7 @@ function PropertyInputAndResult({
   equityInProperty,
   totalInterestPaid,
   propertyPrice,
+  currentRepayment,
 }) {
   const calculateRef = useRef(null);
   const scrollToResults = () => {
@@ -23,6 +24,7 @@ function PropertyInputAndResult({
       <PropertyInputs
         setPropertyData={setPropertyData}
         scrollToResults={scrollToResults}
+        currentRepayment={currentRepayment}
       />
       <div
         className="flex flex-col gap-5 c-mob:w-full c-lg:w-[30%]"

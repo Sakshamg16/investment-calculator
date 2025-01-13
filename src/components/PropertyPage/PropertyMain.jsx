@@ -39,7 +39,7 @@ function PropertyMain() {
   let propertyGrowthData = propertyData["propertyGrowthData"];
 
   let minRepayment = propertyGrowthData[0]["minimumRepayment"];
-  let maxRepayment = Math.round((minRepayment * 5) / 1000) * 1000;
+  let maxRepayment = Math.round((minRepayment * 4) / 1000) * 1000;
 
   const [timeframe, setTimeframe] = useState(10);
   const [newRepayment, setNewRepayment] = useState(minRepayment);
@@ -102,6 +102,7 @@ function PropertyMain() {
           equityInProperty={equityInProperty}
           totalInterestPaid={totalInterestPaid}
           propertyPrice={propertyPrice}
+          currentRepayment={newRepayment}
         />
         <div className="flex c-mob:flex-col c-lg:flex-row gap-12">
           <CalcSlider
@@ -110,6 +111,7 @@ function PropertyMain() {
             sliderColor="#451e70"
             title="Investment Timeframe (Years)"
             onChangeFunction={handleTimeframeChange}
+            startValue={10}
           />
           <CalcSlider
             startRange={Number(minRepayment)}
@@ -117,6 +119,7 @@ function PropertyMain() {
             sliderColor="#451e70"
             title="Monthly Mortgage Repayment (starting at min)"
             onChangeFunction={handleRepaymentChange}
+            startValue={Number(minRepayment)}
           />
         </div>
         <div className="w-full mt-20">

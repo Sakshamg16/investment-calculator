@@ -4,7 +4,11 @@ import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import CalcButton from "../Inputs/CalcButton";
 import { calculatePropertyGrowth } from "../../scripts/propertyCalculations";
 
-function PropertyInputs({ setPropertyData, scrollToResults }) {
+function PropertyInputs({
+  setPropertyData,
+  scrollToResults,
+  currentRepayment,
+}) {
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
   const [propertyPurchaseReason, setPropertyPurchaseReason] =
@@ -93,7 +97,7 @@ function PropertyInputs({ setPropertyData, scrollToResults }) {
 
     const propertyData = {
       propertyInputData: data,
-      propertyGrowthData: calculatePropertyGrowth(data),
+      propertyGrowthData: calculatePropertyGrowth(data, currentRepayment),
     };
 
     setPropertyData(propertyData);
