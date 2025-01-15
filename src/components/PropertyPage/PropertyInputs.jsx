@@ -105,6 +105,14 @@ function PropertyInputs({
     if (scrollToResults) scrollToResults();
   };
 
+  var errorMessage = "";
+  if (!loanTerm) {
+    errorMessage = "Please input the loan term";
+  }
+  if (loanTerm > 30) {
+    errorMessage = "Please enter a value up to 30 years";
+  }
+
   return (
     <div className="flex flex-col gap-5 c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[25rem] c-sm:w-[40rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
       <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">
@@ -178,7 +186,7 @@ function PropertyInputs({
               position="right"
               value={loanTerm}
               onChange={setLoanTerm}
-              errorMessage={!loanTerm && "Please input the Loan Term"}
+              errorMessage={errorMessage}
             />
             <CalcInput
               inputWidth={inputWidth}
