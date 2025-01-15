@@ -4,7 +4,10 @@ export default {
   theme: {
     extend: {
       screens: {
-        "c-mob": "480px",
+        "c-mob-xs": "360px",
+        "c-mob-s": "390px",
+        "c-mob-md": "430px",
+        "c-mob-lg": "480px",
         "c-xs": "600px",
         "c-sm": "768px",
         "c-md": "1024px",

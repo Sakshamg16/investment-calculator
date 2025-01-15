@@ -12,7 +12,7 @@ function CalcHeader({ links }) {
           alt="Investulator Logo"
           className="h-10 w-10"
         />
-        <div className="text-2xl text-[#451e70]">Investulator</div>
+        <div className="c-mob-xs:text-2xl  text-[#451e70]">Investulator</div>
       </div>
 
       {/* Links Section (Only rendered if links are provided) */}

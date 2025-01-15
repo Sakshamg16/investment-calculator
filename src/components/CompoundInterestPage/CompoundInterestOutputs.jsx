@@ -21,9 +21,9 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   var calc_stat_color = "#451e70";
 
   return (
-    <div className="flex flex-col c-mob:w-full c-lg:w-[65%]">
+    <div className="flex flex-col c-mob-xs:w-full c-lg:w-[65%]">
       <div
-        className="grid c-mob:grid-cols-1 c-lg:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
+        className="grid c-mob-xs:grid-cols-1 c-lg:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
         ref={calculateRef}
       >
         <CalcStat label="Investment Value:" text={total_amount} />

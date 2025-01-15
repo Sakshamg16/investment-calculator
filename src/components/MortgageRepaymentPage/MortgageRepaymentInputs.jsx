@@ -52,7 +52,7 @@ function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
     }
   };
   return (
-    <div className="flex flex-1 flex-col c-mob:w-[24rem] c-lg:w-[1/4] rounded-[2.5rem] bg-[#f9fafb] p-4">
+    <div className="flex flex-1 flex-col c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-lg:w-[1/4] rounded-[2.5rem] bg-[#f9fafb] p-4">
       <CalcInput
         inputWidth={inputWidth}
         labelName="Borrowed Amount:"

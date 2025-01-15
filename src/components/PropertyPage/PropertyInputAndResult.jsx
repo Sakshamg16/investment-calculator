@@ -20,14 +20,14 @@ function PropertyInputAndResult({
     }
   };
   return (
-    <div className="flex c-mob:flex-col c-lg:flex-row c-mob:items-center c-lg:items-start gap-4 m-6 mb-0">
+    <div className="flex c-mob-xs:flex-col c-lg:flex-row c-mob-xs:items-center c-lg:items-start gap-4 m-6 mb-0">
       <PropertyInputs
         setPropertyData={setPropertyData}
         scrollToResults={scrollToResults}
         currentRepayment={currentRepayment}
       />
       <div
-        className="flex flex-col gap-5 c-mob:w-full c-lg:w-[30%]"
+        className="flex flex-col gap-5 c-mob-xs:w-full c-lg:w-[30%]"
         ref={calculateRef}
       >
         <h3 className="ml-4 text-[#451e70;] font-bold text-left text-2xl ">

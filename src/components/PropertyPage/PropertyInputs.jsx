@@ -106,7 +106,7 @@ function PropertyInputs({
   };
 
   return (
-    <div className="flex flex-col gap-5 c-mob:w-[24rem] c-sm:w-[40rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
+    <div className="flex flex-col gap-5 c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[25rem] c-sm:w-[40rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
       <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">
         Property Details
       </h2>
@@ -114,7 +114,7 @@ function PropertyInputs({
       <div className="flex flex-col bg-[#f9fafb] gap-5 rounded-xl p-5">
         {/* Standard Inputs */}
         <div className="flex flex-col">
-          <div className="grid gap-3 c-mob:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3">
+          <div className="grid gap-3 c-mob-xs:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3">
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Property Purchase Reason:"

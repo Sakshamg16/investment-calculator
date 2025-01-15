@@ -38,7 +38,7 @@ function MortgageRepaymentOutputs({
   return (
     <div className="flex flex-col w-full">
       <div
-        className="grid c-mob:grid-cols-1 c-md:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
+        className="grid c-mob-xs:grid-cols-1 c-md:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
         ref={calculateRef}
       >
         <CalcStat

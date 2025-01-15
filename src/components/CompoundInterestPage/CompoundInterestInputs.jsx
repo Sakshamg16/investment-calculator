@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import InlineInputAndDropdown from "../Inputs/InlineInputAndDropdown";
@@ -15,6 +15,7 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   const [regularDepositFrequency, setRegularDepositFrequency] =
     useState("Monthly");
   const [annualDepositIncrease, setAnnualDepositIncrease] = useState("");
+  const [isMobileView, setIsMobileView] = useState(window.innerWidth < 480);
 
   const interest_rate_frequencies = [
     "Daily",
@@ -35,7 +36,14 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
     errorMessage = "Please enter a value up to 100";
   }
 
-  const inflation_values = ["Yes", "No"];
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobileView(window.innerWidth < 480);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const calculateCompoundInterest = () => {
     const data = {
@@ -56,7 +64,7 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
     }
   };
   return (
-    <div className="flex flex-1 flex-col rounded-[2.5rem] max-w-[30rem] bg-[#f9fafb] c-mob:w-[25rem] c-sm:w-[30rem] c-lg:w-[30%]">
+    <div className="flex flex-1 flex-col rounded-[2.5rem] max-w-[30rem] bg-[#f9fafb] c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-sm:w-[30rem] c-lg:w-[30%]">
       <CalcInput
         inputWidth={inputWidth}
         labelName="Initial Investment:"
@@ -68,19 +76,40 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
           !initialInvestment && "Please input your initial investment"
         }
       />
-      <InlineInputAndDropdown
-        inputWidth={inputWidth}
-        labelName="Interest Rate:"
-        icon="%"
-        position="right"
-        dropdownWidth={dropdownWidth}
-        items={interest_rate_frequencies}
-        value={interestRate}
-        onChange={setInterestRate}
-        errorMessage={!interestRate && "Please input the interest rate"}
-        dropdownValue={interestRateFrequency}
-        dropdownChange={(e) => setInterestRateFrequency(e.target.value)}
-      />
+      {isMobileView ? (
+        <>
+          <CalcInput
+            inputWidth={inputWidth}
+            labelName="Interest Rate:"
+            icon="%"
+            position="right"
+            value={interestRate}
+            onChange={setInterestRate}
+            errorMessage={!interestRate && "Please input the interest rate"}
+          />
+          <CalcDropDownMenu
+            dropdownWidth={dropdownWidth}
+            items={interest_rate_frequencies}
+            dropdownLabel="Interest Rate Frequency:"
+            dropdownValue={interestRateFrequency}
+            dropdownChange={(e) => setInterestRateFrequency(e.target.value)}
+          />
+        </>
+      ) : (
+        <InlineInputAndDropdown
+          inputWidth={inputWidth}
+          labelName="Interest Rate:"
+          icon="%"
+          position="right"
+          dropdownWidth={dropdownWidth}
+          items={interest_rate_frequencies}
+          value={interestRate}
+          onChange={setInterestRate}
+          errorMessage={!interestRate && "Please input the interest rate"}
+          dropdownValue={interestRateFrequency}
+          dropdownChange={(e) => setInterestRateFrequency(e.target.value)}
+        />
+      )}
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={compound_frequencies}
@@ -96,19 +125,40 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         labelFaded="(Up to 100 Years)"
         errorMessage={errorMessage}
       />
-      <InlineInputAndDropdown
-        inputWidth={inputWidth}
-        labelName="Regular Deposits:"
-        labelFaded="(Optional)"
-        position="left"
-        icon="$"
-        dropdownWidth={dropdownWidth}
-        items={interest_rate_frequencies}
-        value={regularDeposits}
-        onChange={setRegularDeposits}
-        dropdownValue={regularDepositFrequency}
-        dropdownChange={(e) => setRegularDepositFrequency(e.target.value)}
-      />
+      {isMobileView ? (
+        <>
+          <CalcInput
+            inputWidth={inputWidth}
+            labelName="Regular Deposits:"
+            labelFaded="(Optional)"
+            position="left"
+            icon="$"
+            value={regularDeposits}
+            onChange={setRegularDeposits}
+          />
+          <CalcDropDownMenu
+            dropdownWidth={dropdownWidth}
+            items={interest_rate_frequencies}
+            dropdownLabel="Deposit Frequency: "
+            dropdownValue={regularDepositFrequency}
+            dropdownChange={(e) => setRegularDepositFrequency(e.target.value)}
+          />
+        </>
+      ) : (
+        <InlineInputAndDropdown
+          inputWidth={inputWidth}
+          labelName="Regular Deposits:"
+          labelFaded="(Optional)"
+          position="left"
+          icon="$"
+          dropdownWidth={dropdownWidth}
+          items={interest_rate_frequencies}
+          value={regularDeposits}
+          onChange={setRegularDeposits}
+          dropdownValue={regularDepositFrequency}
+          dropdownChange={(e) => setRegularDepositFrequency(e.target.value)}
+        />
+      )}
       <CalcInput
         inputWidth={inputWidth}
         labelName="Annual Deposit % Increase:"
