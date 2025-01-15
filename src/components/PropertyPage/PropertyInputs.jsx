@@ -249,7 +249,8 @@ function PropertyInputs({
                 !deposit ||
                 !interestRate ||
                 !loanTerm ||
-                !propertyAppreciation
+                !propertyAppreciation ||
+                loanTerm > 30
               }
             />
           </div>
