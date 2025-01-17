@@ -67,6 +67,7 @@ function PropertyMain() {
       propertyInputData: propertyInputData,
       propertyGrowthData: newPropertyGrowthData,
     };
+    console.log(newPropertyData);
     setPropertyData(newPropertyData);
     let newTimeframe = newPropertyGrowthData.length;
     if (newTimeframe <= timeframe) {

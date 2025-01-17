@@ -398,7 +398,7 @@ export const initialPropertyData = {
     propertyAppreciation: 7,
     rentalIncome: 550,
     rentPaid: 350,
-    inflation: "Yes",
+    inflation: "No",
     stampDuty: 0,
     lmi: 0,
     solicitorFees: 0,
