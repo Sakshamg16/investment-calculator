@@ -31,12 +31,13 @@ function MortgageRepaymentMain() {
   const [mortgageData, setMortgageData] = useState(defaultMortgageData);
   const mortgageDetails = mortgageData["mortgageDetails"];
   const mortgageInputs = mortgageData["mortgageInputs"];
+  const loanTermTaken = mortgageDetails["loanTermTaken"];
+  const minimumRepayment = mortgageData["mortgageDetails"]["minimumRepayment"];
+
+  const [repayment, setRepayment] = useState(minimumRepayment);
 
   const [labels, datasets] = convertToPIData(mortgageDetails);
   let colors = ["#451e70", "#f50707"];
-
-  const loanTermTaken = mortgageDetails["loanTermTaken"];
-  const minimumRepayment = mortgageData["mortgageDetails"]["minimumRepayment"];
   const calculators = [moneyGrowth, homeGrowth, homeLoan];
 
   const scrollToResults = () => {
@@ -57,6 +58,7 @@ function MortgageRepaymentMain() {
           <MortgageRepaymentInputs
             setMortgageData={setMortgageData}
             scrollToResults={scrollToResults}
+            repayment={repayment}
           />
           <MortgageRepaymentOutputs
             minimumRepayment={minimumRepayment}
@@ -67,6 +69,7 @@ function MortgageRepaymentMain() {
             datasets={datasets}
             colors={colors}
             calculateRef={calculateRef}
+            setRepayment={setRepayment}
           />
         </div>
         <TableDisplay

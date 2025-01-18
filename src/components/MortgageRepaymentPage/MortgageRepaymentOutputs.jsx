@@ -14,6 +14,7 @@ function MortgageRepaymentOutputs({
   datasets,
   colors,
   calculateRef,
+  setRepayment,
 }) {
   var calc_stat_color = "#451e70";
   let maxRepayment = Math.round((minimumRepayment * 5) / 1000) * 1000;
@@ -33,6 +34,7 @@ function MortgageRepaymentOutputs({
     };
 
     setMortgageData(mortgageData);
+    setRepayment(value);
   };
 
   return (

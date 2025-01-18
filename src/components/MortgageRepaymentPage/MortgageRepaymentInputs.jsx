@@ -4,12 +4,11 @@ import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import CalcButton from "../Inputs/CalcButton";
 import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
 
-//   borrowedAmount,
-//   interestRate,
-//   loanTerm,
-//   repaymentFrequency,
-//   repaymentType = "Principal and Interest",
-function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
+function MortgageRepaymentInputs({
+  setMortgageData,
+  scrollToResults,
+  repayment,
+}) {
   const [interestRate, setInterestRate] = useState(6.34);
   const [repaymentType, setRepaymentType] = useState("Principal and Interest");
   const [borrowedAmount, setBorrowedAmount] = useState(450000);
@@ -40,7 +39,8 @@ function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
       Number(interestRate),
       Number(loanTerm),
       repaymentFrequency,
-      repaymentType
+      repaymentType,
+      repayment
     );
     const mortgageData = {
       mortgageInputs: data,
