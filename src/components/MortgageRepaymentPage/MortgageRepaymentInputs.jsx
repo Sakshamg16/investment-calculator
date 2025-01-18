@@ -51,6 +51,15 @@ function MortgageRepaymentInputs({
       scrollToResults();
     }
   };
+
+  var errorMessage = "";
+  if (!loanTerm) {
+    errorMessage = "Please input the loan term";
+  }
+  if (loanTerm > 30) {
+    errorMessage = "Please enter a value up to 30";
+  }
+
   return (
     <div className="flex flex-1 flex-col c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-lg:w-[1/4] rounded-[2.5rem] bg-[#f9fafb] p-4">
       <CalcInput
@@ -70,7 +79,7 @@ function MortgageRepaymentInputs({
         position="right"
         value={loanTerm}
         onChange={setLoanTerm}
-        errorMessage={!loanTerm && "Please input your Loan Term"}
+        errorMessage={errorMessage}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -100,7 +109,9 @@ function MortgageRepaymentInputs({
         width="120px"
         text="Calculate"
         onClick={processMortgageRepaymentData}
-        disabled={!borrowedAmount || !loanTerm || !interestRate}
+        disabled={
+          !borrowedAmount || !loanTerm || !interestRate || loanTerm > 30
+        }
       />
     </div>
   );

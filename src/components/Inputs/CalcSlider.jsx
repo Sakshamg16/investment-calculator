@@ -13,6 +13,9 @@ function CalcSlider({
   if (sliderValue > endRange) {
     setSliderValue(endRange);
   }
+  if (sliderValue < startRange) {
+    setSliderValue(startRange);
+  }
 
   const handleChange = (e) => {
     const value = Number(e.target.value);
