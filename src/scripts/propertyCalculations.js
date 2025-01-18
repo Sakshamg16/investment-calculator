@@ -182,7 +182,7 @@ export function calculatePropertyGrowth(
   let lastYearPropertyPrice = propertyPrice;
   let loanTermTaken = mortgageDetails["loanTermTaken"];
   let totalInterestPaid = 0;
-  let cumulativeInflationFactor = 1; 
+  let cumulativeInflationFactor = 1;
 
   for (let year = 1; year <= loanTermTaken; year++) {
     let annualCost = 0;
@@ -325,7 +325,7 @@ export function convertToPropertyTable(propertyData) {
     "Annual Principal Paid",
     "Annual Rental Income",
     "Cashflow",
-    "Minimum Monthly Mortgage Repayment",
+    `Minimum ${propertyData["propertyInputData"]["repaymentFrequency"]} Mortgage Repayment`,
     "Remaining Balance",
     "Appreciated Property Price",
     "Total Interest Paid",
