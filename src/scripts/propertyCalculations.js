@@ -182,7 +182,7 @@ export function calculatePropertyGrowth(
   let lastYearPropertyPrice = propertyPrice;
   let loanTermTaken = mortgageDetails["loanTermTaken"];
   let totalInterestPaid = 0;
-  let cumulativeInflationFactor = 1; // Tracks inflation over time
+  let cumulativeInflationFactor = 1; 
 
   for (let year = 1; year <= loanTermTaken; year++) {
     let annualCost = 0;

@@ -8,6 +8,8 @@ function PropertyInputs({
   setPropertyData,
   scrollToResults,
   currentRepayment,
+  timeframe,
+  setTimeframe,
 }) {
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
@@ -94,13 +96,17 @@ function PropertyInputs({
       propertyManagerFees: Number(propertyManagerFees),
       homeInsurance: Number(homeInsurance),
     };
-
+    const propertyGrowthData = calculatePropertyGrowth(data, currentRepayment);
     const propertyData = {
       propertyInputData: data,
-      propertyGrowthData: calculatePropertyGrowth(data, currentRepayment),
+      propertyGrowthData: propertyGrowthData,
     };
 
     setPropertyData(propertyData);
+    let newTimeframe = propertyGrowthData.length;
+    if (newTimeframe <= timeframe) {
+      setTimeframe(newTimeframe);
+    }
     setIsAdvancedOpen(false);
     if (scrollToResults) scrollToResults();
   };

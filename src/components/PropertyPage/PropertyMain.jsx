@@ -67,7 +67,6 @@ function PropertyMain() {
       propertyInputData: propertyInputData,
       propertyGrowthData: newPropertyGrowthData,
     };
-    console.log(newPropertyData);
     setPropertyData(newPropertyData);
     let newTimeframe = newPropertyGrowthData.length;
     if (newTimeframe <= timeframe) {
@@ -103,6 +102,7 @@ function PropertyMain() {
           equityInProperty={equityInProperty}
           totalInterestPaid={totalInterestPaid}
           propertyPrice={propertyPrice}
+          setTimeframe={setTimeframe}
           currentRepayment={newRepayment}
         />
         <div className="flex c-mob-xs:flex-col c-lg:flex-row gap-12">
