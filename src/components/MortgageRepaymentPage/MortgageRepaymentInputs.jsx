@@ -60,7 +60,7 @@ function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
         position="left"
         value={borrowedAmount}
         onChange={setBorrowedAmount}
-        errorMessage={!borrowedAmount && "Please input your Borrowed Amount"}
+        errorMessage={!borrowedAmount && "Please input Borrowed Amount"}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -79,9 +79,7 @@ function MortgageRepaymentInputs({ setMortgageData, scrollToResults }) {
         position="right"
         value={interestRate}
         onChange={setInterestRate}
-        errorMessage={
-          !interestRate && "Please input the interest rate on your loan"
-        }
+        errorMessage={!interestRate && "Please input the interest rate"}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}

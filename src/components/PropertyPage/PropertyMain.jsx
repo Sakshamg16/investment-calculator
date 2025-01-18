@@ -118,7 +118,10 @@ function PropertyMain() {
             startRange={Number(minRepayment)}
             endRange={Number(maxRepayment)}
             sliderColor="#451e70"
-            title="Monthly Mortgage Repayment (starting at min)"
+            title={
+              propertyInputData["repaymentFrequency"] +
+              " Mortgage Repayment (starting at min)"
+            }
             onChangeFunction={handleRepaymentChange}
             startValue={Number(minRepayment)}
           />

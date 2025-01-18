@@ -42,7 +42,7 @@ function MortgageRepaymentOutputs({
         ref={calculateRef}
       >
         <CalcStat
-          label="Net Monthly Minimum Mortgage Repayment:"
+          label={`Net ${mortgageInputs["repaymentFrequency"]}  Minimum Mortgage Repayment:`}
           text={minimumRepayment}
           size="50px"
           color={calc_stat_color}
@@ -59,7 +59,7 @@ function MortgageRepaymentOutputs({
         startRange={Number(minimumRepayment)}
         endRange={Number(maxRepayment)}
         sliderColor="#451e70"
-        title="Monthly Mortgage Repayment (starting at min)"
+        title={`${mortgageInputs["repaymentFrequency"]} Mortgage Repayment (starting at min)`}
         onChangeFunction={handleRepaymentChange}
         startValue={Number(minimumRepayment)}
       />
