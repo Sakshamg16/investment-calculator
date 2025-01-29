@@ -30,7 +30,7 @@ function TOS() {
         <div className="space-y-8">
           {termsData.map((section, index) => (
             <div key={index}>
-              <h2 className="text-[#451e70] text-2xl font-semibold mb-4">
+              <h2 className="text-[#451e70] text-2xl font-semibold mb-4 text-center c-md:text-left">
                 {section.heading}
               </h2>
               <p className="text-black text-base leading-relaxed">
