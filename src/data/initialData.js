@@ -458,7 +458,7 @@ export const initialPropertyData = {
       remainingBalance: 439292.81,
       deposit: 50000,
       cashflow: 557.34,
-      netProfit: 44626.27,
+      netProfit: 73226.27,
     },
     {
       year: 3,
@@ -479,7 +479,7 @@ export const initialPropertyData = {
       remainingBalance: 433409.52,
       deposit: 50000,
       cashflow: 917.84,
-      netProfit: 57015.6,
+      netProfit: 114215.6,
     },
     {
       year: 4,
@@ -500,7 +500,7 @@ export const initialPropertyData = {
       remainingBalance: 427142.18,
       deposit: 50000,
       cashflow: 1301.88,
-      netProfit: 72594,
+      netProfit: 158394,
     },
     {
       year: 5,
@@ -521,7 +521,7 @@ export const initialPropertyData = {
       remainingBalance: 420465.75,
       deposit: 50000,
       cashflow: 1710.98,
-      netProfit: 91582.84,
+      netProfit: 205982.84,
     },
     {
       year: 6,
@@ -542,7 +542,7 @@ export const initialPropertyData = {
       remainingBalance: 413353.51,
       deposit: 50000,
       cashflow: 2146.78,
-      netProfit: 114218.93,
+      netProfit: 257218.93,
     },
     {
       year: 7,
@@ -563,7 +563,7 @@ export const initialPropertyData = {
       remainingBalance: 405777.02,
       deposit: 50000,
       cashflow: 2611.03,
-      netProfit: 140755.52,
+      netProfit: 312355.52,
     },
     {
       year: 8,
@@ -584,7 +584,7 @@ export const initialPropertyData = {
       remainingBalance: 397705.97,
       deposit: 50000,
       cashflow: 3105.59,
-      netProfit: 171463.46,
+      netProfit: 371663.46,
     },
     {
       year: 9,
@@ -605,7 +605,7 @@ export const initialPropertyData = {
       remainingBalance: 389108.08,
       deposit: 50000,
       cashflow: 3632.43,
-      netProfit: 206632.41,
+      netProfit: 435432.41,
     },
     {
       year: 10,
@@ -626,7 +626,7 @@ export const initialPropertyData = {
       remainingBalance: 379948.97,
       deposit: 50000,
       cashflow: 4193.66,
-      netProfit: 246572.14,
+      netProfit: 503972.14,
     },
     {
       year: 11,
@@ -647,7 +647,7 @@ export const initialPropertyData = {
       remainingBalance: 370191.99,
       deposit: 50000,
       cashflow: 4791.52,
-      netProfit: 291613.96,
+      netProfit: 577613.96,
     },
     {
       year: 12,
@@ -668,7 +668,7 @@ export const initialPropertyData = {
       remainingBalance: 359798.13,
       deposit: 50000,
       cashflow: 5428.41,
-      netProfit: 342112.17,
+      netProfit: 656712.17,
     },
     {
       year: 13,
@@ -689,7 +689,7 @@ export const initialPropertyData = {
       remainingBalance: 348725.8,
       deposit: 50000,
       cashflow: 6106.87,
-      netProfit: 398445.75,
+      netProfit: 741645.75,
     },
     {
       year: 14,
@@ -710,7 +710,7 @@ export const initialPropertyData = {
       remainingBalance: 336930.73,
       deposit: 50000,
       cashflow: 6829.62,
-      netProfit: 461019.95,
+      netProfit: 832819.95,
     },
     {
       year: 15,
@@ -731,7 +731,7 @@ export const initialPropertyData = {
       remainingBalance: 324365.73,
       deposit: 50000,
       cashflow: 7599.54,
-      netProfit: 530268.18,
+      netProfit: 930668.18,
     },
     {
       year: 16,
@@ -752,7 +752,7 @@ export const initialPropertyData = {
       remainingBalance: 310980.55,
       deposit: 50000,
       cashflow: 8419.72,
-      netProfit: 606654,
+      netProfit: 1035654,
     },
     {
       year: 17,
@@ -773,7 +773,7 @@ export const initialPropertyData = {
       remainingBalance: 296721.65,
       deposit: 50000,
       cashflow: 9293.44,
-      netProfit: 690673.18,
+      netProfit: 1148273.18,
     },
     {
       year: 18,
@@ -794,7 +794,7 @@ export const initialPropertyData = {
       remainingBalance: 281532,
       deposit: 50000,
       cashflow: 10224.19,
-      netProfit: 782855.9,
+      netProfit: 1269055.9,
     },
     {
       year: 19,
@@ -815,7 +815,7 @@ export const initialPropertyData = {
       remainingBalance: 265350.84,
       deposit: 50000,
       cashflow: 11215.7,
-      netProfit: 883769.23,
+      netProfit: 1398569.23,
     },
     {
       year: 20,
@@ -836,7 +836,7 @@ export const initialPropertyData = {
       remainingBalance: 248113.45,
       deposit: 50000,
       cashflow: 12271.93,
-      netProfit: 994019.62,
+      netProfit: 1537419.62,
     },
     {
       year: 21,
@@ -857,7 +857,7 @@ export const initialPropertyData = {
       remainingBalance: 229750.89,
       deposit: 50000,
       cashflow: 13397.1,
-      netProfit: 1114255.68,
+      netProfit: 1686255.68,
     },
     {
       year: 22,
@@ -878,7 +878,7 @@ export const initialPropertyData = {
       remainingBalance: 210189.72,
       deposit: 50000,
       cashflow: 14595.72,
-      netProfit: 1245171.07,
+      netProfit: 1845771.07,
     },
     {
       year: 23,
@@ -899,7 +899,7 @@ export const initialPropertyData = {
       remainingBalance: 189351.68,
       deposit: 50000,
       cashflow: 15872.58,
-      netProfit: 1387507.72,
+      netProfit: 2016707.72,
     },
     {
       year: 24,
@@ -920,7 +920,7 @@ export const initialPropertyData = {
       remainingBalance: 167153.44,
       deposit: 50000,
       cashflow: 17232.78,
-      netProfit: 1542059.05,
+      netProfit: 2199859.05,
     },
     {
       year: 25,
@@ -941,7 +941,7 @@ export const initialPropertyData = {
       remainingBalance: 143506.21,
       deposit: 50000,
       cashflow: 18681.78,
-      netProfit: 1709673.67,
+      netProfit: 2396073.67,
     },
     {
       year: 26,
@@ -962,7 +962,7 @@ export const initialPropertyData = {
       remainingBalance: 118315.4,
       deposit: 50000,
       cashflow: 20225.35,
-      netProfit: 1891259.16,
+      netProfit: 2606259.16,
     },
     {
       year: 27,
@@ -983,7 +983,7 @@ export const initialPropertyData = {
       remainingBalance: 91480.26,
       deposit: 50000,
       cashflow: 21869.69,
-      netProfit: 2087786.2,
+      netProfit: 2831386.2,
     },
     {
       year: 28,
@@ -1004,7 +1004,7 @@ export const initialPropertyData = {
       remainingBalance: 62893.45,
       deposit: 50000,
       cashflow: 23621.35,
-      netProfit: 2300292.92,
+      netProfit: 3072492.92,
     },
     {
       year: 29,
@@ -1025,7 +1025,7 @@ export const initialPropertyData = {
       remainingBalance: 32440.63,
       deposit: 50000,
       cashflow: 25487.36,
-      netProfit: 2529889.62,
+      netProfit: 3330689.62,
     },
     {
       year: 30,
@@ -1046,7 +1046,7 @@ export const initialPropertyData = {
       remainingBalance: 0,
       deposit: 50000,
       cashflow: 27475.17,
-      netProfit: 2777763.79,
+      netProfit: 3607163.79,
     },
   ],
 };

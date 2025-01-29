@@ -392,14 +392,14 @@ export function calculatePropertyGrowth(
     const inflationAdjustedNetProfit =
       inflation === "Yes"
         ? (appreciatedPropertyPrice +
-            annualRentalIncome -
+            year * annualRentalIncome -
             remainingBalance -
             totalCost -
             deposit -
             totalPrincipalPaid) /
           cumulativeInflationFactor
         : appreciatedPropertyPrice +
-          annualRentalIncome -
+          year * annualRentalIncome -
           remainingBalance -
           totalCost -
           deposit -
