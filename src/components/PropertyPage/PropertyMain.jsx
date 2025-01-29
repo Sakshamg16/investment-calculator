@@ -35,6 +35,8 @@ function PropertyMain() {
 
   const [propertyData, setPropertyData] = useState(initialPropertyData);
 
+  console.log(propertyData);
+
   let propertyInputData = propertyData["propertyInputData"];
   let propertyGrowthData = propertyData["propertyGrowthData"];
 
@@ -44,14 +46,13 @@ function PropertyMain() {
   const [timeframe, setTimeframe] = useState(10);
   const [newRepayment, setNewRepayment] = useState(minRepayment);
 
-  let loanTermTaken = propertyGrowthData[timeframe - 1]["loanTermTaken"];
+  let loanTermTaken = propertyGrowthData[timeframe - 1].loanTermTaken.years;
 
-  let netProfit = propertyGrowthData[timeframe - 1]["netProfit"];
-  let equityInProperty = propertyGrowthData[timeframe - 1]["equityInProperty"];
-  let totalInterestPaid =
-    propertyGrowthData[timeframe - 1]["totalInterestPaid"];
+  let netProfit = propertyGrowthData[timeframe - 1].netProfit;
+  let equityInProperty = propertyGrowthData[timeframe - 1].equityInProperty;
+  let totalInterestPaid = propertyGrowthData[timeframe - 1].totalInterestPaid;
   let propertyPrice =
-    propertyGrowthData[timeframe - 1]["appreciatedPropertyPrice"];
+    propertyGrowthData[timeframe - 1].appreciatedPropertyPrice;
 
   const handleTimeframeChange = (value) => {
     setTimeframe(value);
@@ -62,7 +63,7 @@ function PropertyMain() {
       propertyInputData,
       newRepayment
     );
-    loanTermTaken = newPropertyGrowthData[0]["loanTermTaken"];
+    loanTermTaken = newPropertyGrowthData[0].loanTermTaken.years;
     let newPropertyData = {
       propertyInputData: propertyInputData,
       propertyGrowthData: newPropertyGrowthData,
@@ -86,6 +87,8 @@ function PropertyMain() {
   const cashflowLabels = ["Cashflow", "Annual Rental Income", "Annual Costs"];
 
   const calculators = [moneyGrowth, homeLoan, homeGrowth];
+
+  console.log(loanTermTaken);
 
   return (
     <div>

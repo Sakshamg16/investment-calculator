@@ -14,6 +14,9 @@ function MortgageRepaymentInputs({
   const [borrowedAmount, setBorrowedAmount] = useState(450000);
   const [loanTerm, setLoanTerm] = useState("30");
   const [repaymentFrequency, setRepaymentFrequency] = useState("Monthly");
+  const [initialOffset, setInitialOffset] = useState("");
+  const [offsetPayment, setOffsetPayment] = useState("");
+  const [offsetFrequency, setOffsetFrequency] = useState("Monthly");
 
   const repayment_types = [
     "1 year Interest only",
@@ -33,6 +36,9 @@ function MortgageRepaymentInputs({
       loanTerm: Number(loanTerm),
       repaymentFrequency: repaymentFrequency,
       repaymentType: repaymentType,
+      initialOffset: Number(initialOffset),
+      offsetPayment: Number(offsetPayment),
+      offsetFrequency: offsetFrequency,
     };
     const mortgageDetails = calculateMortgageDetails(
       Number(borrowedAmount),
@@ -40,7 +46,10 @@ function MortgageRepaymentInputs({
       Number(loanTerm),
       repaymentFrequency,
       repaymentType,
-      repayment
+      repayment,
+      Number(initialOffset),
+      Number(offsetPayment),
+      offsetFrequency
     );
     const mortgageData = {
       mortgageInputs: data,
@@ -61,7 +70,7 @@ function MortgageRepaymentInputs({
   }
 
   return (
-    <div className="flex flex-1 flex-col c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-lg:w-[1/4] rounded-[2.5rem] bg-[#f9fafb] p-4">
+    <div className="flex flex-1 flex-col c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-lg:w-[24rem] rounded-[2.5rem] bg-[#f9fafb] p-4">
       <CalcInput
         inputWidth={inputWidth}
         labelName="Borrowed Amount:"
@@ -103,6 +112,31 @@ function MortgageRepaymentInputs({
         dropdownLabel="Repayment Frequency:"
         dropdownValue={repaymentFrequency}
         dropdownChange={(e) => setRepaymentFrequency(e.target.value)}
+      />
+      <CalcInput
+        inputWidth={inputWidth}
+        labelName="Offset Balance:"
+        labelFaded=" (Optional)"
+        icon="$"
+        position="left"
+        value={initialOffset}
+        onChange={setInitialOffset}
+      />
+      <CalcInput
+        inputWidth={inputWidth}
+        labelName="Offset Additional Repayment:"
+        labelFaded=" (Optional)"
+        icon="$"
+        position="left"
+        value={offsetPayment}
+        onChange={setOffsetPayment}
+      />
+      <CalcDropDownMenu
+        dropdownWidth={dropdownWidth}
+        items={repayment_frequncy_items}
+        dropdownLabel="Offset Repayment Frequency:"
+        dropdownValue={offsetFrequency}
+        dropdownChange={(e) => setOffsetFrequency(e.target.value)}
       />
       <CalcButton
         color="#461e70"

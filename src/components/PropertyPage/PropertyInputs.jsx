@@ -24,7 +24,7 @@ function PropertyInputs({
   const [propertyAppreciation, setPropertyAppreciation] = useState(7);
   const [rentalIncome, setRentalIncome] = useState(550);
   const [repaymentType, setRepaymentType] = useState("Principal and Interest");
-  const [rentPaid, setRentPaid] = useState(350);
+  const [rentPaid, setRentPaid] = useState("");
   const [inflation, setInflation] = useState("No");
 
   const [stampDuty, setStampDuty] = useState("");
@@ -36,6 +36,9 @@ function PropertyInputs({
   const [propertyMaintenanceFees, setPropertyMaintenanceFees] = useState("");
   const [propertyManagerFees, setPropertyManagerFees] = useState("");
   const [homeInsurance, setHomeInsurance] = useState("");
+  const [initialOffset, setInitialOffset] = useState("");
+  const [offsetPayment, setOffsetPayment] = useState("");
+  const [offsetFrequency, setOffsetFrequency] = useState("Monthly");
 
   const [onlyInvestment, setOnlyInvestment] = useState(false);
   const [noPayStrata, setNoPayStrata] = useState(false);
@@ -95,6 +98,9 @@ function PropertyInputs({
       propertyMaintenaceFees: Number(propertyMaintenanceFees),
       propertyManagerFees: Number(propertyManagerFees),
       homeInsurance: Number(homeInsurance),
+      initialOffset: Number(initialOffset),
+      offsetPayment: Number(offsetPayment),
+      offsetFrequency: offsetFrequency,
     };
     const propertyGrowthData = calculatePropertyGrowth(data, currentRepayment);
     const propertyData = {
@@ -120,7 +126,7 @@ function PropertyInputs({
   }
 
   return (
-    <div className="flex flex-col gap-5 c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[25rem] c-sm:w-[40rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
+    <div className="flex flex-col gap-5 c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[25rem] c-sm:w-[42rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
       <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">
         Property Details
       </h2>
@@ -202,8 +208,7 @@ function PropertyInputs({
               value={propertyAppreciation}
               onChange={setPropertyAppreciation}
               errorMessage={
-                !propertyAppreciation &&
-                "Please input rate of Property Appreciation"
+                !propertyAppreciation && "Please input rate of appreciation"
               }
             />
             <CalcInput
@@ -377,6 +382,29 @@ function PropertyInputs({
               position="left"
               value={homeInsurance}
               onChange={setHomeInsurance}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Initial Offset Account Balance:"
+              icon="$"
+              position="left"
+              value={initialOffset}
+              onChange={setInitialOffset}
+            />
+            <CalcInput
+              inputWidth={inputWidth}
+              labelName="Offset Additional Repayments:"
+              icon="$"
+              position="left"
+              value={offsetPayment}
+              onChange={setOffsetPayment}
+            />
+            <CalcDropDownMenu
+              dropdownWidth={dropdownWidth}
+              dropdownLabel="Offset Repayment Frequency:"
+              dropdownValue={offsetFrequency}
+              dropdownChange={(e) => setOffsetFrequency(e.target.value)}
+              items={repayment_frequncy_items}
             />
           </div>
 

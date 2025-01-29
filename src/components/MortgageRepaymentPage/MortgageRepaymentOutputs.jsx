@@ -8,6 +8,8 @@ import PropertyInputs from "../PropertyPage/PropertyInputs";
 function MortgageRepaymentOutputs({
   minimumRepayment,
   loanTermTaken,
+  interetSaved,
+  timeSaved,
   mortgageInputs,
   setMortgageData,
   labels,
@@ -26,7 +28,10 @@ function MortgageRepaymentOutputs({
       mortgageInputs["loanTerm"],
       mortgageInputs["repaymentFrequency"],
       mortgageInputs["repaymentType"],
-      value
+      value,
+      mortgageInputs["initialOffset"],
+      mortgageInputs["offsetPayment"],
+      mortgageInputs["offsetFrequency"]
     );
     const mortgageData = {
       mortgageInputs: mortgageInputs,
@@ -36,7 +41,7 @@ function MortgageRepaymentOutputs({
     setMortgageData(mortgageData);
     setRepayment(value);
   };
-
+  console.log(loanTermTaken);
   return (
     <div className="flex flex-col w-full">
       <div
@@ -55,6 +60,31 @@ function MortgageRepaymentOutputs({
           size="50px"
           color={calc_stat_color}
         />
+        <CalcStat
+          label="Interest saved using Offset Account:"
+          text={interetSaved}
+          size="50px"
+          color={calc_stat_color}
+        />
+        <CalcStat
+          label="Time Saved using Offset Account:"
+          altText={
+            <span>
+              <span style={{ fontSize: "50px", marginRight: "4px" }}>
+                {timeSaved.years}
+              </span>
+              <span style={{ fontSize: "14px", marginRight: "12px" }}>
+                Years
+              </span>
+              <span style={{ fontSize: "50px", marginRight: "4px" }}>
+                {timeSaved.months}
+              </span>
+              <span style={{ fontSize: "14px" }}>Months</span>
+            </span>
+          }
+          // size="50px" // can remove or keep if used elsewhere in CalcStat
+          color={calc_stat_color}
+        />
       </div>
 
       <CalcSlider
@@ -71,7 +101,7 @@ function MortgageRepaymentOutputs({
         datasets={datasets}
         colors={colors}
         x_title="Years"
-        height="25rem"
+        height="35rem"
         title="Principal vs Interest paid over the Years"
         stacked_title=" Total Paid"
       />

@@ -1,11 +1,30 @@
-export function calculateMortgageDetails(
+// Helper to convert a total number of periods (e.g., 70) into "X years, Y months"
+function formatYearsAndMonths(totalPeriodsUsed, periodsPerYear) {
+  // Full years
+  const fullYears = Math.floor(totalPeriodsUsed / periodsPerYear);
+  // Remaining periods after extracting full years
+  const leftoverPeriods = totalPeriodsUsed % periodsPerYear;
+  // Convert leftover periods to months (approximately)
+  const leftoverMonths = Math.round((leftoverPeriods / periodsPerYear) * 12);
+
+  return { years: fullYears, months: leftoverMonths };
+}
+
+/**
+ * Internal mortgage calculation
+ * Returns detailed info (total interest, total periods used, etc.)
+ */
+function runMortgageCalculation({
   borrowedAmount,
   interestRate,
-  loanTerm,
-  repaymentFrequency,
-  repaymentType = "Principal and Interest",
-  customMortgageRepayment = null
-) {
+  loanTerm, // in years
+  repaymentFrequency, // 'Monthly', 'Fortnightly', 'Weekly'
+  repaymentType, // e.g. 'Principal and Interest' or '3 year Interest only'
+  customMortgageRepayment,
+  offsetInitial,
+  offsetContribution, // e.g., 200
+  offsetContributionFreq, // 'Monthly', 'Fortnightly', 'Weekly'
+}) {
   const frequencyToPeriods = {
     Monthly: 12,
     Fortnightly: 26,
@@ -13,13 +32,17 @@ export function calculateMortgageDetails(
   };
 
   if (!frequencyToPeriods[repaymentFrequency]) {
-    throw new Error("Invalid repayment frequency");
+    throw new Error(`Invalid repayment frequency: ${repaymentFrequency}`);
+  }
+  if (!frequencyToPeriods[offsetContributionFreq]) {
+    throw new Error(
+      `Invalid offset contribution frequency: ${offsetContributionFreq}`
+    );
   }
 
   const periodsPerYear = frequencyToPeriods[repaymentFrequency];
   const ratePerPeriod = interestRate / 100 / periodsPerYear;
 
-  // Extract interest-only years from repayment type
   const interestOnlyMatch = repaymentType.match(/(\d+) year Interest only/);
   const interestOnlyYears = interestOnlyMatch
     ? parseInt(interestOnlyMatch[1], 10)
@@ -29,69 +52,84 @@ export function calculateMortgageDetails(
   const remainingLoanTerm = loanTerm - interestOnlyYears;
   const remainingPeriods = remainingLoanTerm * periodsPerYear;
 
-  // Calculate minimum repayment for principal and interest years
+  // Minimum repayment for the principal-and-interest portion
   const adjustedMinimumRepayment =
     (borrowedAmount * ratePerPeriod) /
     (1 - Math.pow(1 + ratePerPeriod, -remainingPeriods));
 
-  // Ensure custom repayment meets the minimum requirement
   let repaymentAmount = customMortgageRepayment
     ? Math.max(customMortgageRepayment, adjustedMinimumRepayment)
     : adjustedMinimumRepayment;
 
   let remainingBalance = borrowedAmount;
-  let yearlyBreakdown = [];
+  let offsetAccountBalance = offsetInitial;
+
+  // Calculate how many offset additions happen per year
+  // We'll spread the offset contribution across each mortgage period proportionally:
+  const offsetPeriodsPerYear = frequencyToPeriods[offsetContributionFreq];
+  // For every 1 mortgage period, we add offsetContribution * ratio
+  const offsetRatio = offsetPeriodsPerYear / periodsPerYear;
+  const offsetAddedPerMortgagePeriod = offsetContribution * offsetRatio;
+
   let totalInterestPaid = 0;
-  let totalPrincipalPaid = 0; // Initialize total principal paid
+  let totalPrincipalPaid = 0;
+  let yearlyBreakdown = [];
+
+  // We'll track the exact count of periods used until loan is paid off
+  let totalPeriodsUsed = 0;
 
   for (let year = 1; year <= loanTerm; year++) {
     let interestPaidThisYear = 0;
     let principalPaidThisYear = 0;
 
-    // Iterate through periods in this year
     for (let period = 1; period <= periodsPerYear; period++) {
+      totalPeriodsUsed++;
+
       if (remainingBalance <= 0) {
         remainingBalance = 0;
         break;
       }
 
-      // Calculate interest for the period
-      const interestForPeriod = remainingBalance * ratePerPeriod;
+      // Add to offset account (proportionally, based on offset frequency vs. mortgage frequency)
+      offsetAccountBalance += offsetAddedPerMortgagePeriod;
+
+      // Effective balance to charge interest on
+      const effectiveBalance = Math.max(
+        remainingBalance - offsetAccountBalance,
+        0
+      );
+
+      // Interest for this period
+      const interestForPeriod = effectiveBalance * ratePerPeriod;
 
       let principalForPeriod = 0;
 
-      // Handle interest-only years
+      // During interest-only years
       if (year <= interestOnlyYears) {
-        principalForPeriod = 0; // No principal paid
+        principalForPeriod = 0;
       } else {
         principalForPeriod = repaymentAmount - interestForPeriod;
 
-        // Prevent repayment from exceeding the remaining balance
         if (principalForPeriod > remainingBalance) {
           principalForPeriod = remainingBalance;
           repaymentAmount = principalForPeriod + interestForPeriod;
         }
       }
 
-      // Accumulate interest and principal for this year
       interestPaidThisYear += interestForPeriod;
       principalPaidThisYear += principalForPeriod;
       remainingBalance -= principalForPeriod;
 
-      // Ensure remainingBalance doesn't go negative
       if (remainingBalance <= 0) {
         remainingBalance = 0;
         break;
       }
     }
 
-    // Update total principal paid
     totalPrincipalPaid += principalPaidThisYear;
+    totalInterestPaid += interestPaidThisYear;
 
-    // Add yearly data only if repayment occurred
     if (interestPaidThisYear > 0 || principalPaidThisYear > 0) {
-      totalInterestPaid += interestPaidThisYear;
-
       yearlyBreakdown.push({
         year,
         principalPaid: Math.round(principalPaidThisYear * 100) / 100,
@@ -99,23 +137,117 @@ export function calculateMortgageDetails(
         totalPaid:
           Math.round((principalPaidThisYear + interestPaidThisYear) * 100) /
           100,
-        remainingBalance: Math.max(Math.round(remainingBalance * 100) / 100, 0), // Ensure no negatives
+        remainingBalance: Math.max(Math.round(remainingBalance * 100) / 100, 0),
         totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
-        totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100, // Add total principal paid
+        totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
         remainingYears: loanTerm - year,
       });
     }
 
-    // Exit loop early when loan is paid off
-    if (remainingBalance <= 0) break;
+    if (remainingBalance <= 0) {
+      break;
+    }
   }
+
+  // How many total periods were actually used
+  const { years: finalYears, months: finalMonths } = formatYearsAndMonths(
+    totalPeriodsUsed,
+    periodsPerYear
+  );
 
   return {
     minimumRepayment: Math.round(adjustedMinimumRepayment * 100) / 100,
     repaymentAmount: Math.round(repaymentAmount * 100) / 100,
     totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
-    loanTermTaken: yearlyBreakdown.length,
+    totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
+    loanTermUsed: {
+      // For reporting the final time used to pay off
+      years: finalYears,
+      months: finalMonths,
+    },
     yearlyBreakdown,
+  };
+}
+
+/**
+ * Main function that calculates:
+ * 1) Mortgage details with offset
+ * 2) Mortgage details without offset (for comparison)
+ * Then returns:
+ * - interestSaved
+ * - timeSaved (in years + months)
+ */
+export function calculateMortgageDetails(
+  borrowedAmount,
+  interestRate,
+  loanTerm,
+  repaymentFrequency,
+  repaymentType = "Principal and Interest",
+  customMortgageRepayment = null,
+  offsetAccountInitial = 0,
+  offsetContribution = 0,
+  offsetContributionFrequency = "Monthly"
+) {
+  // 1) Run the calculation WITH offset
+  const withOffset = runMortgageCalculation({
+    borrowedAmount,
+    interestRate,
+    loanTerm,
+    repaymentFrequency,
+    repaymentType,
+    customMortgageRepayment,
+    offsetInitial: offsetAccountInitial,
+    offsetContribution,
+    offsetContributionFreq: offsetContributionFrequency,
+  });
+
+  // 2) Run the calculation WITHOUT offset (offset = 0)
+  const noOffset = runMortgageCalculation({
+    borrowedAmount,
+    interestRate,
+    loanTerm,
+    repaymentFrequency,
+    repaymentType,
+    customMortgageRepayment,
+    offsetInitial: 0,
+    offsetContribution: 0,
+    offsetContributionFreq: offsetContributionFrequency, // frequency doesn't matter if amount=0
+  });
+
+  // Calculate interest saved
+  const interestSaved =
+    noOffset.totalInterestPaid - withOffset.totalInterestPaid;
+  // Calculate time saved
+  // Convert each scenario's used time into total months
+  const noOffsetTotalMonths =
+    noOffset.loanTermUsed.years * 12 + noOffset.loanTermUsed.months;
+  const withOffsetTotalMonths =
+    withOffset.loanTermUsed.years * 12 + withOffset.loanTermUsed.months;
+  const monthsSaved = noOffsetTotalMonths - withOffsetTotalMonths;
+
+  let timeSavedYears = 0;
+  let timeSavedMonths = 0;
+  if (monthsSaved > 0) {
+    timeSavedYears = Math.floor(monthsSaved / 12);
+    timeSavedMonths = monthsSaved % 12;
+  }
+
+  return {
+    // Original data from the WITH offset scenario
+    minimumRepayment: withOffset.minimumRepayment,
+    repaymentAmount: withOffset.repaymentAmount,
+    totalInterestPaid: withOffset.totalInterestPaid,
+    totalPrincipalPaid: withOffset.totalPrincipalPaid,
+    loanTermTaken: withOffset.loanTermUsed, // { years, months }
+    yearlyBreakdown: withOffset.yearlyBreakdown,
+
+    // New metrics
+    interestSaved: Math.round(interestSaved * 100) / 100,
+    // Time saved in years/months
+    timeSaved: {
+      years: timeSavedYears,
+      months: timeSavedMonths,
+    },
   };
 }
 
@@ -143,6 +275,9 @@ export function calculatePropertyGrowth(
     propertyMaintenaceFees,
     propertyManagerFees,
     homeInsurance,
+    initialOffset,
+    offsetPayment,
+    offsetFrequency,
   },
   newRepayment = null
 ) {
@@ -166,7 +301,10 @@ export function calculatePropertyGrowth(
       loanTerm,
       repaymentFrequency,
       repaymentType,
-      newRepayment
+      newRepayment,
+      initialOffset,
+      offsetPayment,
+      offsetFrequency
     );
   } else {
     mortgageDetails = calculateMortgageDetails(
@@ -174,15 +312,24 @@ export function calculatePropertyGrowth(
       interestRate,
       loanTerm,
       repaymentFrequency,
-      repaymentType
+      repaymentType,
+      initialOffset,
+      offsetPayment,
+      offsetFrequency
     );
   }
 
   let minimumRepayment = mortgageDetails["minimumRepayment"];
   let lastYearPropertyPrice = propertyPrice;
-  let loanTermTaken = mortgageDetails["loanTermTaken"];
   let totalInterestPaid = 0;
   let cumulativeInflationFactor = 1;
+  let loanTermTaken;
+
+  if (mortgageDetails["loanTermTaken"]["months"] != 0) {
+    loanTermTaken = mortgageDetails["loanTermTaken"]["years"] + 1;
+  } else {
+    loanTermTaken = mortgageDetails["loanTermTaken"]["years"];
+  }
 
   for (let year = 1; year <= loanTermTaken; year++) {
     let annualCost = 0;
@@ -270,7 +417,7 @@ export function calculatePropertyGrowth(
       equityInProperty: Math.round(inflationAdjustedEquity * 100) / 100, // Updated key for equity
       totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
       totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
-      loanTermTaken: loanTermTaken,
+      loanTermTaken: mortgageDetails["loanTermTaken"],
       annualRentalIncome: Math.round(annualRentalIncome * 100) / 100,
       remainingBalance: remainingBalance,
       deposit: deposit,

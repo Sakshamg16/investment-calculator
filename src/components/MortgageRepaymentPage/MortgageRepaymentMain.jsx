@@ -31,8 +31,10 @@ function MortgageRepaymentMain() {
   const [mortgageData, setMortgageData] = useState(defaultMortgageData);
   const mortgageDetails = mortgageData["mortgageDetails"];
   const mortgageInputs = mortgageData["mortgageInputs"];
-  const loanTermTaken = mortgageDetails["loanTermTaken"];
+  const loanTermTaken = mortgageDetails["loanTermTaken"]["years"];
   const minimumRepayment = mortgageData["mortgageDetails"]["minimumRepayment"];
+  const interestSaved = mortgageDetails["interestSaved"];
+  const timeSaved = mortgageDetails["timeSaved"];
 
   const [repayment, setRepayment] = useState(minimumRepayment);
 
@@ -45,6 +47,8 @@ function MortgageRepaymentMain() {
       calculateRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  console.log(mortgageDetails);
 
   return (
     <div>
@@ -63,6 +67,8 @@ function MortgageRepaymentMain() {
           <MortgageRepaymentOutputs
             minimumRepayment={minimumRepayment}
             loanTermTaken={loanTermTaken}
+            interetSaved={interestSaved}
+            timeSaved={timeSaved}
             setMortgageData={setMortgageData}
             mortgageInputs={mortgageInputs}
             labels={labels}
