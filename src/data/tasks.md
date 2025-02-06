@@ -66,11 +66,12 @@ General:
     <!-- - Update calcstackedchart to accept total as value -->
     <!-- - Fix slider bug on property page -->
   <!-- - Header for landing page -->
-- add offset account
+<!-- - add offset account -->
 - add tax return on investment properties
 - fix bug when pressing calculate button advanced section
 <!-- - fix input misalignment bug
 - fix error message alignment -->
 - fix changing repayment frequency bug
 <!-- - initialise weekly rent paid by you to 0 -->
--
+- add Total cost and cashflow calculation FAQ
+<!-- - implement offset in mortgage repayment calculator too -->

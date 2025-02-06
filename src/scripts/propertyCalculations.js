@@ -281,7 +281,7 @@ export function calculatePropertyGrowth(
   },
   newRepayment = null
 ) {
-  let upfrontCost = stampDuty + solicitorFees + lmi + landTax;
+  let upfrontCost = stampDuty + solicitorFees + lmi;
   let annualRates = 4 * quarterlyRates;
   let annualStrata = 4 * quarterlyStrata;
   let annualRentalIncome = 52 * rentalIncome;
@@ -369,7 +369,8 @@ export function calculatePropertyGrowth(
       propertyMaintenaceFees +
       annualPropertyManagerFees +
       homeInsurance +
-      annualInterestPaid;
+      annualInterestPaid +
+      landTax;
 
     totalCost += annualCost;
     equityInProperty += annualEquityInProperty;
