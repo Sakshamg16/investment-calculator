@@ -5,17 +5,18 @@ import { assets } from "../../assets/assets";
 function CalcHeader({ links }) {
   return (
     <div className="bg-[#e6ecf2] text-[#451e70] flex justify-between items-center c-mob-xs:px-1 c-mob-lg:px-7 py-4 font-bold font-sans">
-      {/* Logo and Title */}
-      <div className="flex items-center gap-2">
+      {/* Logo and Title - wrapped in Link to home ("/") */}
+      <Link to="/" className="flex items-center gap-2">
         <img
           src={assets.growth}
           alt="Investulator Logo"
           className="h-10 w-10"
         />
-        <div className="c-mob-xs:text-xl c-mob-lg:text-2xl  text-[#451e70]">
+        <div className="c-mob-xs:text-xl c-mob-lg:text-2xl text-[#451e70]">
           Investulator
         </div>
-      </div>
+      </Link>
+
       {links && links.length > 0 && (
         <div className="flex c-mob-xs:gap-1 c-mob-lg:gap-5">
           {links.map((link, index) =>
