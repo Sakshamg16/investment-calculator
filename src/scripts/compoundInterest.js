@@ -13,7 +13,7 @@ function isNumericWhole(str) {
 
 function isNumeric(str) {
   const num = parseFloat(str);
-  return !isNaN(num) && num > 0;
+  return !isNaN(num) && num >= 0;
 }
 
 const validateInput = ({
@@ -23,7 +23,8 @@ const validateInput = ({
   regularDeposits,
   annualDepositIncrease,
 }) => {
-  if (!initialInvestment || !interestRate) {
+  console.log(!initialInvestment);
+  if (initialInvestment > 0 || !interestRate) {
     console.log("Initial Investment and Annual Interest are required");
     return false;
   }
