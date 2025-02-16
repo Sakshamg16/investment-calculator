@@ -23,8 +23,7 @@ const validateInput = ({
   regularDeposits,
   annualDepositIncrease,
 }) => {
-  console.log(!initialInvestment);
-  if (initialInvestment > 0 || !interestRate) {
+  if (initialInvestment < 0 || !interestRate) {
     console.log("Initial Investment and Annual Interest are required");
     return false;
   }

@@ -146,8 +146,31 @@ Visuals:
 
 - Sliding bar showing how increasing mortgage repayments increases principal amount paid, decreases interest paid and time to fully pay off mortgage.
 
-
 Disclaimer:
 This calculator is intended only as a tool to help estimate how your investments might grow over time, supporting the pursuit of your financial goals. It relies on various constant assumptions—such as interest rates and market conditions—that can change unexpectedly, so the results are approximate and not guarantees.
 
 Nothing here constitutes financial advice, and we disclaim any liability for decisions made based on this information. Always consult a licensed financial professional for personalized guidance before making any significant financial decisions.
+
+Tax Return on Investment Properties:
+
+Inputs:
+
+- Property Price
+- interest rate on loan
+- loan term
+- repayment frequency
+- repayment type
+- rates
+- strata
+- water
+- property maintenance fees
+- tenant advertising
+- weekly rent
+- land tax
+- marginal tax rate
+- home insurance
+- year property built in
+
+Outputs
+
+- Tax return (positive or negatively geared)
