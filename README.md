@@ -43,34 +43,33 @@ Scenarios are held in page memory and are not saved across reloads. Amounts use 
 
 The app uses React, React Router, Vite, Tailwind CSS, and Chart.js. Financial engines are plain JavaScript with strict checked JSDoc and shared type definitions; presentation and browser operations live separately.
 
-| Command                  | Purpose                                                                             |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| `npm run dev`            | Start the development server with live updates.                                     |
-| `npm run check`          | Check formatting, lint, types, unit coverage, mutation checks, and build.           |
-| `npm run format`         | Apply the shared Prettier style.                                                    |
-| `npm run format:check`   | Check formatting without editing files.                                             |
-| `npm run lint`           | Run ESLint with zero warnings allowed.                                              |
-| `npm run typecheck`      | Check the calculation, validation, data, presentation, and browser modules.         |
-| `npm run test:coverage`  | Run unit tests with coverage thresholds for the calculation and supporting modules. |
-| `npm run test:mutations` | Verify that tests detect ten deliberate errors in isolated temporary copies.        |
-| `npm test`               | Run calculation and presentation regression tests.                                  |
-| `npm run build`          | Build the production app into `dist/`.                                              |
-| `npm run preview`        | Preview an existing production build locally.                                       |
-| `npm run test:e2e`       | Run browser interaction and accessibility checks against the production build.      |
+| Command                 | Purpose                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------- |
+| `npm run dev`           | Start the development server with live updates.                                     |
+| `npm run check`         | Check formatting, lint, types, unit coverage, and build.                            |
+| `npm run format`        | Apply the shared Prettier style.                                                    |
+| `npm run format:check`  | Check formatting without editing files.                                             |
+| `npm run lint`          | Run ESLint with zero warnings allowed.                                              |
+| `npm run typecheck`     | Check the calculation, validation, data, presentation, and browser modules.         |
+| `npm run test:coverage` | Run unit tests with coverage thresholds for the calculation and supporting modules. |
+| `npm test`              | Run calculation and presentation regression tests.                                  |
+| `npm run build`         | Build the production app into `dist/`.                                              |
+| `npm run preview`       | Preview an existing production build locally.                                       |
+| `npm run test:e2e`      | Run browser interaction and accessibility checks against the production build.      |
 
-See the [testing guide](docs/TESTING.md) for the coverage map, numerical checks, mutation checks, debugging, and limits.
+See the [testing guide](docs/TESTING.md) for the coverage map, numerical checks, debugging, and limits.
 
 ### Browser tests
 
 Install Playwright's browsers once, then build and test:
 
 ```sh
-npx playwright install chromium firefox webkit
+npx playwright install chromium
 npm run build
 npm run test:e2e
 ```
 
-On Linux, use `npx playwright install --with-deps chromium firefox webkit` to also install system dependencies. Tests start their own preview server on port 4173. They cover desktop Chromium, Firefox, WebKit, and a mobile Chromium viewport; the mobile project is not a real-device Safari test.
+On Linux, use `npx playwright install --with-deps chromium` to also install system dependencies. Tests start their own preview server on port 4173. They cover desktop Chromium and a mobile Chromium viewport; the mobile project is not a real-device Safari test.
 
 Run a single project while developing:
 
