@@ -89,3 +89,45 @@ test('property advanced inputs, short terms and sliders stay synchronized', asyn
   await page.getByLabel('Property Purchase Reason:').selectOption('Owner Occupied');
   await expect(page.getByLabel(/^Weekly Rental Income:/)).toBeDisabled();
 });
+
+test('optional malformed amounts are blocked and zero amounts stay valid', async ({ page }) => {
+  await page.goto('/compound-interest-calculator');
+  const deposit = page.getByLabel(/^Regular Deposits:/);
+  await deposit.fill('.');
+  await expect(deposit).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByRole('button', { name: 'Calculate', exact: true })).toBeDisabled();
+  await deposit.fill('0');
+  await page.getByLabel('Initial Investment:', { exact: true }).fill('0');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(page.locator('table tbody tr').last()).toContainText('$0');
+  await expect(page.locator('body')).not.toContainText('NaN');
+});
+
+test('property validation handles cash purchases and invalid advanced amounts', async ({ page }) => {
+  await page.goto('/property-growth-calculator');
+  await page.getByLabel('Deposit:', { exact: true }).fill('500001');
+  await expect(page.getByRole('button', { name: 'Calculate', exact: true }).first()).toBeDisabled();
+  await page.getByLabel('Deposit:', { exact: true }).fill('500000');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).first().click();
+  await expect(page.getByRole('slider', { name: /Mortgage Repayment/ })).toBeDisabled();
+  await expect(page.locator('table tbody tr')).toHaveCount(30);
+  await page.getByText('Advanced Details (Optional)', { exact: false }).click();
+  await page.getByLabel('Initial Offset Account Balance:', { exact: true }).fill('.');
+  await expect(page.getByRole('button', { name: 'Calculate', exact: true }).last()).toBeDisabled();
+});
+
+test('numeric entry keeps decimal digits and permits keyboard editing', async ({ page }) => {
+  await page.goto('/compound-interest-calculator');
+  const rate = page.getByLabel('Interest Rate:', { exact: true });
+  await rate.fill('0');
+  await rate.press('End');
+  await rate.pressSequentially('.05');
+  await expect(rate).toHaveValue('0.05');
+  await rate.press('ArrowLeft');
+  await rate.press('ArrowLeft');
+  await rate.press('ArrowLeft');
+  await rate.press('Delete');
+  await expect(rate).toHaveValue('005');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(page.locator('body')).not.toContainText('NaN');
+});

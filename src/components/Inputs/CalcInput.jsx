@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useRef, useLayoutEffect } from "react";
 
 function CalcInput({
   inputWidth,
@@ -10,51 +10,37 @@ function CalcInput({
   onChange,
   errorMessage,
   isDisabled = false,
+  allowNegative = false,
 }) {
   const inputId = useId();
 
-  const formatNumberWithCommas = (number) => {
-    if (number === "") return "";
-    const numberStr = number.toString(); // Ensure it's a string
-    const parts = numberStr.split(".");
-    parts[0] = Number(parts[0]).toLocaleString(); // Format integer part with commas
-    return parts.length > 1 ? parts.join(".") : parts[0]; // Rejoin with decimal if present
-  };
+  const inputRef = useRef(null);
+  const pendingCaretRef = useRef(null);
+  const text = String(value ?? '');
+  const [whole, fraction] = text.split('.');
+  const displayValue = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') +
+    (fraction === undefined ? '' : '.' + fraction);
 
-  const displayValue = formatNumberWithCommas(value);
+  useLayoutEffect(() => {
+    if (pendingCaretRef.current === null || !inputRef.current) return;
+    const position = pendingCaretRef.current;
+    let digits = 0;
+    let caret = 0;
+    while (caret < displayValue.length && digits < position) {
+      if (displayValue[caret] !== ',') digits++;
+      caret++;
+    }
+    inputRef.current.setSelectionRange(caret, caret);
+    pendingCaretRef.current = null;
+  }, [displayValue]);
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (event) => {
     if (isDisabled) return;
-    const rawInput = e.target.value.replace(/,/g, "");
-    if (/^\d*\.?\d*$/.test(rawInput)) {
+    const rawInput = event.target.value.replace(/,/g, '');
+    const pattern = allowNegative ? /^-?\d*\.?\d*$/ : /^\d*\.?\d*$/;
+    if (pattern.test(rawInput)) {
+      pendingCaretRef.current = event.target.value.slice(0, event.target.selectionStart).replace(/,/g, '').length;
       onChange(rawInput);
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if (isDisabled) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-    const char = e.key;
-    const allowedKeys = [
-      "Backspace",
-      "ArrowLeft",
-      "ArrowRight",
-      "Tab",
-      "Delete",
-      "Home",
-      "End",
-      "Enter",
-      "Escape",
-    ];
-    const isDigit = /^[0-9]$/.test(char);
-
-    if (!isDigit && char !== "." && !allowedKeys.includes(char)) {
-      e.preventDefault();
-    }
-
-    if (char === "." && displayValue.includes(".")) {
-      e.preventDefault();
     }
   };
 
@@ -82,6 +68,7 @@ function CalcInput({
         )}
         <input
           type="text"
+          ref={inputRef}
           id={inputId}
           aria-invalid={!!errorMessage}
           aria-describedby={errorMessage ? `${inputId}-error` : undefined}
@@ -94,7 +81,6 @@ function CalcInput({
           }}
           value={displayValue}
           onChange={handleInputChange}
-          onKeyDown={handleKeyDown}
           inputMode="decimal"
           disabled={isDisabled}
         />

@@ -1,3 +1,5 @@
+import { useCalculatorForm } from "../../hooks/useCalculatorForm.js";
+import { parseCompoundInputs } from "../../validation/calculators.js";
 import { compoundDefaults } from "../../data/defaults.js";
 import { useState, useEffect } from "react";
 import CalcInput from "../Inputs/CalcInput";
@@ -7,14 +9,9 @@ import CalcButton from "../Inputs/CalcButton";
 import { calculateCI } from "../../scripts/compoundInterest";
 
 function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
-  const [initialInvestment, setInitialInvestment] = useState(compoundDefaults.initialInvestment);
-  const [interestRate, setInterestRate] = useState(compoundDefaults.interestRate);
-  const [interestRateFrequency, setInterestRateFrequency] = useState(compoundDefaults.interestRateFrequency);
-  const [compoundFrequency, setCompoundFrequency] = useState(compoundDefaults.compoundFrequency);
-  const [years, setYears] = useState(compoundDefaults.years);
-  const [regularDeposits, setRegularDeposits] = useState(compoundDefaults.regularDeposits || "");
-  const [regularDepositFrequency, setRegularDepositFrequency] = useState(compoundDefaults.regularDepositFrequency);
-  const [annualDepositIncrease, setAnnualDepositIncrease] = useState(compoundDefaults.annualDepositIncrease || "");
+  const { values, setField, validation, calculate, calculationError } = useCalculatorForm({ ...compoundDefaults, regularDeposits: "", annualDepositIncrease: "" }, parseCompoundInputs);
+  const { initialInvestment, interestRate, interestRateFrequency, compoundFrequency, years, regularDeposits, regularDepositFrequency, annualDepositIncrease } = values;
+  const errors = validation.errors;
   const [isMobileView, setIsMobileView] = useState(window.innerWidth < 480);
 
   const interest_rate_frequencies = [
@@ -28,14 +25,6 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   var inputWidth = "200px";
   var dropdownWidth = "160px";
 
-  var errorMessage = "";
-  if (!Number.isInteger(Number(years)) || Number(years) <= 0) {
-    errorMessage = "Please enter whole years greater than 0";
-  }
-  if (Number(years) > 100) {
-    errorMessage = "Please enter a value up to 100";
-  }
-
   useEffect(() => {
     const handleResize = () => {
       setIsMobileView(window.innerWidth < 480);
@@ -46,18 +35,8 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   }, []);
 
   const calculateCompoundInterest = () => {
-    const data = {
-      initialInvestment: Number(initialInvestment),
-      interestRate: Number(interestRate),
-      interestRateFrequency: interestRateFrequency,
-      compoundFrequency: compoundFrequency,
-      years: Number(years),
-      regularDeposits: Number(regularDeposits),
-      regularDepositFrequency: regularDepositFrequency,
-      annualDepositIncrease: Number(annualDepositIncrease),
-    };
-
-    var compoundInterestYears = calculateCI(data);
+    const compoundInterestYears = calculate(calculateCI);
+    if (compoundInterestYears === null) return;
     setCompoundInterestYears(compoundInterestYears);
     if (scrollToResults) {
       scrollToResults();
@@ -71,10 +50,8 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         icon="$"
         position="left"
         value={initialInvestment}
-        onChange={setInitialInvestment}
-        errorMessage={
-          !initialInvestment && "Please input your initial investment"
-        }
+        errorMessage={errors.initialInvestment}
+        onChange={(value) => setField("initialInvestment", value)}
       />
       {isMobileView ? (
         <>
@@ -84,15 +61,15 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
             icon="%"
             position="right"
             value={interestRate}
-            onChange={setInterestRate}
-            errorMessage={!interestRate && "Please input the interest rate"}
+        errorMessage={errors.interestRate}
+            onChange={(value) => setField("interestRate", value)}
           />
           <CalcDropDownMenu
             dropdownWidth={dropdownWidth}
             items={interest_rate_frequencies}
             dropdownLabel="Interest Rate Frequency:"
             dropdownValue={interestRateFrequency}
-            dropdownChange={(e) => setInterestRateFrequency(e.target.value)}
+            dropdownChange={(e) => setField("interestRateFrequency", e.target.value)}
           />
         </>
       ) : (
@@ -104,10 +81,10 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
           dropdownWidth={dropdownWidth}
           items={interest_rate_frequencies}
           value={interestRate}
-          onChange={setInterestRate}
-          errorMessage={!interestRate && "Please input the interest rate"}
+        errorMessage={errors.interestRate}
+          onChange={(value) => setField("interestRate", value)}
           dropdownValue={interestRateFrequency}
-          dropdownChange={(e) => setInterestRateFrequency(e.target.value)}
+          dropdownChange={(e) => setField("interestRateFrequency", e.target.value)}
         />
       )}
       <CalcDropDownMenu
@@ -115,15 +92,15 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         items={compound_frequencies}
         dropdownLabel="Compound Frequency:"
         dropdownValue={compoundFrequency}
-        dropdownChange={(e) => setCompoundFrequency(e.target.value)}
+        dropdownChange={(e) => setField("compoundFrequency", e.target.value)}
       />
       <CalcInput
         inputWidth={inputWidth}
         labelName="Years:"
         value={years}
-        onChange={setYears}
+        errorMessage={errors.years}
+        onChange={(value) => setField("years", value)}
         labelFaded="(Up to 100 Years)"
-        errorMessage={errorMessage}
       />
       {isMobileView ? (
         <>
@@ -134,14 +111,15 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
             position="left"
             icon="$"
             value={regularDeposits}
-            onChange={setRegularDeposits}
+        errorMessage={errors.regularDeposits}
+            onChange={(value) => setField("regularDeposits", value)}
           />
           <CalcDropDownMenu
             dropdownWidth={dropdownWidth}
             items={interest_rate_frequencies}
             dropdownLabel="Deposit Frequency: "
             dropdownValue={regularDepositFrequency}
-            dropdownChange={(e) => setRegularDepositFrequency(e.target.value)}
+            dropdownChange={(e) => setField("regularDepositFrequency", e.target.value)}
           />
         </>
       ) : (
@@ -154,9 +132,10 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
           dropdownWidth={dropdownWidth}
           items={interest_rate_frequencies}
           value={regularDeposits}
-          onChange={setRegularDeposits}
+        errorMessage={errors.regularDeposits}
+          onChange={(value) => setField("regularDeposits", value)}
           dropdownValue={regularDepositFrequency}
-          dropdownChange={(e) => setRegularDepositFrequency(e.target.value)}
+          dropdownChange={(e) => setField("regularDepositFrequency", e.target.value)}
         />
       )}
       <CalcInput
@@ -166,20 +145,16 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         icon="%"
         position="right"
         value={annualDepositIncrease}
-        onChange={setAnnualDepositIncrease}
+        errorMessage={errors.annualDepositIncrease}
+        onChange={(value) => setField("annualDepositIncrease", value)}
       />
+      {calculationError && <p role="alert" className="mx-5 text-sm text-red-500">{calculationError}</p>}
       <CalcButton
         color="#461e70"
         width="120px"
         text="Calculate"
         onClick={calculateCompoundInterest}
-        disabled={
-          !Number.isInteger(Number(years)) ||
-          Number(years) <= 0 ||
-          Number(years) > 100 ||
-          !initialInvestment ||
-          !interestRate
-        }
+        disabled={!validation.valid}
       />
     </div>
   );

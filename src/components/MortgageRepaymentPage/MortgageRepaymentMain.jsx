@@ -28,7 +28,7 @@ function MortgageRepaymentMain() {
   const [mortgageData, setMortgageData] = useState(defaultMortgageData);
   const mortgageDetails = mortgageData["mortgageDetails"];
   const mortgageInputs = mortgageData["mortgageInputs"];
-  const loanTermTaken = mortgageDetails["loanTermTaken"]["years"];
+  const loanTermTaken = Number((mortgageDetails.loanTermTaken.years + mortgageDetails.loanTermTaken.months / 12).toFixed(2));
   const minimumRepayment = mortgageData["mortgageDetails"]["minimumRepayment"];
   const interestSaved = mortgageDetails["interestSaved"];
   const timeSaved = mortgageDetails["timeSaved"];
@@ -63,7 +63,7 @@ function MortgageRepaymentMain() {
           <MortgageRepaymentOutputs
             minimumRepayment={minimumRepayment}
             loanTermTaken={loanTermTaken}
-            interetSaved={interestSaved}
+            interestSaved={interestSaved}
             timeSaved={timeSaved}
             setMortgageData={setMortgageData}
             mortgageInputs={mortgageInputs}

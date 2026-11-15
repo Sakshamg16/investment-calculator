@@ -8,19 +8,15 @@ export function convertToTableFormat(yearlyCompoundInterestData) {
     "Investment Value",
   ];
   const rows = [];
-  let previousYearInterest = 0;
-  let previousYearDeposit = 0;
 
   for (const yearData of yearlyCompoundInterestData.yearlyData) {
     const year = yearData.year;
-    const yearDeposit = yearData.totalDeposits - previousYearDeposit;
-    const interestYear = yearData.interestAccrued - previousYearInterest;
+    const yearDeposit = yearData.annualDeposits;
+    const interestYear = yearData.annualInterest;
     const totalDeposit = yearData.initialInvestment + yearData.totalDeposits;
     const totalInterest = yearData.interestAccrued;
     const total = yearData.totalAmount;
 
-    previousYearInterest = yearData.interestAccrued;
-    previousYearDeposit = yearData.totalDeposits;
 
     const tableRow = [
       year,

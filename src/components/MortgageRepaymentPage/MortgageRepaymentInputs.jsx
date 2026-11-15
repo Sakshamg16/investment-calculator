@@ -1,5 +1,6 @@
+import { useCalculatorForm } from "../../hooks/useCalculatorForm.js";
+import { parseMortgageInputs } from "../../validation/calculators.js";
 import { mortgageDefaults } from "../../data/defaults.js";
-import { useState } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import CalcButton from "../Inputs/CalcButton";
@@ -10,14 +11,9 @@ function MortgageRepaymentInputs({
   scrollToResults,
   setRepayment,
 }) {
-  const [interestRate, setInterestRate] = useState(mortgageDefaults.interestRate);
-  const [repaymentType, setRepaymentType] = useState(mortgageDefaults.repaymentType);
-  const [borrowedAmount, setBorrowedAmount] = useState(mortgageDefaults.borrowedAmount);
-  const [loanTerm, setLoanTerm] = useState(mortgageDefaults.loanTerm);
-  const [repaymentFrequency, setRepaymentFrequency] = useState(mortgageDefaults.repaymentFrequency);
-  const [initialOffset, setInitialOffset] = useState(mortgageDefaults.initialOffset || "");
-  const [offsetPayment, setOffsetPayment] = useState(mortgageDefaults.offsetPayment || "");
-  const [offsetFrequency, setOffsetFrequency] = useState(mortgageDefaults.offsetFrequency);
+  const { values, setField, validation, calculate, calculationError } = useCalculatorForm({ ...mortgageDefaults, initialOffset: "", offsetPayment: "" }, parseMortgageInputs);
+  const { interestRate, repaymentType, borrowedAmount, loanTerm, repaymentFrequency, initialOffset, offsetPayment, offsetFrequency } = values;
+  const errors = validation.errors;
 
   const repayment_types = [
     "1 year Interest only",
@@ -31,17 +27,9 @@ function MortgageRepaymentInputs({
   const repayment_frequncy_items = ["Weekly", "Fortnightly", "Monthly"];
 
   const processMortgageRepaymentData = () => {
-    const data = {
-      borrowedAmount: Number(borrowedAmount),
-      interestRate: Number(interestRate),
-      loanTerm: Number(loanTerm),
-      repaymentFrequency: repaymentFrequency,
-      repaymentType: repaymentType,
-      initialOffset: Number(initialOffset),
-      offsetPayment: Number(offsetPayment),
-      offsetFrequency: offsetFrequency,
-    };
-    const mortgageDetails = calculateMortgageDetails({ borrowedAmount: Number(borrowedAmount), interestRate: Number(interestRate), loanTerm: Number(loanTerm), repaymentFrequency: repaymentFrequency, repaymentType: repaymentType, customMortgageRepayment: null, initialOffset: Number(initialOffset), offsetPayment: Number(offsetPayment), offsetFrequency: offsetFrequency });
+    const data = validation.data;
+    const mortgageDetails = calculate(calculateMortgageDetails);
+    if (mortgageDetails === null) return;
     const mortgageData = {
       mortgageInputs: data,
       mortgageDetails: mortgageDetails,
@@ -53,17 +41,6 @@ function MortgageRepaymentInputs({
     }
   };
 
-  const interestOnlyYears = Number(repaymentType.match(/^(\d+) year/)?.[1] ?? 0);
-  const invalidTerm = !Number.isInteger(Number(loanTerm)) || Number(loanTerm) <= interestOnlyYears || Number(loanTerm) > 30;
-
-  var errorMessage = "";
-  if (invalidTerm) {
-    errorMessage = "Enter whole years longer than the interest-only period";
-  }
-  if (loanTerm > 30) {
-    errorMessage = "Please enter a value up to 30";
-  }
-
   return (
     <div className="flex flex-1 flex-col c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-lg:w-[24rem] rounded-[2.5rem] bg-[#f9fafb] p-4">
       <CalcInput
@@ -72,8 +49,8 @@ function MortgageRepaymentInputs({
         icon="$"
         position="left"
         value={borrowedAmount}
-        onChange={setBorrowedAmount}
-        errorMessage={!borrowedAmount && "Please input Borrowed Amount"}
+        errorMessage={errors.borrowedAmount}
+        onChange={(value) => setField("borrowedAmount", value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -82,8 +59,8 @@ function MortgageRepaymentInputs({
         icon="Years"
         position="right"
         value={loanTerm}
-        onChange={setLoanTerm}
-        errorMessage={errorMessage}
+        errorMessage={errors.loanTerm}
+        onChange={(value) => setField("loanTerm", value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -91,22 +68,22 @@ function MortgageRepaymentInputs({
         icon="%"
         position="right"
         value={interestRate}
-        onChange={setInterestRate}
-        errorMessage={!interestRate && "Please input the interest rate"}
+        errorMessage={errors.interestRate}
+        onChange={(value) => setField("interestRate", value)}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={repayment_types}
         dropdownLabel="Repayment Type:"
         dropdownValue={repaymentType}
-        dropdownChange={(e) => setRepaymentType(e.target.value)}
+        dropdownChange={(e) => setField("repaymentType", e.target.value)}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={repayment_frequncy_items}
         dropdownLabel="Repayment Frequency:"
         dropdownValue={repaymentFrequency}
-        dropdownChange={(e) => setRepaymentFrequency(e.target.value)}
+        dropdownChange={(e) => setField("repaymentFrequency", e.target.value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -115,7 +92,8 @@ function MortgageRepaymentInputs({
         icon="$"
         position="left"
         value={initialOffset}
-        onChange={setInitialOffset}
+        errorMessage={errors.initialOffset}
+        onChange={(value) => setField("initialOffset", value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -124,23 +102,23 @@ function MortgageRepaymentInputs({
         icon="$"
         position="left"
         value={offsetPayment}
-        onChange={setOffsetPayment}
+        errorMessage={errors.offsetPayment}
+        onChange={(value) => setField("offsetPayment", value)}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={repayment_frequncy_items}
         dropdownLabel="Offset Repayment Frequency:"
         dropdownValue={offsetFrequency}
-        dropdownChange={(e) => setOffsetFrequency(e.target.value)}
+        dropdownChange={(e) => setField("offsetFrequency", e.target.value)}
       />
+      {calculationError && <p role="alert" className="mx-5 text-sm text-red-500">{calculationError}</p>}
       <CalcButton
         color="#461e70"
         width="120px"
         text="Calculate"
         onClick={processMortgageRepaymentData}
-        disabled={
-          Number(borrowedAmount) <= 0 || interestRate === "" || invalidTerm
-        }
+        disabled={!validation.valid}
       />
     </div>
   );

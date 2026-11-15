@@ -1,418 +1,52 @@
-// Helper to convert a total number of periods (e.g., 70) into "X years, Y months"
-/** @param {number} totalPeriodsUsed
- * @param {number} periodsPerYear */
-function formatYearsAndMonths(totalPeriodsUsed, periodsPerYear) {
-  // Full years
-  const fullYears = Math.floor(totalPeriodsUsed / periodsPerYear);
-  // Remaining periods after extracting full years
-  const leftoverPeriods = totalPeriodsUsed % periodsPerYear;
-  // Convert leftover periods to months (approximately)
-  const leftoverMonths = Math.round((leftoverPeriods / periodsPerYear) * 12);
+import { calculateMortgageDetails } from './mortgage.js';
+import { parsePropertyInputs, validated, assertRepresentable } from '../validation/calculators.js';
+export { calculateMortgageDetails } from './mortgage.js';
 
-  return { years: fullYears, months: leftoverMonths };
-}
-
-/**
- * Internal mortgage calculation
- * Returns detailed info (total interest, total periods used, etc.)
- */
-/** @param {{ borrowedAmount: number, interestRate: number, loanTerm: number,
- * repaymentFrequency: import('../types/calculations').RepaymentFrequency,
- * repaymentType: string, customMortgageRepayment: number | null,
- * offsetInitial: number, offsetContribution: number,
- * offsetContributionFreq: import('../types/calculations').RepaymentFrequency }} options */
-function runMortgageCalculation({
-  borrowedAmount,
-  interestRate,
-  loanTerm, // in years
-  repaymentFrequency, // 'Monthly', 'Fortnightly', 'Weekly'
-  repaymentType, // e.g. 'Principal and Interest' or '3 year Interest only'
-  customMortgageRepayment,
-  offsetInitial,
-  offsetContribution, // e.g., 200
-  offsetContributionFreq, // 'Monthly', 'Fortnightly', 'Weekly'
-}) {
-  const frequencyToPeriods = {
-    Monthly: 12,
-    Fortnightly: 26,
-    Weekly: 52,
-  };
-
-  if (!frequencyToPeriods[repaymentFrequency]) {
-    throw new Error(`Invalid repayment frequency: ${repaymentFrequency}`);
-  }
-  if (!frequencyToPeriods[offsetContributionFreq]) {
-    throw new Error(
-      `Invalid offset contribution frequency: ${offsetContributionFreq}`
-    );
-  }
-
-  const periodsPerYear = frequencyToPeriods[repaymentFrequency];
-  const ratePerPeriod = interestRate / 100 / periodsPerYear;
-
-  const interestOnlyMatch = repaymentType.match(/(\d+) year Interest only/);
-  const interestOnlyYears = interestOnlyMatch
-    ? parseInt(interestOnlyMatch[1], 10)
-    : 0;
-
-  const remainingLoanTerm = loanTerm - interestOnlyYears;
-  const remainingPeriods = remainingLoanTerm * periodsPerYear;
-
-  if (
-    !Number.isFinite(borrowedAmount) || borrowedAmount <= 0 ||
-    !Number.isFinite(interestRate) || interestRate < 0 ||
-    !Number.isInteger(loanTerm) || loanTerm > 30 || remainingLoanTerm <= 0 ||
-    ![offsetInitial, offsetContribution].every(value => Number.isFinite(value) && value >= 0) ||
-    (customMortgageRepayment !== null && (!Number.isFinite(customMortgageRepayment) || customMortgageRepayment < 0))
-  ) {
-    throw new Error("Invalid mortgage inputs");
-  }
-
-  // Minimum repayment for the principal-and-interest portion
-  const adjustedMinimumRepayment =
-    ratePerPeriod === 0
-      ? borrowedAmount / remainingPeriods
-      : (borrowedAmount * ratePerPeriod) /
-        (1 - Math.pow(1 + ratePerPeriod, -remainingPeriods));
-
-  let repaymentAmount = customMortgageRepayment
-    ? Math.max(customMortgageRepayment, adjustedMinimumRepayment)
-    : adjustedMinimumRepayment;
-
-  let remainingBalance = borrowedAmount;
-  let offsetAccountBalance = offsetInitial;
-
-  // Calculate how many offset additions happen per year
-  // We'll spread the offset contribution across each mortgage period proportionally:
-  const offsetPeriodsPerYear = frequencyToPeriods[offsetContributionFreq];
-  // For every 1 mortgage period, we add offsetContribution * ratio
-  const offsetRatio = offsetPeriodsPerYear / periodsPerYear;
-  const offsetAddedPerMortgagePeriod = offsetContribution * offsetRatio;
-
-  let totalInterestPaid = 0;
-  let totalPrincipalPaid = 0;
-  let yearlyBreakdown = [];
-
-  // We'll track the exact count of periods used until loan is paid off
-  let totalPeriodsUsed = 0;
-
-  for (let year = 1; year <= loanTerm; year++) {
-    let interestPaidThisYear = 0;
-    let principalPaidThisYear = 0;
-
-    for (let period = 1; period <= periodsPerYear; period++) {
-      totalPeriodsUsed++;
-
-      if (remainingBalance <= 0) {
-        remainingBalance = 0;
-        break;
-      }
-
-      // Add to offset account (proportionally, based on offset frequency vs. mortgage frequency)
-      offsetAccountBalance += offsetAddedPerMortgagePeriod;
-
-      // Effective balance to charge interest on
-      const effectiveBalance = Math.max(
-        remainingBalance - offsetAccountBalance,
-        0
-      );
-
-      // Interest for this period
-      const interestForPeriod = effectiveBalance * ratePerPeriod;
-
-      let principalForPeriod;
-
-      // During interest-only years
-      if (year <= interestOnlyYears) {
-        principalForPeriod = 0;
-      } else {
-        principalForPeriod = repaymentAmount - interestForPeriod;
-
-        if (principalForPeriod > remainingBalance) {
-          principalForPeriod = remainingBalance;
-          repaymentAmount = principalForPeriod + interestForPeriod;
-        }
-      }
-
-      interestPaidThisYear += interestForPeriod;
-      principalPaidThisYear += principalForPeriod;
-      remainingBalance -= principalForPeriod;
-
-      if (remainingBalance <= 0) {
-        remainingBalance = 0;
-        break;
-      }
-    }
-
-    totalPrincipalPaid += principalPaidThisYear;
-    totalInterestPaid += interestPaidThisYear;
-
-    if (interestPaidThisYear > 0 || principalPaidThisYear > 0 || remainingBalance > 0) {
-      yearlyBreakdown.push({
-        year,
-        principalPaid: Math.round(principalPaidThisYear * 100) / 100,
-        interestPaid: Math.round(interestPaidThisYear * 100) / 100,
-        totalPaid:
-          Math.round((principalPaidThisYear + interestPaidThisYear) * 100) /
-          100,
-        remainingBalance: Math.max(Math.round(remainingBalance * 100) / 100, 0),
-        totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
-        totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
-        remainingYears: loanTerm - year,
-      });
-    }
-
-    if (remainingBalance <= 0) {
-      break;
-    }
-  }
-
-  // How many total periods were actually used
-  const { years: finalYears, months: finalMonths } = formatYearsAndMonths(
-    totalPeriodsUsed,
-    periodsPerYear
-  );
-
-  return {
-    minimumRepayment: Math.round(adjustedMinimumRepayment * 100) / 100,
-    repaymentAmount: Math.round(repaymentAmount * 100) / 100,
-    totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
-    totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
-    loanTermUsed: {
-      // For reporting the final time used to pay off
-      years: finalYears,
-      months: finalMonths,
-    },
-    yearlyBreakdown,
-  };
-}
-
-/**
- * Main function that calculates:
- * 1) Mortgage details with offset
- * 2) Mortgage details without offset (for comparison)
- * Then returns:
- * - interestSaved
- * - timeSaved (in years + months)
- */
-/** @param {import('../types/calculations').MortgageOptions} options */
-export function calculateMortgageDetails({
-  borrowedAmount,
-  interestRate,
-  loanTerm,
-  repaymentFrequency,
-  repaymentType = "Principal and Interest",
-  customMortgageRepayment = null,
-  initialOffset: offsetAccountInitial = 0,
-  offsetPayment: offsetContribution = 0,
-  offsetFrequency: offsetContributionFrequency = "Monthly",
-}) {
-  // 1) Run the calculation WITH offset
-  const withOffset = runMortgageCalculation({
-    borrowedAmount,
-    interestRate,
-    loanTerm,
-    repaymentFrequency,
-    repaymentType,
-    customMortgageRepayment,
-    offsetInitial: offsetAccountInitial,
-    offsetContribution,
-    offsetContributionFreq: offsetContributionFrequency,
-  });
-
-  // 2) Run the calculation WITHOUT offset (offset = 0)
-  const noOffset = runMortgageCalculation({
-    borrowedAmount,
-    interestRate,
-    loanTerm,
-    repaymentFrequency,
-    repaymentType,
-    customMortgageRepayment,
-    offsetInitial: 0,
-    offsetContribution: 0,
-    offsetContributionFreq: offsetContributionFrequency, // frequency doesn't matter if amount=0
-  });
-
-  // Calculate interest saved
-  const interestSaved =
-    noOffset.totalInterestPaid - withOffset.totalInterestPaid;
-  // Calculate time saved
-  // Convert each scenario's used time into total months
-  const noOffsetTotalMonths =
-    noOffset.loanTermUsed.years * 12 + noOffset.loanTermUsed.months;
-  const withOffsetTotalMonths =
-    withOffset.loanTermUsed.years * 12 + withOffset.loanTermUsed.months;
-  const monthsSaved = noOffsetTotalMonths - withOffsetTotalMonths;
-
-  let timeSavedYears = 0;
-  let timeSavedMonths = 0;
-  if (monthsSaved > 0) {
-    timeSavedYears = Math.floor(monthsSaved / 12);
-    timeSavedMonths = monthsSaved % 12;
-  }
-
-  return {
-    // Original data from the WITH offset scenario
-    minimumRepayment: withOffset.minimumRepayment,
-    repaymentAmount: withOffset.repaymentAmount,
-    totalInterestPaid: withOffset.totalInterestPaid,
-    totalPrincipalPaid: withOffset.totalPrincipalPaid,
-    loanTermTaken: withOffset.loanTermUsed, // { years, months }
-    yearlyBreakdown: withOffset.yearlyBreakdown,
-
-    // New metrics
-    interestSaved: Math.round(interestSaved * 100) / 100,
-    // Time saved in years/months
-    timeSaved: {
-      years: timeSavedYears,
-      months: timeSavedMonths,
-    },
-  };
-}
-
-/** @param {import('../types/calculations').PropertyInputs} inputs
- * @param {number | null} newRepayment
- */
-export function calculatePropertyGrowth(
-  {
-    propertyPrice,
-    deposit,
-    borrowedAmount,
-    interestRate,
-    repaymentFrequency,
-    repaymentType,
-    loanTerm,
-    propertyAppreciation,
-    rentalIncome,
-    rentPaid,
-    inflation,
-    stampDuty,
-    lmi,
-    solicitorFees,
-    landTax,
-    quarterlyRates,
-    quarterlyStrata,
-    propertyMaintenanceFees,
-    propertyManagerFees,
-    homeInsurance,
-    initialOffset,
-    offsetPayment,
-    offsetFrequency,
-  },
-  newRepayment = null
-) {
-  let upfrontCost = stampDuty + solicitorFees + lmi;
-  let annualRates = 4 * quarterlyRates;
-  let annualStrata = 4 * quarterlyStrata;
-  let annualRentalIncome = 52 * rentalIncome;
-  let annualRentPaid = 52 * rentPaid;
-  let annualPropertyManagerFees = 12 * propertyManagerFees;
-
+/** @param {import('../types/calculations').PropertyInputs} input @param {number | null} newRepayment */
+export function calculatePropertyGrowth(input, newRepayment = null) {
+  const data = validated(parsePropertyInputs(input));
+  const mortgage = data.borrowedAmount > 0
+    ? calculateMortgageDetails({ ...data, customMortgageRepayment: newRepayment }) : null;
+  const acquisitionCosts = data.stampDuty + data.solicitorFees + data.lmi;
+  const recurringCosts = 4 * (data.quarterlyRates + data.quarterlyStrata) + 52 * data.rentPaid +
+    data.propertyMaintenanceFees + 12 * data.propertyManagerFees + data.homeInsurance + data.landTax;
+  const annualRent = data.rentalIncome * 52;
+  let propertyValue = data.propertyPrice;
   let totalCost = 0;
-  let equityInProperty = 0;
   let totalPrincipalPaid = 0;
-  let yearlyData = [];
-  const mortgageDetails = calculateMortgageDetails({ borrowedAmount: borrowedAmount, interestRate: interestRate, loanTerm: loanTerm, repaymentFrequency: repaymentFrequency, repaymentType: repaymentType, customMortgageRepayment: newRepayment, initialOffset: initialOffset, offsetPayment: offsetPayment, offsetFrequency: offsetFrequency });
-
-  let minimumRepayment = mortgageDetails["minimumRepayment"];
-  let lastYearPropertyPrice = propertyPrice;
   let totalInterestPaid = 0;
-  let cumulativeInflationFactor = 1;
-  // Use the actual schedule so partial final years cannot overrun the data.
-  for (let year = 1; year <= mortgageDetails.yearlyBreakdown.length; year++) {
-    let annualCost = 0;
-    let annualEquityInProperty = 0;
+  const yearlyData = [];
 
-    if (year === 1) {
-      annualCost += upfrontCost;
-      annualEquityInProperty += deposit;
-    }
-
-    let annualInterestPaid =
-      mortgageDetails["yearlyBreakdown"][year - 1]["interestPaid"];
-    let annualPrincipalPaid =
-      mortgageDetails["yearlyBreakdown"][year - 1]["principalPaid"];
-    let remainingBalance =
-      mortgageDetails["yearlyBreakdown"][year - 1]["remainingBalance"];
-
-    // Adjust property price for appreciation
-    let appreciatedPropertyPrice =
-      lastYearPropertyPrice +
-      lastYearPropertyPrice * (propertyAppreciation / 100);
-
-    annualEquityInProperty =
-      annualEquityInProperty +
-      annualPrincipalPaid +
-      (appreciatedPropertyPrice - lastYearPropertyPrice);
-
-    lastYearPropertyPrice = appreciatedPropertyPrice;
-
-    // Calculate annual costs
-    annualCost =
-      annualCost +
-      annualRates +
-      annualStrata +
-      annualRentPaid +
-      propertyMaintenanceFees +
-      annualPropertyManagerFees +
-      homeInsurance +
-      annualInterestPaid +
-      landTax;
-
+  // The selected loan term is also the projection horizon. Ownership continues
+  // after early payoff; all rows describe a complete year, including that year.
+  for (let year = 1; year <= data.loanTerm; year++) {
+    const payment = mortgage?.yearlyBreakdown[year - 1];
+    const interest = payment?.interestPaid ?? 0;
+    const principal = payment?.principalPaid ?? 0;
+    const balance = payment?.remainingBalance ?? 0;
+    const annualCost = recurringCosts + interest + (year === 1 ? acquisitionCosts : 0);
     totalCost += annualCost;
-    equityInProperty += annualEquityInProperty;
-    totalPrincipalPaid += annualPrincipalPaid;
-    totalInterestPaid += annualInterestPaid;
-    const cashflow = annualRentalIncome - annualCost;
-
-    // Update cumulative inflation factor (3% inflation annually)
-    if (inflation === "Yes") {
-      cumulativeInflationFactor *= 1.03;
-    }
-
-    // Inflation-adjusted equity
-    const inflationAdjustedEquity =
-      inflation === "Yes"
-        ? equityInProperty / cumulativeInflationFactor
-        : equityInProperty;
-
-    // Inflation-adjusted net profit
-    const inflationAdjustedNetProfit =
-      inflation === "Yes"
-        ? (appreciatedPropertyPrice +
-            year * annualRentalIncome -
-            remainingBalance -
-            totalCost -
-            deposit -
-            totalPrincipalPaid) /
-          cumulativeInflationFactor
-        : appreciatedPropertyPrice +
-          year * annualRentalIncome -
-          remainingBalance -
-          totalCost -
-          deposit -
-          totalPrincipalPaid;
-
+    totalPrincipalPaid = payment?.totalPrincipalPaid ?? totalPrincipalPaid;
+    totalInterestPaid = payment?.totalInterestPaid ?? totalInterestPaid;
+    propertyValue *= 1 + data.propertyAppreciation / 100;
+    const equity = propertyValue - balance;
+    // Principal reduces cash available but buys equity: it is not an expense.
+    const cashflow = annualRent - annualCost - principal;
+    const profit = propertyValue - data.propertyPrice + year * annualRent - totalCost;
+    const factor = data.inflation === 'Yes' ? 1.03 ** year : 1;
+    const money = (/** @type {number} */ value) => {
+      assertRepresentable(value);
+      return Math.round(value / factor * 100) / 100;
+    };
     yearlyData.push({
-      year: year,
-      annualCost: Math.round(annualCost * 100) / 100,
-      totalCost: Math.round(totalCost * 100) / 100,
-      appreciatedPropertyPrice:
-        Math.round(appreciatedPropertyPrice * 100) / 100,
-      minimumRepayment: minimumRepayment,
-      annualInterestPaid: annualInterestPaid,
-      annualPrincipalPaid: annualPrincipalPaid,
-      equityInProperty: Math.round(inflationAdjustedEquity * 100) / 100, // Updated key for equity
-      totalPrincipalPaid: Math.round(totalPrincipalPaid * 100) / 100,
-      totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
-      loanTermTaken: mortgageDetails["loanTermTaken"],
-      annualRentalIncome: Math.round(annualRentalIncome * 100) / 100,
-      remainingBalance: remainingBalance,
-      deposit: deposit,
-      cashflow: Math.round(cashflow * 100) / 100,
-      netProfit: Math.round(inflationAdjustedNetProfit * 100) / 100, // Updated key for net profit
+      year, annualCost: money(annualCost), totalCost: money(totalCost),
+      appreciatedPropertyPrice: money(propertyValue), minimumRepayment: mortgage?.minimumRepayment ?? 0,
+      annualInterestPaid: money(interest), annualPrincipalPaid: money(principal),
+      equityInProperty: money(equity), totalPrincipalPaid: money(totalPrincipalPaid),
+      totalInterestPaid: money(totalInterestPaid), loanTermTaken: mortgage?.loanTermTaken ?? { years: 0, months: 0 },
+      annualRentalIncome: money(annualRent), remainingBalance: money(balance), deposit: money(data.deposit),
+      cashflow: money(cashflow), netProfit: money(profit),
     });
   }
-
   return yearlyData;
 }

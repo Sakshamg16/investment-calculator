@@ -35,7 +35,7 @@ function PropertyMain() {
   let propertyGrowthData = propertyData["propertyGrowthData"];
 
   let minRepayment = propertyGrowthData[0]["minimumRepayment"];
-  let maxRepayment = Math.round((minRepayment * 4) / 1000) * 1000;
+  let maxRepayment = Math.max(minRepayment, Math.ceil((minRepayment * 4) / 1000) * 1000);
 
   const [timeframe, setTimeframe] = useState(10);
   const [newRepayment, setNewRepayment] = useState(minRepayment);

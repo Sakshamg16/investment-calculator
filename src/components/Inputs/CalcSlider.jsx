@@ -38,6 +38,7 @@ function CalcSlider({
           aria-label={title}
           min={startRange}
           max={endRange}
+          disabled={endRange <= startRange}
           value={sliderValue}
           onChange={handleChange}
           style={{ background: sliderColor }}

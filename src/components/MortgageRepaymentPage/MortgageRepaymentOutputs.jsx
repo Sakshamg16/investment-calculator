@@ -6,7 +6,7 @@ import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
 function MortgageRepaymentOutputs({
   minimumRepayment,
   loanTermTaken,
-  interetSaved,
+  interestSaved,
   timeSaved,
   mortgageInputs,
   setMortgageData,
@@ -18,10 +18,12 @@ function MortgageRepaymentOutputs({
   repayment,
 }) {
   var calc_stat_color = "#451e70";
-  let maxRepayment = Math.round((minimumRepayment * 5) / 1000) * 1000;
+  let maxRepayment = Math.max(minimumRepayment, Math.ceil((minimumRepayment * 5) / 1000) * 1000);
 
   const handleRepaymentChange = (value) => {
-    const mortgageDetails = calculateMortgageDetails({ borrowedAmount: mortgageInputs["borrowedAmount"], interestRate: mortgageInputs["interestRate"], loanTerm: mortgageInputs["loanTerm"], repaymentFrequency: mortgageInputs["repaymentFrequency"], repaymentType: mortgageInputs["repaymentType"], customMortgageRepayment: value, initialOffset: mortgageInputs["initialOffset"], offsetPayment: mortgageInputs["offsetPayment"], offsetFrequency: mortgageInputs["offsetFrequency"] });
+    const mortgageDetails = calculateMortgageDetails({
+      ...mortgageInputs, customMortgageRepayment: value,
+    });
     const mortgageData = {
       mortgageInputs: mortgageInputs,
       mortgageDetails: mortgageDetails,
@@ -50,7 +52,7 @@ function MortgageRepaymentOutputs({
         />
         <CalcStat
           label="Interest saved using Offset Account:"
-          text={interetSaved}
+          text={interestSaved}
           size="50px"
           color={calc_stat_color}
         />
