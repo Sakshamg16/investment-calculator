@@ -43,18 +43,22 @@ Scenarios are held in page memory and are not saved across reloads. Amounts use 
 
 The app uses React, React Router, Vite, Tailwind CSS, and Chart.js. Financial engines are plain JavaScript with strict checked JSDoc and shared type definitions; presentation and browser operations live separately.
 
-| Command                | Purpose                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `npm run dev`          | Start the development server with live updates.                                |
-| `npm run check`        | Check formatting, lint, check types, run unit tests, and build.                |
-| `npm run format`       | Apply the shared Prettier style.                                               |
-| `npm run format:check` | Check formatting without editing files.                                        |
-| `npm run lint`         | Run ESLint with zero warnings allowed.                                         |
-| `npm run typecheck`    | Check the calculation, validation, data, presentation, and browser modules.    |
-| `npm test`             | Run calculation and presentation regression tests.                             |
-| `npm run build`        | Build the production app into `dist/`.                                         |
-| `npm run preview`      | Preview an existing production build locally.                                  |
-| `npm run test:e2e`     | Run browser interaction and accessibility checks against the production build. |
+| Command                  | Purpose                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| `npm run dev`            | Start the development server with live updates.                                     |
+| `npm run check`          | Check formatting, lint, types, unit coverage, mutation checks, and build.           |
+| `npm run format`         | Apply the shared Prettier style.                                                    |
+| `npm run format:check`   | Check formatting without editing files.                                             |
+| `npm run lint`           | Run ESLint with zero warnings allowed.                                              |
+| `npm run typecheck`      | Check the calculation, validation, data, presentation, and browser modules.         |
+| `npm run test:coverage`  | Run unit tests with coverage thresholds for the calculation and supporting modules. |
+| `npm run test:mutations` | Verify that tests detect ten deliberate errors in isolated temporary copies.        |
+| `npm test`               | Run calculation and presentation regression tests.                                  |
+| `npm run build`          | Build the production app into `dist/`.                                              |
+| `npm run preview`        | Preview an existing production build locally.                                       |
+| `npm run test:e2e`       | Run browser interaction and accessibility checks against the production build.      |
+
+See the [testing guide](docs/TESTING.md) for the coverage map, numerical checks, mutation checks, debugging, and limits.
 
 ### Browser tests
 

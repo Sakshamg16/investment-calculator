@@ -39,7 +39,7 @@ npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-The check command builds the production assets needed by the browser tests. On Linux, add `--with-deps` to the browser installation command. If a test cannot run locally, explain the environment limitation and inspect the CI result; do not silently remove coverage.
+The check command also enforces unit coverage and runs targeted mutation checks before building the production assets needed by the browser tests. See [docs/TESTING.md](docs/TESTING.md) for the coverage map and failure diagnostics. On Linux, add `--with-deps` to the browser installation command. If a test cannot run locally, explain the environment limitation and inspect the CI result; do not silently remove coverage.
 
 For dependency changes, first run a clean `npm ci`, then the checks above. Review `npm audit` findings and compatibility requirements.
 
