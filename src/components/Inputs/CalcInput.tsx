@@ -1,6 +1,5 @@
 import type { ChangeEvent, ReactNode } from 'react';
 export interface CalcInputProps {
-  inputWidth: string;
   labelName: string;
   labelFaded?: string;
   position?: 'left' | 'right';
@@ -14,7 +13,6 @@ export interface CalcInputProps {
 import { useId, useRef, useLayoutEffect } from 'react';
 
 function CalcInput({
-  inputWidth,
   labelName,
   labelFaded,
   position,
@@ -60,17 +58,16 @@ function CalcInput({
   };
 
   return (
-    <div className="flex flex-col relative m-5">
+    <div className="form-field">
       <label htmlFor={inputId} className="mb-2 text-sm text-black">
         {labelName}{' '}
         {labelFaded && <span className="ml-1 text-xs font-normal text-gray-500">{labelFaded}</span>}
       </label>
       <div
-        className={`flex items-center relative border-2 border-[#451e70] rounded-lg shadow-xs bg-white p-2 ${
+        className={`field-control flex items-center relative border-2 border-[#451e70] rounded-lg shadow-xs bg-white p-2 ${
           position === 'left' ? 'pr-4' : 'pl-4'
         }`}
         style={{
-          width: `calc(${inputWidth} + 20px)`,
           backgroundColor: isDisabled ? '#e0e0e0' : 'white',
         }}
       >
@@ -83,11 +80,10 @@ function CalcInput({
           id={inputId}
           aria-invalid={!!errorMessage}
           aria-describedby={errorMessage ? `${inputId}-error` : undefined}
-          className={`flex-1 text-lg outline-hidden bg-transparent ${
+          className={`min-w-0 w-full flex-1 text-lg outline-hidden bg-transparent ${
             position === 'left' ? 'pl-3' : 'pr-3'
           }`}
           style={{
-            width: inputWidth,
             cursor: isDisabled ? 'not-allowed' : 'text',
           }}
           value={displayValue}
@@ -100,10 +96,7 @@ function CalcInput({
         )}
       </div>
       {errorMessage && (
-        <span
-          id={`${inputId}-error`}
-          className="absolute text-sm text-red-500 font-normal -bottom-6"
-        >
+        <span id={`${inputId}-error`} className="mt-1 text-sm text-red-500 font-normal">
           {errorMessage}
         </span>
       )}

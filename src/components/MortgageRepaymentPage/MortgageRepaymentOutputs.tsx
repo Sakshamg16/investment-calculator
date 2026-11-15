@@ -50,9 +50,9 @@ function MortgageRepaymentOutputs({
     setRepayment(value);
   };
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex min-w-0 w-full flex-col">
       <div
-        className="grid c-mob-xs:grid-cols-1 c-md:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
+        className="grid grid-cols-1 lg:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
         ref={calculateRef}
       >
         <CalcStat
@@ -65,9 +65,9 @@ function MortgageRepaymentOutputs({
           label="Time Saved using Offset Account:"
           altText={
             <span>
-              <span style={{ fontSize: '50px', marginRight: '4px' }}>{timeSaved.years}</span>
+              <span style={{ fontSize: 'inherit', marginRight: '4px' }}>{timeSaved.years}</span>
               <span style={{ fontSize: '14px', marginRight: '12px' }}>Years</span>
-              <span style={{ fontSize: '50px', marginRight: '4px' }}>{timeSaved.months}</span>
+              <span style={{ fontSize: 'inherit', marginRight: '4px' }}>{timeSaved.months}</span>
               <span style={{ fontSize: '14px' }}>Months</span>
             </span>
           }

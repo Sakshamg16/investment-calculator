@@ -32,11 +32,81 @@ body {
   width: 100%;
 }
 
-/* Apply border-radius to the last row of the table for rounded bottom corners */
-.calctable tbody tr:last-child td:first-child {
-  border-bottom-left-radius: 8px;
-}
+/* Layout primitives: constrain the page, then let each component fit its container. */
+@layer components {
+  .page-container {
+    width: calc(100% - 2rem);
+    max-width: 85rem;
+    min-width: 0;
+    margin-inline: auto;
+  }
 
-.calctable tbody tr:last-child td:last-child {
-  border-bottom-right-radius: 8px;
+  .page-container-wide {
+    max-width: 90rem;
+  }
+
+  .calculator-layout {
+    @apply flex min-w-0 flex-col items-center gap-8 wide:grid wide:items-start;
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+  }
+
+  .calculator-layout-mortgage {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  }
+
+  .calculator-form {
+    width: 100%;
+    max-width: 30rem;
+    min-width: 0;
+    container: calculator-form / inline-size;
+  }
+
+  .property-layout {
+    @apply grid min-w-0 grid-cols-1 gap-4 wide:grid-cols-[minmax(0,7fr)_minmax(0,3fr)];
+  }
+
+  .property-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 1.25rem;
+  }
+
+  .field-control {
+    width: 100%;
+    max-width: 14rem;
+    min-width: 0;
+  }
+
+  .input-frequency-pair {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  @container calculator-form (min-width: 28rem) {
+    .input-frequency-pair {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+
+    .input-frequency-pair > .form-field {
+      flex: 1;
+    }
+
+    .input-frequency-pair > .form-field:first-child {
+      flex: 1.25;
+    }
+
+    .input-frequency-pair .dropdown-label {
+      display: none;
+    }
+  }
 }

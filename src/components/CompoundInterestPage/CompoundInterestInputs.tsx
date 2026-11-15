@@ -6,7 +6,6 @@ interface CompoundInterestInputsProps {
 import { useCalculatorForm } from '../../hooks/useCalculatorForm.ts';
 import { parseCompoundInputs } from '../../validation/calculators.ts';
 import { compoundDefaults } from '../../data/defaults.ts';
-import { useState, useEffect } from 'react';
 import CalcInput from '../Inputs/CalcInput.tsx';
 import CalcDropDownMenu from '../Inputs/CalcDropDownMenu.tsx';
 import InlineInputAndDropdown from '../Inputs/InlineInputAndDropdown.tsx';
@@ -32,21 +31,9 @@ function CompoundInterestInputs({
     annualDepositIncrease,
   } = values;
   const errors = validation.errors;
-  const [isMobileView, setIsMobileView] = useState(window.innerWidth < 480);
 
   const interest_rate_frequencies = ['Daily', 'Weekly', 'Fortnightly', 'Monthly', 'Yearly'];
   const compound_frequencies = ['Daily', 'Monthly', 'Yearly'];
-  const inputWidth = '200px';
-  const dropdownWidth = '160px';
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobileView(window.innerWidth < 480);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const calculateCompoundInterest = () => {
     const compoundInterestYears = calculate(calculateCI);
@@ -57,9 +44,8 @@ function CompoundInterestInputs({
     }
   };
   return (
-    <div className="flex flex-1 flex-col rounded-[2.5rem] max-w-[30rem] bg-[#f9fafb] c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-sm:w-[30rem] c-lg:w-[30%]">
+    <div className="calculator-form flex flex-col rounded-[2.5rem] bg-[#f9fafb]">
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Initial Investment:"
         icon="$"
         position="left"
@@ -67,93 +53,45 @@ function CompoundInterestInputs({
         errorMessage={errors.initialInvestment}
         onChange={(value) => setField('initialInvestment', value)}
       />
-      {isMobileView ? (
-        <>
-          <CalcInput
-            inputWidth={inputWidth}
-            labelName="Interest Rate:"
-            icon="%"
-            position="right"
-            value={interestRate}
-            errorMessage={errors.interestRate}
-            onChange={(value) => setField('interestRate', value)}
-          />
-          <CalcDropDownMenu
-            dropdownWidth={dropdownWidth}
-            items={interest_rate_frequencies}
-            dropdownLabel="Interest Rate Frequency:"
-            dropdownValue={interestRateFrequency}
-            dropdownChange={(e) => setField('interestRateFrequency', e.target.value)}
-          />
-        </>
-      ) : (
-        <InlineInputAndDropdown
-          inputWidth={inputWidth}
-          labelName="Interest Rate:"
-          icon="%"
-          position="right"
-          dropdownWidth={dropdownWidth}
-          items={interest_rate_frequencies}
-          value={interestRate}
-          errorMessage={errors.interestRate}
-          onChange={(value) => setField('interestRate', value)}
-          dropdownValue={interestRateFrequency}
-          dropdownChange={(e) => setField('interestRateFrequency', e.target.value)}
-        />
-      )}
+      <InlineInputAndDropdown
+        labelName="Interest Rate:"
+        dropdownLabel="Interest Rate Frequency:"
+        icon="%"
+        position="right"
+        items={interest_rate_frequencies}
+        value={interestRate}
+        errorMessage={errors.interestRate}
+        onChange={(value) => setField('interestRate', value)}
+        dropdownValue={interestRateFrequency}
+        dropdownChange={(e) => setField('interestRateFrequency', e.target.value)}
+      />
       <CalcDropDownMenu
-        dropdownWidth={dropdownWidth}
         items={compound_frequencies}
         dropdownLabel="Compound Frequency:"
         dropdownValue={compoundFrequency}
         dropdownChange={(e) => setField('compoundFrequency', e.target.value)}
       />
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Years:"
         value={years}
         errorMessage={errors.years}
         onChange={(value) => setField('years', value)}
         labelFaded="(Up to 100 Years)"
       />
-      {isMobileView ? (
-        <>
-          <CalcInput
-            inputWidth={inputWidth}
-            labelName="Regular Deposits:"
-            labelFaded="(Optional)"
-            position="left"
-            icon="$"
-            value={regularDeposits}
-            errorMessage={errors.regularDeposits}
-            onChange={(value) => setField('regularDeposits', value)}
-          />
-          <CalcDropDownMenu
-            dropdownWidth={dropdownWidth}
-            items={interest_rate_frequencies}
-            dropdownLabel="Deposit Frequency: "
-            dropdownValue={regularDepositFrequency}
-            dropdownChange={(e) => setField('regularDepositFrequency', e.target.value)}
-          />
-        </>
-      ) : (
-        <InlineInputAndDropdown
-          inputWidth={inputWidth}
-          labelName="Regular Deposits:"
-          labelFaded="(Optional)"
-          position="left"
-          icon="$"
-          dropdownWidth={dropdownWidth}
-          items={interest_rate_frequencies}
-          value={regularDeposits}
-          errorMessage={errors.regularDeposits}
-          onChange={(value) => setField('regularDeposits', value)}
-          dropdownValue={regularDepositFrequency}
-          dropdownChange={(e) => setField('regularDepositFrequency', e.target.value)}
-        />
-      )}
+      <InlineInputAndDropdown
+        labelName="Regular Deposits:"
+        dropdownLabel="Deposit Frequency:"
+        labelFaded="(Optional)"
+        position="left"
+        icon="$"
+        items={interest_rate_frequencies}
+        value={regularDeposits}
+        errorMessage={errors.regularDeposits}
+        onChange={(value) => setField('regularDeposits', value)}
+        dropdownValue={regularDepositFrequency}
+        dropdownChange={(e) => setField('regularDepositFrequency', e.target.value)}
+      />
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Annual Deposit % Increase:"
         labelFaded="(Optional)"
         icon="%"

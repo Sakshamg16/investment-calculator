@@ -23,9 +23,9 @@ function CompoundInterestOutputs({
   const total_interest = compoundInterestYears['yearlyData'].at(-1)?.interestAccrued;
 
   return (
-    <div className="flex flex-col c-mob-xs:w-full c-lg:w-[65%]">
+    <div className="flex min-w-0 w-full flex-col">
       <div
-        className="grid c-mob-xs:grid-cols-1 c-lg:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
+        className="grid grid-cols-1 wide:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
         ref={calculateRef}
       >
         <CalcStat label="Investment Value:" text={total_amount} />

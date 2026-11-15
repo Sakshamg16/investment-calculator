@@ -1,6 +1,5 @@
-import type { ChangeEventHandler, CSSProperties } from 'react';
+import type { ChangeEventHandler } from 'react';
 export interface CalcDropDownMenuProps {
-  dropdownWidth: CSSProperties['width'];
   items: readonly string[];
   dropdownLabel?: string;
   dropdownValue: string | undefined;
@@ -9,7 +8,6 @@ export interface CalcDropDownMenuProps {
 }
 import { useId } from 'react';
 function CalcDropDownMenu({
-  dropdownWidth,
   items,
   dropdownLabel,
   dropdownValue,
@@ -18,13 +16,13 @@ function CalcDropDownMenu({
 }: CalcDropDownMenuProps) {
   const dropdownId = useId();
   return (
-    <div className={`flex flex-col relative m-5`} style={{ width: dropdownWidth }}>
+    <div className="form-field">
       {dropdownLabel && (
-        <label htmlFor={dropdownId} className="mb-2 text-sm text-black">
+        <label htmlFor={dropdownId} className="dropdown-label mb-2 text-sm text-black">
           {dropdownLabel}
         </label>
       )}
-      <div className="relative">
+      <div className="field-control relative max-w-[12.5rem]">
         <select
           id={dropdownId}
           aria-label={ariaLabel}

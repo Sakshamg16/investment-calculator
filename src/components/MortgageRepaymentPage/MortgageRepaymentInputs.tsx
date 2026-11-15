@@ -39,8 +39,6 @@ function MortgageRepaymentInputs({
     '3 year Interest only',
     'Principal and Interest',
   ];
-  const inputWidth = '180px';
-  const dropdownWidth = '200px';
 
   const repayment_frequncy_items = ['Weekly', 'Fortnightly', 'Monthly'];
 
@@ -60,9 +58,8 @@ function MortgageRepaymentInputs({
   };
 
   return (
-    <div className="flex flex-1 flex-col c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[27rem] c-lg:w-[24rem] rounded-[2.5rem] bg-[#f9fafb] p-4">
+    <div className="calculator-form max-w-[27rem] flex flex-col rounded-[2.5rem] bg-[#f9fafb] p-4">
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Borrowed Amount:"
         icon="$"
         position="left"
@@ -71,7 +68,6 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('borrowedAmount', value)}
       />
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Loan Term:"
         labelFaded="(Up to 30 years)"
         icon="Years"
@@ -81,7 +77,6 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('loanTerm', value)}
       />
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Interest rate on Loan:"
         icon="%"
         position="right"
@@ -90,21 +85,18 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('interestRate', value)}
       />
       <CalcDropDownMenu
-        dropdownWidth={dropdownWidth}
         items={repayment_types}
         dropdownLabel="Repayment Type:"
         dropdownValue={repaymentType}
         dropdownChange={(e) => setField('repaymentType', e.target.value)}
       />
       <CalcDropDownMenu
-        dropdownWidth={dropdownWidth}
         items={repayment_frequncy_items}
         dropdownLabel="Repayment Frequency:"
         dropdownValue={repaymentFrequency}
         dropdownChange={(e) => setField('repaymentFrequency', e.target.value)}
       />
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Offset Balance:"
         labelFaded=" (Optional)"
         icon="$"
@@ -114,7 +106,6 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('initialOffset', value)}
       />
       <CalcInput
-        inputWidth={inputWidth}
         labelName="Offset Additional Repayment:"
         labelFaded=" (Optional)"
         icon="$"
@@ -124,7 +115,6 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('offsetPayment', value)}
       />
       <CalcDropDownMenu
-        dropdownWidth={dropdownWidth}
         items={repayment_frequncy_items}
         dropdownLabel="Offset Repayment Frequency:"
         dropdownValue={offsetFrequency}

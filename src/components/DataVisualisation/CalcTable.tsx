@@ -10,7 +10,7 @@ function CalcTable({ headers, rows, title }: CalcTableProps) {
       tabIndex={0}
       role="region"
       aria-label={title}
-      className="m-5 mx-auto max-h-[30rem] overflow-y-auto rounded-lg bg-[#e6ecf2] w-full"
+      className="m-5 mx-auto min-w-0 max-w-full max-h-[30rem] overflow-auto rounded-lg bg-[#e6ecf2] w-full"
     >
       <table className="table-auto border-collapse w-full rounded-lg">
         <caption className="sr-only">{title}</caption>

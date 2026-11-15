@@ -100,8 +100,6 @@ function PropertyInputs({
     'Principal and Interest',
   ];
   const inflation_values = ['Yes', 'No'];
-  const inputWidth = '180px';
-  const dropdownWidth = '200px';
 
   const processPropertyData = () => {
     const data = validation.data;
@@ -122,29 +120,26 @@ function PropertyInputs({
   };
 
   return (
-    <div className="flex flex-col gap-5 c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[25rem] c-sm:w-[42rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
+    <div className="flex min-w-0 w-full flex-col gap-5 p-3 sm:p-5 bg-[#f9fafb] shadow-md rounded-xl">
       <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">Property Details</h2>
 
-      <div className="flex flex-col bg-[#f9fafb] gap-5 rounded-xl p-5">
+      <div className="flex flex-col bg-[#f9fafb] gap-5 rounded-xl p-3 sm:p-5">
         {/* Standard Inputs */}
         <div className="flex flex-col">
-          <div className="grid gap-3 c-mob-xs:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3">
+          <div className="property-fields">
             <CalcDropDownMenu
-              dropdownWidth={dropdownWidth}
               dropdownLabel="Property Purchase Reason:"
               dropdownValue={propertyPurchaseReason}
               dropdownChange={handlePurchaseReasonChange}
               items={property_purchase_reason_items}
             />
             <CalcDropDownMenu
-              dropdownWidth={dropdownWidth}
               dropdownLabel="Property Type:"
               dropdownValue={propertyType}
               dropdownChange={handlePropertyTypeChange}
               items={property_type_items}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Property Price:"
               icon="$"
               position="left"
@@ -153,7 +148,6 @@ function PropertyInputs({
               onChange={(value) => setField('propertyPrice', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Deposit:"
               icon="$"
               position="left"
@@ -162,7 +156,6 @@ function PropertyInputs({
               onChange={(value) => setField('deposit', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Interest Rate on Loan:"
               icon="%"
               position="right"
@@ -171,21 +164,18 @@ function PropertyInputs({
               onChange={(value) => setField('interestRate', value)}
             />
             <CalcDropDownMenu
-              dropdownWidth={dropdownWidth}
               dropdownLabel="Repayment Type:"
               dropdownValue={repaymentType}
               dropdownChange={(e) => setField('repaymentType', e.target.value)}
               items={repayment_types}
             />
             <CalcDropDownMenu
-              dropdownWidth={dropdownWidth}
               dropdownLabel="Repayment Frequency:"
               dropdownValue={repaymentFrequency}
               dropdownChange={(e) => setField('repaymentFrequency', e.target.value)}
               items={repayment_frequncy_items}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Loan Term:"
               labelFaded="(Up to 30 years)"
               icon="Years"
@@ -195,7 +185,6 @@ function PropertyInputs({
               onChange={(value) => setField('loanTerm', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Annual rate of Property Appreciation:"
               allowNegative
               icon="%"
@@ -205,7 +194,6 @@ function PropertyInputs({
               onChange={(value) => setField('propertyAppreciation', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Weekly Rental Income:"
               labelFaded="(Optional)"
               icon="$"
@@ -216,7 +204,6 @@ function PropertyInputs({
               isDisabled={onlyInvestment}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Weekly Rent Paid by You:"
               labelFaded="(Optional)"
               icon="$"
@@ -227,7 +214,6 @@ function PropertyInputs({
               isDisabled={onlyInvestment}
             />
             <CalcDropDownMenu
-              dropdownWidth={dropdownWidth}
               dropdownLabel="Inflation (3% p.a.):"
               dropdownValue={inflation}
               dropdownChange={(e) => setField('inflation', e.target.value)}
@@ -303,9 +289,8 @@ function PropertyInputs({
             accurate the estimate.
           </h3>
 
-          <div className="grid c-mob:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3 gap-3">
+          <div className="property-fields">
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Stamp Duty:"
               icon="$"
               position="left"
@@ -314,7 +299,6 @@ function PropertyInputs({
               onChange={(value) => setField('stampDuty', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Lenders Mortgage Insurance:"
               icon="$"
               position="left"
@@ -323,7 +307,6 @@ function PropertyInputs({
               onChange={(value) => setField('lmi', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Solicitor Fees:"
               icon="$"
               position="left"
@@ -332,7 +315,6 @@ function PropertyInputs({
               onChange={(value) => setField('solicitorFees', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Land Tax:"
               icon="$"
               position="left"
@@ -342,7 +324,6 @@ function PropertyInputs({
               isDisabled={onlyInvestment}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Quarterly Rates:"
               icon="$"
               position="left"
@@ -351,7 +332,6 @@ function PropertyInputs({
               onChange={(value) => setField('quarterlyRates', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Quarterly Strata:"
               icon="$"
               position="left"
@@ -361,7 +341,6 @@ function PropertyInputs({
               isDisabled={noPayStrata}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Annual Property Maintenance Fees:"
               icon="$"
               position="left"
@@ -370,7 +349,6 @@ function PropertyInputs({
               onChange={(value) => setField('propertyMaintenanceFees', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Monthly Property Manager Fees:"
               icon="$"
               position="left"
@@ -380,7 +358,6 @@ function PropertyInputs({
               isDisabled={onlyInvestment}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Annual Home Insurance:"
               icon="$"
               position="left"
@@ -389,7 +366,6 @@ function PropertyInputs({
               onChange={(value) => setField('homeInsurance', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Initial Offset Account Balance:"
               icon="$"
               position="left"
@@ -398,7 +374,6 @@ function PropertyInputs({
               onChange={(value) => setField('initialOffset', value)}
             />
             <CalcInput
-              inputWidth={inputWidth}
               labelName="Offset Additional Repayments:"
               icon="$"
               position="left"
@@ -407,7 +382,6 @@ function PropertyInputs({
               onChange={(value) => setField('offsetPayment', value)}
             />
             <CalcDropDownMenu
-              dropdownWidth={dropdownWidth}
               dropdownLabel="Offset Repayment Frequency:"
               dropdownValue={offsetFrequency}
               dropdownChange={(e) => setField('offsetFrequency', e.target.value)}

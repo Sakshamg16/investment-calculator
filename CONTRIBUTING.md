@@ -21,6 +21,14 @@ For larger features or changes to financial assumptions, open an issue describin
 - Preserve the existing visual design in maintenance changes. Discuss intentional design changes in the issue or pull request.
 - Keep commits focused and include `package-lock.json` when changing dependencies. Never commit generated builds, test reports, credentials, or real financial information.
 
+### Responsive layouts
+
+- Start with an unprefixed layout that works at 320px. Use Tailwind's standard breakpoints; `compact` (30rem) and `wide` (85rem) are the only custom thresholds.
+- Reuse `.page-container`, `.calculator-layout`, and the form layout rules in `src/index.css`. Prefer fluid widths with a maximum width over a fixed width for every device size.
+- Keep sizing in the layout, not in input props. Input/frequency pairs respond to their form container with CSS; avoid viewport listeners or separate mobile and desktop copies of a control.
+- Let grid/flex children shrink with `min-width: 0`. Keep horizontal scrolling inside the table region, and allow labels, validation messages, and long result values to wrap.
+- For layout changes, check a narrow phone, a tablet, and a desktop. Keep permanent browser tests focused on user behavior and previously observed regressions.
+
 ### Calculation changes
 
 Read [docs/CALCULATIONS.md](docs/CALCULATIONS.md) first. State what changes for a concrete input and why. Add a regression test whose expected answer comes from an independent formula or worked example, rather than copying the implementation into the test.

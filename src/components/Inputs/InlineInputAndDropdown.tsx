@@ -1,28 +1,25 @@
 import type { CalcInputProps } from './CalcInput.tsx';
 import type { CalcDropDownMenuProps } from './CalcDropDownMenu.tsx';
-type InlineInputAndDropdownProps = CalcInputProps &
-  Omit<CalcDropDownMenuProps, 'dropdownLabel' | 'ariaLabel'>;
+type InlineInputAndDropdownProps = CalcInputProps & Omit<CalcDropDownMenuProps, 'ariaLabel'>;
 import CalcInput from './CalcInput.tsx';
 import CalcDropDownMenu from './CalcDropDownMenu.tsx';
 
 function InlineInputAndDropdown({
-  inputWidth,
   labelName,
   labelFaded,
   errorMessage,
   icon,
   position,
-  dropdownWidth,
   items,
   value,
   onChange,
+  dropdownLabel,
   dropdownValue,
   dropdownChange,
 }: InlineInputAndDropdownProps) {
   return (
-    <div className="flex items-end">
+    <div className="input-frequency-pair">
       <CalcInput
-        inputWidth={inputWidth}
         labelName={labelName}
         labelFaded={labelFaded}
         icon={icon}
@@ -32,8 +29,8 @@ function InlineInputAndDropdown({
         errorMessage={errorMessage}
       />
       <CalcDropDownMenu
-        ariaLabel={`${labelName.replace(/:$/, '')} frequency`}
-        dropdownWidth={dropdownWidth}
+        ariaLabel={dropdownLabel ?? `${labelName.replace(/:$/, '')} frequency`}
+        dropdownLabel={dropdownLabel}
         items={items}
         dropdownValue={dropdownValue}
         dropdownChange={dropdownChange}

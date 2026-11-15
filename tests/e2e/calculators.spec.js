@@ -169,3 +169,37 @@ test('home defers calculators and unknown routes recover to home', async ({ page
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: 'Investulator', level: 1 })).toBeVisible();
 });
+
+test('responsive forms retain focus on resize and contain narrow-screen content', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('/compound-interest-calculator');
+  const rate = page.getByLabel('Interest Rate:', { exact: true });
+  await rate.fill('0.05');
+  await rate.press('Home');
+  const fieldId = await rate.getAttribute('id');
+  await page.setViewportSize({ width: 768, height: 900 });
+  await expect(rate).toBeFocused();
+  await expect(rate).toHaveAttribute('id', fieldId);
+  await expect(rate).toHaveValue('0.05');
+  expect(await rate.evaluate((input) => input.selectionStart)).toBe(0);
+
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.getByLabel('Initial Investment:', { exact: true }).fill('1000000000000');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  const breakdown = page.getByRole('region', { name: 'Yearly Investment Breakdown' });
+  expect(await breakdown.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(
+    true
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.goto('/property-growth-calculator');
+  await page.getByRole('button', { name: /Advanced Details/ }).click();
+  await page.getByLabel('Stamp Duty:', { exact: true }).fill('.');
+  await expect(page.getByLabel('Stamp Duty:', { exact: true })).toHaveAttribute(
+    'aria-invalid',
+    'true'
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

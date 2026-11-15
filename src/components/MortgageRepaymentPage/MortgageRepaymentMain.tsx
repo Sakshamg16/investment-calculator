@@ -50,12 +50,12 @@ function MortgageRepaymentMain() {
   return (
     <div>
       <CalcHeader links={links} />
-      <div className="flex flex-col justify-center gap-[6rem] mx-auto c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-md:w-[24rem] c-mob-lg:w-[28rem] c-xs:w-[35rem] c-sm:w-[45rem] c-md:w-[60rem] c-lg:w-[85rem]">
+      <div className="page-container flex flex-col justify-center gap-24">
         <PageTitle
           title="Mortgage Repayment Calculator"
           subtitle="See how your homeownership journey can be accelerated with extra repayments."
         />
-        <div className="flex c-mob-xs:flex-col c-lg:flex-row gap-8 c-mob-xs:items-center c-lg:items-start">
+        <div className="calculator-layout calculator-layout-mortgage">
           <MortgageRepaymentInputs
             setMortgageData={setMortgageData}
             scrollToResults={scrollToResults}

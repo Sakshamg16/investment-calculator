@@ -19,10 +19,10 @@ function TableDisplay<T>({ data, convertingFunction, title, fileName }: TableDis
   };
 
   return (
-    <div className="flex flex-col p-6 rounded-lg bg-[#f9fafb] pb-10">
-      <div className="flex justify-between items-center mb-4 relative">
-        <h1 className="text-2xl font-bold text-black m-4">{title}</h1>
-        <div className="relative group">
+    <div className="flex min-w-0 w-full flex-col p-4 sm:p-6 rounded-lg bg-[#f9fafb] pb-10">
+      <div className="flex justify-between items-center gap-3 mb-4 relative">
+        <h1 className="min-w-0 text-2xl font-bold text-black my-4 sm:m-4">{title}</h1>
+        <div className="relative shrink-0 group">
           <button
             className="bg-[#451e70] text-white border-none rounded-lg p-2 text-lg cursor-pointer transition-opacity ease-in-out duration-300 flex items-center justify-center hover:opacity-50"
             onClick={handleDownloadCSV}

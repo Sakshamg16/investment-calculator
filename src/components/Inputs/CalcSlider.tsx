@@ -17,27 +17,29 @@ function CalcSlider({
 }: CalcSliderProps) {
   const sliderValue = Math.min(endRange, Math.max(startRange, startValue));
 
+  const progress =
+    endRange > startRange ? ((sliderValue - startRange) / (endRange - startRange)) * 100 : 0;
+
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = Number(e.target.value);
     onChangeFunction(value);
   };
 
   return (
-    <div className="flex flex-col items-center relative my-6 mx-auto c-mob-xs:w-[250px] c-mob-lg:w-[400px] c-sm:w-[500px] c-md:w-[650px]">
-      <p className="c-mob-xs:text-base c-mob-lg:text-lg font-bold text-gray-800 mb-10">{title}</p>
+    <div className="flex min-w-0 w-full max-w-[40.625rem] flex-col items-center relative my-6 mx-auto">
+      <p className="text-base compact:text-lg font-bold text-gray-800 text-center mb-10">{title}</p>
 
       <div
-        className="absolute bottom-8 transform -translate-x-1/2 px-2 py-1 bg-[#451e70] text-white rounded-sm text-sm font-bold text-center pointer-events-none"
+        className="absolute bottom-8 max-w-full px-2 py-1 bg-[#451e70] text-white rounded-sm text-sm font-bold text-center pointer-events-none"
         style={{
-          left: `${
-            endRange > startRange ? ((sliderValue - startRange) / (endRange - startRange)) * 100 : 0
-          }%`,
+          left: `${progress}%`,
+          transform: `translateX(-${progress}%)`,
         }}
       >
         {sliderValue}
       </div>
       <div className="flex justify-between items-center w-full relative">
-        <span className="text-sm text-gray-600">{startRange}</span>
+        <span className="shrink-0 text-sm text-gray-600">{startRange}</span>
         <input
           type="range"
           aria-label={title}
@@ -47,10 +49,10 @@ function CalcSlider({
           value={sliderValue}
           onChange={handleChange}
           style={{ background: sliderColor }}
-          className="appearance-none w-full h-2 rounded-sm bg-gray-300 outline-hidden mx-4 cursor-pointer relative"
+          className="appearance-none min-w-0 flex-1 h-2 rounded-sm bg-gray-300 outline-hidden mx-4 cursor-pointer relative"
         />
 
-        <span className="text-sm text-gray-600">{endRange}</span>
+        <span className="shrink-0 text-sm text-gray-600">{endRange}</span>
       </div>
     </div>
   );

@@ -65,7 +65,7 @@ function PropertyMain() {
   return (
     <div>
       <CalcHeader links={links} />
-      <div className="flex flex-col justify-center mx-auto max-w-full c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-md:w-[24rem] c-mob-lg:w-[28rem] c-xs:w-[35rem] c-sm:w-[45rem] c-md:w-[60rem] c-lg:w-[90rem]">
+      <div className="page-container page-container-wide flex flex-col justify-center">
         <PageTitle
           title="Property Growth Calculator"
           subtitle="Plan smarter, invest better – understand how your property’s value can grow over time."
@@ -82,7 +82,7 @@ function PropertyMain() {
           propertyPrice={propertyPrice}
           setTimeframe={setTimeframe}
         />
-        <div className="flex c-mob-xs:flex-col c-lg:flex-row gap-12">
+        <div className="grid min-w-0 grid-cols-1 gap-12 wide:grid-cols-2">
           <CalcSlider
             startRange={1}
             endRange={Number(loanTermTaken)}

@@ -39,13 +39,13 @@ function CompoundInterestDisplay() {
   return (
     <div>
       <CalcHeader links={links} />
-      <div className="flex flex-col justify-center gap-[6rem] mx-auto c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[28rem] c-xs:w-[35rem] c-sm:w-[45rem] c-md:w-[60rem] c-lg:w-[85rem]">
+      <div className="page-container flex flex-col justify-center gap-24">
         <PageTitle
           title="Compound Interest Calculator"
           subtitle="Small steps today, big returns tomorrow. Discover the potential of
         compounding made simple."
         />
-        <div className="flex flex-row c-mob-xs:flex-col c-lg:flex-row c-mob-xs:items-center gap-8 items-start]">
+        <div className="calculator-layout">
           <CompoundInterestInputs
             setCompoundInterestYears={setCompoundInterestYears}
             scrollToResults={scrollToResults}

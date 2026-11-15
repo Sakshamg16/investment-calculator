@@ -17,7 +17,7 @@ function LandingPage() {
   return (
     <div>
       <CalcHeader />
-      <div className="c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[28rem] c-xs:w-[35rem] c-sm:w-[45rem] c-md:w-[60rem] c-lg:w-[90rem] flex flex-col justify center mx-auto max-w-full">
+      <div className="page-container page-container-wide flex flex-col justify-center">
         <PageTitle
           title="Investulator"
           subtitle="Empowering your financial growth with insights that let your money work smarter, not harder."
