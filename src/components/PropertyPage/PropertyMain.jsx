@@ -1,13 +1,8 @@
 import { useEffect, useState } from "react";
 import PropertyInputAndResult from "./PropertyInputAndResult";
 import { setFavicon } from "../../scripts/setFavicon";
-import {
-  calculatePropertyGrowth,
-  convertToIOData,
-  convertToPIData,
-  convertToCashflowData,
-  convertToPropertyTable,
-} from "../../scripts/propertyCalculations";
+import { calculatePropertyGrowth } from "../../scripts/propertyCalculations";
+import { convertToIOData, convertToPIData, convertToCashflowData, convertToPropertyTable } from "../../presentation/property";
 import {
   initialPropertyData,
   links,

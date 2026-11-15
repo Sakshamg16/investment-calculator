@@ -9,10 +9,7 @@ import {
   homeLoan,
   homeGrowth,
 } from "../../data/initialData";
-import {
-  convertToPIData,
-  convertToMortgageTable,
-} from "../../scripts/propertyCalculations";
+import { convertToPIData, convertToMortgageTable } from "../../presentation/property";
 import MortgageRepaymentOutputs from "./MortgageRepaymentOutputs";
 import TableDisplay from "../DataVisualisation/TableDisplay";
 import FAQSection from "../FAQ/FAQSection";

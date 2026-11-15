@@ -21,17 +21,7 @@ function MortgageRepaymentOutputs({
   let maxRepayment = Math.round((minimumRepayment * 5) / 1000) * 1000;
 
   const handleRepaymentChange = (value) => {
-    const mortgageDetails = calculateMortgageDetails(
-      mortgageInputs["borrowedAmount"],
-      mortgageInputs["interestRate"],
-      mortgageInputs["loanTerm"],
-      mortgageInputs["repaymentFrequency"],
-      mortgageInputs["repaymentType"],
-      value,
-      mortgageInputs["initialOffset"],
-      mortgageInputs["offsetPayment"],
-      mortgageInputs["offsetFrequency"]
-    );
+    const mortgageDetails = calculateMortgageDetails({ borrowedAmount: mortgageInputs["borrowedAmount"], interestRate: mortgageInputs["interestRate"], loanTerm: mortgageInputs["loanTerm"], repaymentFrequency: mortgageInputs["repaymentFrequency"], repaymentType: mortgageInputs["repaymentType"], customMortgageRepayment: value, initialOffset: mortgageInputs["initialOffset"], offsetPayment: mortgageInputs["offsetPayment"], offsetFrequency: mortgageInputs["offsetFrequency"] });
     const mortgageData = {
       mortgageInputs: mortgageInputs,
       mortgageDetails: mortgageDetails,

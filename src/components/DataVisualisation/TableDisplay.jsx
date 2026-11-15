@@ -1,7 +1,5 @@
 import { useState } from "react";
-import {
-  downloadTableAsCSV,
-} from "../../scripts/compoundInterest";
+import { downloadTableAsCSV } from "../../browser/downloadCsv";
 import CalcTable from "./CalcTable";
 import { FaDownload } from "react-icons/fa"; // FontAwesome Download Icon
 

@@ -1,3 +1,4 @@
+import { propertyDefaults } from "../../data/defaults.js";
 import { useState } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
@@ -12,32 +13,31 @@ function PropertyInputs({
 }) {
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
-  const [propertyPurchaseReason, setPropertyPurchaseReason] =
-    useState("Investment");
-  const [propertyType, setPropertyType] = useState("House");
-  const [propertyPrice, setPropertyPrice] = useState(500000);
-  const [deposit, setDeposit] = useState(50000);
-  const [interestRate, setInterestRate] = useState(6.34);
-  const [repaymentFrequency, setRepaymentFrequency] = useState("Monthly");
-  const [loanTerm, setLoanTerm] = useState("30");
-  const [propertyAppreciation, setPropertyAppreciation] = useState(7);
-  const [rentalIncome, setRentalIncome] = useState(550);
-  const [repaymentType, setRepaymentType] = useState("Principal and Interest");
-  const [rentPaid, setRentPaid] = useState("");
-  const [inflation, setInflation] = useState("No");
+  const [propertyPurchaseReason, setPropertyPurchaseReason] = useState(propertyDefaults.propertyPurchaseReason);
+  const [propertyType, setPropertyType] = useState(propertyDefaults.propertyType);
+  const [propertyPrice, setPropertyPrice] = useState(propertyDefaults.propertyPrice);
+  const [deposit, setDeposit] = useState(propertyDefaults.deposit);
+  const [interestRate, setInterestRate] = useState(propertyDefaults.interestRate);
+  const [repaymentFrequency, setRepaymentFrequency] = useState(propertyDefaults.repaymentFrequency);
+  const [loanTerm, setLoanTerm] = useState(propertyDefaults.loanTerm);
+  const [propertyAppreciation, setPropertyAppreciation] = useState(propertyDefaults.propertyAppreciation);
+  const [rentalIncome, setRentalIncome] = useState(propertyDefaults.rentalIncome);
+  const [repaymentType, setRepaymentType] = useState(propertyDefaults.repaymentType);
+  const [rentPaid, setRentPaid] = useState(propertyDefaults.rentPaid || "");
+  const [inflation, setInflation] = useState(propertyDefaults.inflation);
 
-  const [stampDuty, setStampDuty] = useState("");
-  const [lmi, setLmi] = useState("");
-  const [solicitorFees, setSolicitorFees] = useState("");
-  const [landTax, setLandTax] = useState("");
-  const [quarterlyRates, setQuarterlyRates] = useState("");
-  const [quarterlyStrata, setQuarterlyStrata] = useState("");
-  const [propertyMaintenanceFees, setPropertyMaintenanceFees] = useState("");
-  const [propertyManagerFees, setPropertyManagerFees] = useState("");
-  const [homeInsurance, setHomeInsurance] = useState("");
-  const [initialOffset, setInitialOffset] = useState("");
-  const [offsetPayment, setOffsetPayment] = useState("");
-  const [offsetFrequency, setOffsetFrequency] = useState("Monthly");
+  const [stampDuty, setStampDuty] = useState(propertyDefaults.stampDuty || "");
+  const [lmi, setLmi] = useState(propertyDefaults.lmi || "");
+  const [solicitorFees, setSolicitorFees] = useState(propertyDefaults.solicitorFees || "");
+  const [landTax, setLandTax] = useState(propertyDefaults.landTax || "");
+  const [quarterlyRates, setQuarterlyRates] = useState(propertyDefaults.quarterlyRates || "");
+  const [quarterlyStrata, setQuarterlyStrata] = useState(propertyDefaults.quarterlyStrata || "");
+  const [propertyMaintenanceFees, setPropertyMaintenanceFees] = useState(propertyDefaults.propertyMaintenanceFees || "");
+  const [propertyManagerFees, setPropertyManagerFees] = useState(propertyDefaults.propertyManagerFees || "");
+  const [homeInsurance, setHomeInsurance] = useState(propertyDefaults.homeInsurance || "");
+  const [initialOffset, setInitialOffset] = useState(propertyDefaults.initialOffset || "");
+  const [offsetPayment, setOffsetPayment] = useState(propertyDefaults.offsetPayment || "");
+  const [offsetFrequency, setOffsetFrequency] = useState(propertyDefaults.offsetFrequency);
 
   const onlyInvestment = propertyPurchaseReason === "Owner Occupied";
   const noPayStrata = propertyType === "House";
@@ -93,7 +93,7 @@ function PropertyInputs({
       landTax: Number(landTax),
       quarterlyRates: Number(quarterlyRates),
       quarterlyStrata: Number(quarterlyStrata),
-      propertyMaintenaceFees: Number(propertyMaintenanceFees),
+      propertyMaintenanceFees: Number(propertyMaintenanceFees),
       propertyManagerFees: Number(propertyManagerFees),
       homeInsurance: Number(homeInsurance),
       initialOffset: Number(initialOffset),

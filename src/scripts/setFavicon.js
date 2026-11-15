@@ -1,6 +1,7 @@
+/** @param {string} iconPath */
 export function setFavicon(iconPath) {
   const link =
-    document.querySelector("link[rel*='icon']") ||
+    /** @type {HTMLLinkElement | null} */ (document.querySelector("link[rel*='icon']")) ||
     document.createElement("link");
   link.type = "image/x-icon";
   link.rel = "shortcut icon";

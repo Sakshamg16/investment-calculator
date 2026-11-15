@@ -1,4 +1,4 @@
-import { convertToStackedChartFormat } from "../../scripts/compoundInterest";
+import { convertToStackedChartFormat } from "../../presentation/compoundInterest";
 import CalcStat from "../DataVisualisation/CalcStat";
 import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
 

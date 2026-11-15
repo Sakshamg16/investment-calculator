@@ -1,3 +1,4 @@
+import { mortgageDefaults } from "../../data/defaults.js";
 import { useState } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
@@ -9,14 +10,14 @@ function MortgageRepaymentInputs({
   scrollToResults,
   setRepayment,
 }) {
-  const [interestRate, setInterestRate] = useState(6.34);
-  const [repaymentType, setRepaymentType] = useState("Principal and Interest");
-  const [borrowedAmount, setBorrowedAmount] = useState(450000);
-  const [loanTerm, setLoanTerm] = useState("30");
-  const [repaymentFrequency, setRepaymentFrequency] = useState("Monthly");
-  const [initialOffset, setInitialOffset] = useState("");
-  const [offsetPayment, setOffsetPayment] = useState("");
-  const [offsetFrequency, setOffsetFrequency] = useState("Monthly");
+  const [interestRate, setInterestRate] = useState(mortgageDefaults.interestRate);
+  const [repaymentType, setRepaymentType] = useState(mortgageDefaults.repaymentType);
+  const [borrowedAmount, setBorrowedAmount] = useState(mortgageDefaults.borrowedAmount);
+  const [loanTerm, setLoanTerm] = useState(mortgageDefaults.loanTerm);
+  const [repaymentFrequency, setRepaymentFrequency] = useState(mortgageDefaults.repaymentFrequency);
+  const [initialOffset, setInitialOffset] = useState(mortgageDefaults.initialOffset || "");
+  const [offsetPayment, setOffsetPayment] = useState(mortgageDefaults.offsetPayment || "");
+  const [offsetFrequency, setOffsetFrequency] = useState(mortgageDefaults.offsetFrequency);
 
   const repayment_types = [
     "1 year Interest only",
@@ -40,17 +41,7 @@ function MortgageRepaymentInputs({
       offsetPayment: Number(offsetPayment),
       offsetFrequency: offsetFrequency,
     };
-    const mortgageDetails = calculateMortgageDetails(
-      Number(borrowedAmount),
-      Number(interestRate),
-      Number(loanTerm),
-      repaymentFrequency,
-      repaymentType,
-      null,
-      Number(initialOffset),
-      Number(offsetPayment),
-      offsetFrequency
-    );
+    const mortgageDetails = calculateMortgageDetails({ borrowedAmount: Number(borrowedAmount), interestRate: Number(interestRate), loanTerm: Number(loanTerm), repaymentFrequency: repaymentFrequency, repaymentType: repaymentType, customMortgageRepayment: null, initialOffset: Number(initialOffset), offsetPayment: Number(offsetPayment), offsetFrequency: offsetFrequency });
     const mortgageData = {
       mortgageInputs: data,
       mortgageDetails: mortgageDetails,

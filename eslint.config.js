@@ -13,9 +13,9 @@ export default defineConfig([
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: globals.node,
     },
   },
+  { files: ['*.config.js', 'tests/**/*.js'], languageOptions: { globals: globals.node } },
   {
     files: ['src/**/*.{js,jsx}'],
     extends: [react.configs.recommended, reactHooks.configs.flat.recommended],

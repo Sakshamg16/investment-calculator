@@ -5,7 +5,7 @@ import CalcHeader from "../OtherLayout/CalcHeader";
 import TableDisplay from "../DataVisualisation/TableDisplay";
 import FAQSection from "../FAQ/FAQSection";
 import PageTitle from "../OtherLayout/PageTitle";
-import { convertToTableFormat } from "../../scripts/compoundInterest";
+import { convertToTableFormat } from "../../presentation/compoundInterest";
 import CIFAQData from "../../data/CIFAQData.json";
 import CalculatorGrid from "../Calculators/CalculatorGrid";
 import {

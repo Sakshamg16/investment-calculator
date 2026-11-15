@@ -6,16 +6,19 @@ const timeHorizonToPeriods = {
   Yearly: 1,
 };
 
+/** @param {number} str */
 function isNumericWhole(str) {
   const num = Number(str);
   return Number.isInteger(num) && num > 0;
 }
 
+/** @param {number} str */
 function isNumeric(str) {
-  const num = parseFloat(str);
+  const num = Number(str);
   return Number.isFinite(num) && num >= 0;
 }
 
+/** @param {import('../types/calculations').CompoundInputs} inputs */
 const validateInput = ({
   initialInvestment,
   interestRate,
@@ -46,6 +49,8 @@ const validateInput = ({
 };
 
 // Function to convert the interest rate to annual amount based on the frequency provided by the user
+/** @param {number} interestRate
+ * @param {import('../types/calculations').Frequency} interestRateFrequency */
 const convertToAnnualRate = (interestRate, interestRateFrequency) => {
   const periodsPerYear = timeHorizonToPeriods[interestRateFrequency];
 
@@ -56,6 +61,7 @@ const convertToAnnualRate = (interestRate, interestRateFrequency) => {
   }
 };
 
+/** @param {import('../types/calculations').CompoundInputs} inputs */
 const calculateFlexibleCompoundInterest = ({
   initialInvestment,
   interestRate,
@@ -146,6 +152,7 @@ const calculateFlexibleCompoundInterest = ({
   };
 };
 
+/** @param {import('../types/calculations').CompoundInputs} data */
 export function calculateCI(data) {
   if (
     validateInput(data) &&
@@ -156,106 +163,4 @@ export function calculateCI(data) {
   } else {
     throw new Error("Invalid Input");
   }
-}
-
-export function convertToTableFormat(yearlyCompoundInterestData) {
-  const headers = [
-    "Year",
-    "Deposits",
-    "Accrued Interest",
-    "Total Deposits",
-    "Total Accrued Interest",
-    "Investment Value",
-  ];
-  const rows = [];
-  let previousYearInterest = 0;
-  let previousYearDeposit = 0;
-
-  for (const yearData of yearlyCompoundInterestData.yearlyData) {
-    const year = yearData.year;
-    const yearDeposit = yearData.totalDeposits - previousYearDeposit;
-    const interestYear = yearData.interestAccrued - previousYearInterest;
-    const totalDeposit = yearData.initialInvestment + yearData.totalDeposits;
-    const totalInterest = yearData.interestAccrued;
-    const total = yearData.totalAmount;
-
-    previousYearInterest = yearData.interestAccrued;
-    previousYearDeposit = yearData.totalDeposits;
-
-    const tableRow = [
-      year,
-      "$" + yearDeposit.toLocaleString(),
-      "$" + interestYear.toLocaleString(),
-      "$" + totalDeposit.toLocaleString(),
-      "$" + totalInterest.toLocaleString(),
-      "$" + total.toLocaleString(),
-    ];
-    rows.push(tableRow);
-  }
-  return [headers, rows];
-}
-
-export function convertToStackedChartFormat(yearlyCompoundInterestData) {
-  const labels = [];
-  const initial_investments = [];
-  const deposits = [];
-  const interests = [];
-  var year = yearlyCompoundInterestData["yearlyData"].at(-1)["year"];
-  var initial_investment =
-    yearlyCompoundInterestData["yearlyData"][0]["initialInvestment"];
-  for (let i = 1; i <= year; i++) {
-    labels.push("Year " + i.toString());
-  }
-
-  for (var yearData of yearlyCompoundInterestData["yearlyData"]) {
-    var currentDeposit = yearData["totalDeposits"];
-    deposits.push(currentDeposit);
-
-    var currentInterest = yearData["interestAccrued"];
-    interests.push(currentInterest);
-
-    initial_investments.push(initial_investment);
-  }
-  const datasets = [
-    { label: "Initial Investment", data: initial_investments },
-    { label: "Deposits", data: deposits },
-    { label: "Interest Accrued", data: interests },
-  ];
-
-  return [labels, datasets];
-}
-
-export function downloadTableAsCSV(headers, rows, filename = "table_data.csv") {
-  const csvRows = [];
-
-  // Add headers as the first row
-  csvRows.push(headers.join(","));
-
-  // Add rows
-  rows.forEach((row) => {
-    const formattedRow = row.map((cell) => {
-      if (
-        typeof cell === "string" &&
-        (cell.includes(",") || cell.includes('"') || cell.includes("\n"))
-      ) {
-        return `"${cell.replace(/"/g, '""')}"`; // Escape double quotes by doubling them
-      }
-      return cell;
-    });
-    csvRows.push(formattedRow.join(","));
-  });
-
-  // Create CSV blob
-  const csvBlob = new Blob([csvRows.join("\n")], { type: "text/csv" });
-
-  // Create a link to trigger the download
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(csvBlob);
-  link.download = filename;
-
-  // Trigger the download
-  link.click();
-
-  // Clean up
-  URL.revokeObjectURL(link.href);
 }

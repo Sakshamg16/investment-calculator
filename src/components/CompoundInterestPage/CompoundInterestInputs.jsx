@@ -1,3 +1,4 @@
+import { compoundDefaults } from "../../data/defaults.js";
 import { useState, useEffect } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
@@ -6,15 +7,14 @@ import CalcButton from "../Inputs/CalcButton";
 import { calculateCI } from "../../scripts/compoundInterest";
 
 function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
-  const [initialInvestment, setInitialInvestment] = useState("10000");
-  const [interestRate, setInterestRate] = useState("7");
-  const [interestRateFrequency, setInterestRateFrequency] = useState("Yearly");
-  const [compoundFrequency, setCompoundFrequency] = useState("Monthly");
-  const [years, setYears] = useState("5");
-  const [regularDeposits, setRegularDeposits] = useState("");
-  const [regularDepositFrequency, setRegularDepositFrequency] =
-    useState("Monthly");
-  const [annualDepositIncrease, setAnnualDepositIncrease] = useState("");
+  const [initialInvestment, setInitialInvestment] = useState(compoundDefaults.initialInvestment);
+  const [interestRate, setInterestRate] = useState(compoundDefaults.interestRate);
+  const [interestRateFrequency, setInterestRateFrequency] = useState(compoundDefaults.interestRateFrequency);
+  const [compoundFrequency, setCompoundFrequency] = useState(compoundDefaults.compoundFrequency);
+  const [years, setYears] = useState(compoundDefaults.years);
+  const [regularDeposits, setRegularDeposits] = useState(compoundDefaults.regularDeposits || "");
+  const [regularDepositFrequency, setRegularDepositFrequency] = useState(compoundDefaults.regularDepositFrequency);
+  const [annualDepositIncrease, setAnnualDepositIncrease] = useState(compoundDefaults.annualDepositIncrease || "");
   const [isMobileView, setIsMobileView] = useState(window.innerWidth < 480);
 
   const interest_rate_frequencies = [

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculateCI, convertToTableFormat } from '../src/scripts/compoundInterest.js';
-import { calculateMortgageDetails, calculatePropertyGrowth } from '../src/scripts/propertyCalculations.js';
+import { calculateCI } from "../src/scripts/compoundInterest.js";
+import { convertToTableFormat } from "../src/presentation/compoundInterest.js";
+import { calculateMortgageDetails, calculatePropertyGrowth } from "../src/scripts/propertyCalculations.js";
 import { initialPropertyData } from '../src/data/initialData.js';
 
 const compoundInputs = {
@@ -47,7 +48,7 @@ test('table output retains all years and reports annual rather than cumulative i
 });
 
 test('mortgage defaults retain the original repayment and fully amortize', () => {
-  const result = calculateMortgageDetails(450000, 6.34, 30, 'Monthly');
+  const result = calculateMortgageDetails({ borrowedAmount: 450000, interestRate: 6.34, loanTerm: 30, repaymentFrequency: 'Monthly' });
   assert.equal(result.minimumRepayment, 2797.12);
   assert.equal(result.totalInterestPaid, 556963.71);
   assert.equal(result.totalPrincipalPaid, 450000);
@@ -57,7 +58,7 @@ test('mortgage defaults retain the original repayment and fully amortize', () =>
 
 for (const frequency of ['Weekly', 'Fortnightly', 'Monthly']) {
   test(`zero-interest ${frequency} mortgage repays principal without NaN`, () => {
-    const result = calculateMortgageDetails(120000, 0, 10, frequency);
+    const result = calculateMortgageDetails({ borrowedAmount: 120000, interestRate: 0, loanTerm: 10, repaymentFrequency: frequency });
     assertFinite(result);
     assert.equal(result.totalInterestPaid, 0);
     assert.equal(result.totalPrincipalPaid, 120000);
@@ -66,7 +67,7 @@ for (const frequency of ['Weekly', 'Fortnightly', 'Monthly']) {
 }
 
 test('offset contributions reduce interest and the payoff duration', () => {
-  const result = calculateMortgageDetails(450000, 6.34, 30, 'Monthly', 'Principal and Interest', null, 50000, 100, 'Weekly');
+  const result = calculateMortgageDetails({ borrowedAmount: 450000, interestRate: 6.34, loanTerm: 30, repaymentFrequency: 'Monthly', repaymentType: 'Principal and Interest', customMortgageRepayment: null, initialOffset: 50000, offsetPayment: 100, offsetFrequency: 'Weekly' });
   assertFinite(result);
   assert.ok(result.interestSaved > 0);
   assert.ok(result.loanTermTaken.years < 30);
@@ -74,7 +75,7 @@ test('offset contributions reduce interest and the payoff duration', () => {
 });
 
 test('interest-only years preserve principal before amortizing', () => {
-  const result = calculateMortgageDetails(120000, 5, 10, 'Monthly', '2 year Interest only');
+  const result = calculateMortgageDetails({ borrowedAmount: 120000, interestRate: 5, loanTerm: 10, repaymentFrequency: 'Monthly', repaymentType: '2 year Interest only' });
   assert.equal(result.yearlyBreakdown[0].principalPaid, 0);
   assert.equal(result.yearlyBreakdown[1].principalPaid, 0);
   assert.ok(result.yearlyBreakdown[2].principalPaid > 0);
@@ -83,10 +84,10 @@ test('interest-only years preserve principal before amortizing', () => {
 
 test('invalid mortgage terms and non-finite values are rejected', () => {
   for (const loanTerm of [0, -1, 1.5, 31]) {
-    assert.throws(() => calculateMortgageDetails(100000, 5, loanTerm, 'Monthly'), /Invalid/);
+    assert.throws(() => calculateMortgageDetails({ borrowedAmount: 100000, interestRate: 5, loanTerm: loanTerm, repaymentFrequency: 'Monthly' }), /Invalid/);
   }
-  assert.throws(() => calculateMortgageDetails(100000, 5, 3, 'Monthly', '3 year Interest only'), /Invalid/);
-  assert.throws(() => calculateMortgageDetails(Infinity, 5, 10, 'Monthly'), /Invalid/);
+  assert.throws(() => calculateMortgageDetails({ borrowedAmount: 100000, interestRate: 5, loanTerm: 3, repaymentFrequency: 'Monthly', repaymentType: '3 year Interest only' }), /Invalid/);
+  assert.throws(() => calculateMortgageDetails({ borrowedAmount: Infinity, interestRate: 5, loanTerm: 10, repaymentFrequency: 'Monthly' }), /Invalid/);
 });
 
 test('property calculation works without a custom repayment and forwards offset inputs', () => {
