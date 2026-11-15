@@ -1,21 +1,4 @@
-import { test, expect } from '@playwright/test';
-
-// Keep smoke tests independent of analytics, font availability and network access.
-test.beforeEach(async ({ page }) => {
-  await page.route(/googletagmanager\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/, (route) =>
-    route.fulfill({
-      body: '',
-      contentType:
-        route.request().resourceType() === 'stylesheet' ? 'text/css' : 'application/javascript',
-    })
-  );
-  page.on('pageerror', (error) => {
-    throw error;
-  });
-  page.on('console', (message) => {
-    if (message.type() === 'error') throw new Error(message.text());
-  });
-});
+import { test, expect } from './fixtures.js';
 
 test('home links open all calculators and terms', async ({ page }) => {
   for (const [name, path] of [
