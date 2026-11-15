@@ -47,7 +47,7 @@ This is not a whole-app coverage score. React components and hooks are checked t
 
 ## CI and debugging
 
-CI runs the same commands after a clean install. Browser tests use local assets and fail on unexpected browser errors. A compact security check verifies the production policy, response headers, absence of third-party requests, and removal of footer feedback text. CI also rejects high or critical dependency advisories. A single retry helps diagnose failures; a retry-only pass still fails CI so flaky tests remain visible.
+CI runs the same commands after a clean install. Browser tests use local assets, stub the Analytics loader, and fail on unexpected browser errors. A compact security check verifies the production policy, response headers, the existing Analytics configuration, absence of other third-party requests, and removal of footer feedback text. CI also rejects high or critical dependency advisories. A single retry helps diagnose failures; a retry-only pass still fails CI so flaky tests remain visible.
 
 Failures retain screenshots and traces in `test-results/`, and CI uploads them with its HTML report. Inspect a trace with:
 
