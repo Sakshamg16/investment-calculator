@@ -66,7 +66,9 @@ test('mortgage offsets and repayment slider recalculate immediately', async ({ p
   await expect(page.getByRole('button', { name: 'Calculate', exact: true })).toBeDisabled();
 });
 
-test('property advanced inputs, short terms and sliders stay synchronized', async ({ page }) => {
+test('property offset submission resets a custom repayment and updates results', async ({
+  page,
+}) => {
   await page.goto('/property-growth-calculator');
   const before = await page.locator('table tbody tr').first().innerText();
   const repayment = page.getByRole('slider', { name: /Mortgage Repayment/ });
@@ -77,6 +79,17 @@ test('property advanced inputs, short terms and sliders stay synchronized', asyn
   await page.getByLabel('Initial Offset Account Balance:', { exact: true }).fill('50000');
   await page.getByRole('button', { name: 'Calculate', exact: true }).last().click();
   await expect(page.locator('body')).not.toContainText('NaN');
+  await expect(page.getByRole('button', { name: /Advanced Details/ })).toHaveAttribute(
+    'aria-expanded',
+    'false'
+  );
+  await expect(repayment).toHaveValue(await repayment.getAttribute('min'));
+});
+
+test('property short terms clamp the timeframe and owner occupancy disables rent', async ({
+  page,
+}) => {
+  await page.goto('/property-growth-calculator');
   await page.getByLabel(/^Loan Term:/).fill('2');
   await page.getByRole('button', { name: 'Calculate', exact: true }).first().click();
   const timeframe = page.getByRole('slider', { name: 'Investment Timeframe (Years)' });

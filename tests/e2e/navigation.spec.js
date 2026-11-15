@@ -157,9 +157,11 @@ test('slow lazy route displays a loading status before the calculator becomes us
 
 test.describe('lazy route network failure', () => {
   test.use({
-    expectedClientErrors: [
-      /Failed to (?:fetch dynamically imported module|load resource)|error loading dynamically imported module|Importing a module script failed|Load failed/i,
-    ],
+    expectedClientErrors: {
+      patterns: [
+        /Failed to (?:fetch dynamically imported module|load resource)|error loading dynamically imported module|Importing a module script failed|Load failed/i,
+      ],
+    },
   });
   test('shows a recovery action and reload succeeds when the connection returns', async ({
     page,
@@ -170,6 +172,7 @@ test.describe('lazy route network failure', () => {
     await page.goto('/compound-interest-calculator');
     await expect(page.getByRole('alert')).toContainText('This page could not load');
     await expect(page.getByRole('button', { name: 'Reload page' })).toBeEnabled();
+    await expect.poll(() => clientErrors.length).toBeGreaterThan(0);
     await page.unroute(chunk);
     await page.getByRole('button', { name: 'Reload page' }).click();
     await expect(
@@ -193,3 +196,22 @@ for (const path of ['/', '/tos']) {
     }
   });
 }
+
+test.describe('browser error reporting', () => {
+  test.use({
+    expectedClientErrors: { patterns: [/^expected Error instance$/, /^expected plain object$/] },
+  });
+  test('records error object messages instead of opaque handle previews', async ({
+    page,
+    clientErrors,
+  }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      globalThis.console.error(new Error('expected Error instance'));
+      globalThis.console.error({ message: 'expected plain object' });
+    });
+    await expect
+      .poll(() => [...clientErrors].sort())
+      .toEqual(['expected Error instance', 'expected plain object']);
+  });
+});
