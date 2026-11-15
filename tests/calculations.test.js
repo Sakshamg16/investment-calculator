@@ -6,7 +6,7 @@ import {
   calculateMortgageDetails,
   calculatePropertyGrowth,
 } from '../src/scripts/propertyCalculations.ts';
-import { initialPropertyData } from '../src/data/initialData.ts';
+import { propertyDefaults } from '../src/data/defaults.ts';
 
 const compoundInputs = {
   initialInvestment: 10000,
@@ -163,7 +163,7 @@ test('invalid mortgage terms and non-finite values are rejected', () => {
 });
 
 test('property calculation works without a custom repayment and forwards offset inputs', () => {
-  const inputs = initialPropertyData.propertyInputData;
+  const inputs = propertyDefaults;
   const withoutOffset = calculatePropertyGrowth(inputs);
   const withOffset = calculatePropertyGrowth({
     ...inputs,
@@ -180,7 +180,7 @@ test('property calculation works without a custom repayment and forwards offset 
 });
 
 test('property projections continue through the selected term after early payoff', () => {
-  const result = calculatePropertyGrowth(initialPropertyData.propertyInputData, 100000);
+  const result = calculatePropertyGrowth(propertyDefaults, 100000);
   assertFinite(result);
   assert.equal(result.length, 30);
   assert.ok(result.at(-1).appreciatedPropertyPrice > result[0].appreciatedPropertyPrice);
@@ -304,7 +304,7 @@ test('tiny positive mortgage rates produce finite amortizing schedules', () => {
 });
 
 test('property cashflow includes principal while economic costs do not double count it', () => {
-  const rows = calculatePropertyGrowth(initialPropertyData.propertyInputData);
+  const rows = calculatePropertyGrowth(propertyDefaults);
   for (const row of rows) {
     assert.ok(
       Math.abs(row.cashflow - (row.annualRentalIncome - row.annualCost - row.annualPrincipalPaid)) <
@@ -317,7 +317,7 @@ test('property cashflow includes principal while economic costs do not double co
 });
 
 test('fully funded property has no loan and zero deposits are allowed', () => {
-  const inputs = initialPropertyData.propertyInputData;
+  const inputs = propertyDefaults;
   const cash = calculatePropertyGrowth({ ...inputs, deposit: inputs.propertyPrice });
   assert.equal(cash[0].minimumRepayment, 0);
   assert.equal(cash.at(-1).totalInterestPaid, 0);
@@ -330,7 +330,7 @@ test('fully funded property has no loan and zero deposits are allowed', () => {
 
 test('property input normalization ignores inapplicable costs and derives the loan amount', () => {
   const inputs = {
-    ...initialPropertyData.propertyInputData,
+    ...propertyDefaults,
     borrowedAmount: 1,
     propertyPurchaseReason: 'Owner Occupied',
     rentalIncome: 1000,
@@ -344,7 +344,7 @@ test('property input normalization ignores inapplicable costs and derives the lo
 
 test('property inflation maintains the equity identity and cashflow units', () => {
   const rows = calculatePropertyGrowth({
-    ...initialPropertyData.propertyInputData,
+    ...propertyDefaults,
     inflation: 'Yes',
   });
   for (const row of rows) {

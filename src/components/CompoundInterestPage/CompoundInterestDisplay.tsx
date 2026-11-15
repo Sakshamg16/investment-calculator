@@ -9,7 +9,7 @@ import { convertToTableFormat } from '../../presentation/compoundInterest.ts';
 import CIFAQData from '../../data/CIFAQData.json';
 import CalculatorGrid from '../Calculators/CalculatorGrid.tsx';
 import {
-  defaultCompoundInterestYears,
+  createInitialCompoundData,
   links,
   moneyGrowth,
   homeLoan,
@@ -26,7 +26,7 @@ function CompoundInterestDisplay() {
   }, []);
 
   const calculateRef = useRef<HTMLDivElement>(null);
-  const [compoundInterestYears, setCompoundInterestYears] = useState(defaultCompoundInterestYears);
+  const [compoundInterestYears, setCompoundInterestYears] = useState(createInitialCompoundData);
 
   const scrollToResults = () => {
     if (calculateRef.current) {

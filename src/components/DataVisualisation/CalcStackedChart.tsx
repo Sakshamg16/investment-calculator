@@ -205,6 +205,7 @@ function CalcStackedChart({
       }}
     >
       <Chart
+        updateMode="none"
         type="bar"
         data={data}
         options={options}

@@ -68,6 +68,19 @@ test('mortgage offsets and repayment slider recalculate immediately', async ({ p
 
 test('property advanced inputs, short terms and sliders stay synchronized', async ({ page }) => {
   await page.goto('/property-growth-calculator');
+  const timeframe = page.getByRole('slider', { name: 'Investment Timeframe (Years)' });
+  const year15Profit = await page
+    .locator('table tbody tr')
+    .nth(14)
+    .locator('td')
+    .last()
+    .innerText();
+  await timeframe.fill('15');
+  await expect(page.getByRole('heading', { name: 'Projection of 15 Years' })).toBeVisible();
+  await expect(page.getByText('Net Profit:', { exact: true }).locator('..')).toContainText(
+    year15Profit
+  );
+  await expect(page.locator('table tbody tr')).toHaveCount(30);
   const before = await page.locator('table tbody tr').first().innerText();
   const repayment = page.getByRole('slider', { name: /Mortgage Repayment/ });
   await repayment.fill('6000.12');
@@ -79,7 +92,6 @@ test('property advanced inputs, short terms and sliders stay synchronized', asyn
   await expect(page.locator('body')).not.toContainText('NaN');
   await page.getByLabel(/^Loan Term:/).fill('2');
   await page.getByRole('button', { name: 'Calculate', exact: true }).first().click();
-  const timeframe = page.getByRole('slider', { name: 'Investment Timeframe (Years)' });
   await expect(timeframe).toHaveValue('2');
   await expect(page.locator('table tbody tr')).toHaveCount(2);
   await page.getByLabel('Property Purchase Reason:').selectOption('Owner Occupied');

@@ -7,12 +7,20 @@ import {
 import { compoundDefaults, mortgageDefaults, propertyDefaults } from './defaults.ts';
 
 export { links, moneyGrowth, homeGrowth, homeLoan } from './calculators.ts';
-export const defaultMortgageData: MortgageScenario = {
-  mortgageInputs: mortgageDefaults,
-  mortgageDetails: calculateMortgageDetails(mortgageDefaults),
-};
-export const defaultCompoundInterestYears = calculateCI(compoundDefaults);
-export const initialPropertyData: PropertyScenario = {
-  propertyInputData: propertyDefaults,
-  propertyGrowthData: calculatePropertyGrowth(propertyDefaults),
-};
+export function createInitialMortgageData(): MortgageScenario {
+  return {
+    mortgageInputs: mortgageDefaults,
+    mortgageDetails: calculateMortgageDetails(mortgageDefaults),
+  };
+}
+
+export function createInitialCompoundData() {
+  return calculateCI(compoundDefaults);
+}
+
+export function createInitialPropertyData(): PropertyScenario {
+  return {
+    propertyInputData: propertyDefaults,
+    propertyGrowthData: calculatePropertyGrowth(propertyDefaults),
+  };
+}

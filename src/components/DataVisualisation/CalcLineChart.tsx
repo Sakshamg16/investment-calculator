@@ -124,6 +124,7 @@ function CalcLineChart({
       }}
     >
       <Line
+        updateMode="none"
         data={chartData}
         options={options}
         role="img"

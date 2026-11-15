@@ -59,4 +59,4 @@ Add a focused regression for a meaningful bug. Prefer labels, roles, and user-vi
 
 ## Limits
 
-The accessibility checks cover selected WCAG A rules and keyboard interactions, not a full AA or screen-reader audit. Mobile Chromium emulation is not a real-device test. Firefox, WebKit, visual design review, hosted analytics, and production routing are outside the routine smoke suite. Financial tests verify the documented model, not future returns, lender-specific daily accrual, or tax rules. Update [CALCULATIONS.md](CALCULATIONS.md) when model assumptions change.
+The accessibility checks cover selected WCAG A rules and keyboard interactions, not a full AA or screen-reader audit. Mobile Chromium emulation is not a real-device test. Firefox, WebKit, visual design review, and production routing are outside the routine smoke suite. Financial tests verify the documented model, not future returns, lender-specific daily accrual, or tax rules. Update [CALCULATIONS.md](CALCULATIONS.md) when model assumptions change.

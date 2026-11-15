@@ -97,7 +97,7 @@ tests/           Unit tests and Playwright browser tests
 docs/            Calculation assumptions and conventions
 ```
 
-Calculator routes load on demand. Defaults are generated from shared inputs and the same engines used by the forms, so the initial results cannot drift from the calculation logic.
+Calculator routes load on demand. Each calculator computes its defaults only when opened, using shared inputs and the same engines as its form. The property summary timeframe updates without rebuilding the full projection charts and table; chart data updates display immediately without replaying the opening animation.
 
 ## Deploying
 

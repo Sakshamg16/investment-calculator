@@ -3,7 +3,7 @@ import MortgageRepaymentInputs from './MortgageRepaymentInputs.tsx';
 import CalcHeader from '../OtherLayout/CalcHeader.tsx';
 import PageTitle from '../OtherLayout/PageTitle.tsx';
 import {
-  defaultMortgageData,
+  createInitialMortgageData,
   links,
   moneyGrowth,
   homeLoan,
@@ -25,7 +25,7 @@ function MortgageRepaymentMain() {
     setFavicon(assets.homeLoan);
   }, []);
   const calculateRef = useRef<HTMLDivElement>(null);
-  const [mortgageData, setMortgageData] = useState(defaultMortgageData);
+  const [mortgageData, setMortgageData] = useState(createInitialMortgageData);
   const mortgageDetails = mortgageData['mortgageDetails'];
   const mortgageInputs = mortgageData['mortgageInputs'];
   const loanTermTaken = Number(
