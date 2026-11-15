@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/scripts/*.js' --test-coverage-include='src/validation/*.js' --test-coverage-include='src/presentation/*.js' --test-coverage-include='src/browser/*.js' --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/scripts/*.js\" --test-coverage-include=\"src/validation/*.js\" --test-coverage-include=\"src/presentation/*.js\" --test-coverage-include=\"src/browser/*.js\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 tests/*.test.js",
     "test:mutations": "node tests/mutation-check.js"
   },
   "dependencies": {
