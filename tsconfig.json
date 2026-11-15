@@ -12,6 +12,8 @@
     "src/scripts/**/*.js",
     "src/data/**/*.js",
     "src/types/**/*.d.ts",
-    "src/validation/**/*.js"
+    "src/validation/**/*.js",
+    "src/presentation/**/*.js",
+    "src/browser/**/*.js"
   ]
 }

@@ -1,6 +1,10 @@
 export type Frequency = 'Daily' | 'Weekly' | 'Fortnightly' | 'Monthly' | 'Yearly';
 export type RepaymentFrequency = 'Monthly' | 'Fortnightly' | 'Weekly';
-export type RepaymentType = 'Principal and Interest' | '1 year Interest only' | '2 year Interest only' | '3 year Interest only';
+export type RepaymentType =
+  | 'Principal and Interest'
+  | '1 year Interest only'
+  | '2 year Interest only'
+  | '3 year Interest only';
 export interface CompoundInputs {
   initialInvestment: number;
   interestRate: number;

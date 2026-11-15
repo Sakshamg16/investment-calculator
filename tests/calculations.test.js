@@ -1,14 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculateCI } from "../src/scripts/compoundInterest.js";
-import { convertToTableFormat } from "../src/presentation/compoundInterest.js";
-import { calculateMortgageDetails, calculatePropertyGrowth } from "../src/scripts/propertyCalculations.js";
+import { calculateCI } from '../src/scripts/compoundInterest.js';
+import { convertToTableFormat } from '../src/presentation/compoundInterest.js';
+import {
+  calculateMortgageDetails,
+  calculatePropertyGrowth,
+} from '../src/scripts/propertyCalculations.js';
 import { initialPropertyData } from '../src/data/initialData.js';
 
 const compoundInputs = {
-  initialInvestment: 10000, interestRate: 7, years: 5,
-  interestRateFrequency: 'Yearly', compoundFrequency: 'Monthly',
-  regularDeposits: 0, regularDepositFrequency: 'Monthly', annualDepositIncrease: 0,
+  initialInvestment: 10000,
+  interestRate: 7,
+  years: 5,
+  interestRateFrequency: 'Yearly',
+  compoundFrequency: 'Monthly',
+  regularDeposits: 0,
+  regularDepositFrequency: 'Monthly',
+  annualDepositIncrease: 0,
 };
 
 function assertFinite(value) {
@@ -34,7 +42,10 @@ test('compound interest rejects empty, fractional, unbounded terms and unknown f
   for (const years of [0, -1, 1.5, 101, NaN, Infinity]) {
     assert.throws(() => calculateCI({ ...compoundInputs, years }), /Invalid Input/);
   }
-  assert.throws(() => calculateCI({ ...compoundInputs, compoundFrequency: 'Unknown' }), /Invalid Input/);
+  assert.throws(
+    () => calculateCI({ ...compoundInputs, compoundFrequency: 'Unknown' }),
+    /Invalid Input/
+  );
 });
 
 test('table output retains all years and reports annual rather than cumulative interest', () => {
@@ -44,11 +55,23 @@ test('table output retains all years and reports annual rather than cumulative i
   assert.equal(rows.length, 5);
   assert.equal(rows[0][0], 1);
   assert.equal(rows.at(-1)[0], 5);
-  assert.equal(rows.at(-1)[5], '$' + result.totalAmount.toLocaleString());
+  assert.equal(
+    rows.at(-1)[5],
+    '$' +
+      result.totalAmount.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })
+  );
 });
 
 test('mortgage defaults retain the original repayment and fully amortize', () => {
-  const result = calculateMortgageDetails({ borrowedAmount: 450000, interestRate: 6.34, loanTerm: 30, repaymentFrequency: 'Monthly' });
+  const result = calculateMortgageDetails({
+    borrowedAmount: 450000,
+    interestRate: 6.34,
+    loanTerm: 30,
+    repaymentFrequency: 'Monthly',
+  });
   assert.equal(result.minimumRepayment, 2797.12);
   assert.equal(result.totalInterestPaid, 556963.71);
   assert.equal(result.totalPrincipalPaid, 450000);
@@ -58,7 +81,12 @@ test('mortgage defaults retain the original repayment and fully amortize', () =>
 
 for (const frequency of ['Weekly', 'Fortnightly', 'Monthly']) {
   test(`zero-interest ${frequency} mortgage repays principal without NaN`, () => {
-    const result = calculateMortgageDetails({ borrowedAmount: 120000, interestRate: 0, loanTerm: 10, repaymentFrequency: frequency });
+    const result = calculateMortgageDetails({
+      borrowedAmount: 120000,
+      interestRate: 0,
+      loanTerm: 10,
+      repaymentFrequency: frequency,
+    });
     assertFinite(result);
     assert.equal(result.totalInterestPaid, 0);
     assert.equal(result.totalPrincipalPaid, 120000);
@@ -67,7 +95,17 @@ for (const frequency of ['Weekly', 'Fortnightly', 'Monthly']) {
 }
 
 test('offset contributions reduce interest and the payoff duration', () => {
-  const result = calculateMortgageDetails({ borrowedAmount: 450000, interestRate: 6.34, loanTerm: 30, repaymentFrequency: 'Monthly', repaymentType: 'Principal and Interest', customMortgageRepayment: null, initialOffset: 50000, offsetPayment: 100, offsetFrequency: 'Weekly' });
+  const result = calculateMortgageDetails({
+    borrowedAmount: 450000,
+    interestRate: 6.34,
+    loanTerm: 30,
+    repaymentFrequency: 'Monthly',
+    repaymentType: 'Principal and Interest',
+    customMortgageRepayment: null,
+    initialOffset: 50000,
+    offsetPayment: 100,
+    offsetFrequency: 'Weekly',
+  });
   assertFinite(result);
   assert.ok(result.interestSaved > 0);
   assert.ok(result.loanTermTaken.years < 30);
@@ -75,7 +113,13 @@ test('offset contributions reduce interest and the payoff duration', () => {
 });
 
 test('interest-only years preserve principal before amortizing', () => {
-  const result = calculateMortgageDetails({ borrowedAmount: 120000, interestRate: 5, loanTerm: 10, repaymentFrequency: 'Monthly', repaymentType: '2 year Interest only' });
+  const result = calculateMortgageDetails({
+    borrowedAmount: 120000,
+    interestRate: 5,
+    loanTerm: 10,
+    repaymentFrequency: 'Monthly',
+    repaymentType: '2 year Interest only',
+  });
   assert.equal(result.yearlyBreakdown[0].principalPaid, 0);
   assert.equal(result.yearlyBreakdown[1].principalPaid, 0);
   assert.ok(result.yearlyBreakdown[2].principalPaid > 0);
@@ -84,16 +128,49 @@ test('interest-only years preserve principal before amortizing', () => {
 
 test('invalid mortgage terms and non-finite values are rejected', () => {
   for (const loanTerm of [0, -1, 1.5, 31]) {
-    assert.throws(() => calculateMortgageDetails({ borrowedAmount: 100000, interestRate: 5, loanTerm: loanTerm, repaymentFrequency: 'Monthly' }), /Invalid/);
+    assert.throws(
+      () =>
+        calculateMortgageDetails({
+          borrowedAmount: 100000,
+          interestRate: 5,
+          loanTerm: loanTerm,
+          repaymentFrequency: 'Monthly',
+        }),
+      /Invalid/
+    );
   }
-  assert.throws(() => calculateMortgageDetails({ borrowedAmount: 100000, interestRate: 5, loanTerm: 3, repaymentFrequency: 'Monthly', repaymentType: '3 year Interest only' }), /Invalid/);
-  assert.throws(() => calculateMortgageDetails({ borrowedAmount: Infinity, interestRate: 5, loanTerm: 10, repaymentFrequency: 'Monthly' }), /Invalid/);
+  assert.throws(
+    () =>
+      calculateMortgageDetails({
+        borrowedAmount: 100000,
+        interestRate: 5,
+        loanTerm: 3,
+        repaymentFrequency: 'Monthly',
+        repaymentType: '3 year Interest only',
+      }),
+    /Invalid/
+  );
+  assert.throws(
+    () =>
+      calculateMortgageDetails({
+        borrowedAmount: Infinity,
+        interestRate: 5,
+        loanTerm: 10,
+        repaymentFrequency: 'Monthly',
+      }),
+    /Invalid/
+  );
 });
 
 test('property calculation works without a custom repayment and forwards offset inputs', () => {
   const inputs = initialPropertyData.propertyInputData;
   const withoutOffset = calculatePropertyGrowth(inputs);
-  const withOffset = calculatePropertyGrowth({ ...inputs, initialOffset: 50000, offsetPayment: 100, offsetFrequency: 'Weekly' });
+  const withOffset = calculatePropertyGrowth({
+    ...inputs,
+    initialOffset: 50000,
+    offsetPayment: 100,
+    offsetFrequency: 'Weekly',
+  });
   assertFinite(withoutOffset);
   assertFinite(withOffset);
   assert.equal(withoutOffset[0].minimumRepayment, 2797.12);
@@ -122,7 +199,14 @@ test('mixed compounding and deposit frequencies always make exactly the schedule
   const periods = { Daily: 365, Weekly: 52, Fortnightly: 26, Monthly: 12, Yearly: 1 };
   for (const compoundFrequency of ['Daily', 'Monthly', 'Yearly']) {
     for (const [regularDepositFrequency, count] of Object.entries(periods)) {
-      const result = calculateCI({ ...compoundInputs, years: 1, interestRate: 0, compoundFrequency, regularDepositFrequency, regularDeposits: 100 });
+      const result = calculateCI({
+        ...compoundInputs,
+        years: 1,
+        interestRate: 0,
+        compoundFrequency,
+        regularDepositFrequency,
+        regularDeposits: 100,
+      });
       assert.equal(result.totalAmount, 10000 + count * 100);
       assert.equal(result.yearlyData[0].totalDeposits, count * 100);
     }
@@ -130,7 +214,12 @@ test('mixed compounding and deposit frequencies always make exactly the schedule
 });
 
 test('effective monthly rates are not compounded twice', () => {
-  const result = calculateCI({ ...compoundInputs, years: 1, interestRate: 1, interestRateFrequency: 'Monthly' });
+  const result = calculateCI({
+    ...compoundInputs,
+    years: 1,
+    interestRate: 1,
+    interestRateFrequency: 'Monthly',
+  });
   assert.equal(result.totalAmount, Math.round(10000 * 1.01 ** 12 * 100) / 100);
 });
 
@@ -140,9 +229,14 @@ test('inflation uses the same units for every compound result and annual flow', 
   assert.equal(real.totalAmount, real.yearlyData.at(-1).totalAmount);
   for (const row of real.yearlyData) {
     const factor = 1.03 ** row.year;
-    assert.ok(Math.abs(row.totalAmount - row.initialInvestment - row.totalDeposits - row.interestAccrued) <= 0.02);
+    assert.ok(
+      Math.abs(row.totalAmount - row.initialInvestment - row.totalDeposits - row.interestAccrued) <=
+        0.02
+    );
     assert.ok(Math.abs(row.annualDeposits - 1200 / factor) < 0.01);
-    assert.ok(Math.abs(row.annualInterest - nominal.yearlyData[row.year - 1].annualInterest / factor) < 0.01);
+    assert.ok(
+      Math.abs(row.annualInterest - nominal.yearlyData[row.year - 1].annualInterest / factor) < 0.01
+    );
   }
 });
 
@@ -150,24 +244,60 @@ test('malformed optional inputs cannot escape validation', () => {
   for (const regularDeposits of [NaN, Infinity, '.', '12abc', {}, [], true]) {
     assert.throws(() => calculateCI({ ...compoundInputs, regularDeposits }), /Invalid Input/);
   }
-  assert.throws(() => calculateMortgageDetails({ borrowedAmount: 100000, interestRate: 5, loanTerm: 10, repaymentFrequency: 'Monthly', repaymentType: 42 }), /Invalid Input/);
+  assert.throws(
+    () =>
+      calculateMortgageDetails({
+        borrowedAmount: 100000,
+        interestRate: 5,
+        loanTerm: 10,
+        repaymentFrequency: 'Monthly',
+        repaymentType: 42,
+      }),
+    /Invalid Input/
+  );
 });
 
 test('out-of-range projections fail instead of returning Infinity', () => {
-  assert.throws(() => calculateCI({ ...compoundInputs, years: 100, interestRate: 100, interestRateFrequency: 'Daily' }), /supported range/);
+  assert.throws(
+    () =>
+      calculateCI({
+        ...compoundInputs,
+        years: 100,
+        interestRate: 100,
+        interestRateFrequency: 'Daily',
+      }),
+    /supported range/
+  );
 });
 
 test('mortgage duration is normalized and scheduled payment is not overwritten by the last installment', () => {
-  const result = calculateMortgageDetails({ borrowedAmount: 1000, interestRate: 0, loanTerm: 1, repaymentFrequency: 'Weekly', customMortgageRepayment: 20 });
+  const result = calculateMortgageDetails({
+    borrowedAmount: 1000,
+    interestRate: 0,
+    loanTerm: 1,
+    repaymentFrequency: 'Weekly',
+    customMortgageRepayment: 20,
+  });
   assert.equal(result.periodsUsed, 50);
   assert.deepEqual(result.loanTermTaken, { years: 1, months: 0 });
-  const partial = calculateMortgageDetails({ borrowedAmount: 1000, interestRate: 0, loanTerm: 1, repaymentFrequency: 'Monthly', customMortgageRepayment: 300 });
+  const partial = calculateMortgageDetails({
+    borrowedAmount: 1000,
+    interestRate: 0,
+    loanTerm: 1,
+    repaymentFrequency: 'Monthly',
+    customMortgageRepayment: 300,
+  });
   assert.equal(partial.repaymentAmount, 300);
   assert.equal(partial.finalRepayment, 100);
 });
 
 test('tiny positive mortgage rates produce finite amortizing schedules', () => {
-  const result = calculateMortgageDetails({ borrowedAmount: 120000, interestRate: 1e-12, loanTerm: 10, repaymentFrequency: 'Monthly' });
+  const result = calculateMortgageDetails({
+    borrowedAmount: 120000,
+    interestRate: 1e-12,
+    loanTerm: 10,
+    repaymentFrequency: 'Monthly',
+  });
   assertFinite(result);
   assert.equal(result.minimumRepayment, 1000);
   assert.equal(result.yearlyBreakdown.at(-1).remainingBalance, 0);
@@ -176,8 +306,13 @@ test('tiny positive mortgage rates produce finite amortizing schedules', () => {
 test('property cashflow includes principal while economic costs do not double count it', () => {
   const rows = calculatePropertyGrowth(initialPropertyData.propertyInputData);
   for (const row of rows) {
-    assert.ok(Math.abs(row.cashflow - (row.annualRentalIncome - row.annualCost - row.annualPrincipalPaid)) < 0.02);
-    assert.ok(Math.abs(row.equityInProperty - (row.appreciatedPropertyPrice - row.remainingBalance)) < 0.02);
+    assert.ok(
+      Math.abs(row.cashflow - (row.annualRentalIncome - row.annualCost - row.annualPrincipalPaid)) <
+        0.02
+    );
+    assert.ok(
+      Math.abs(row.equityInProperty - (row.appreciatedPropertyPrice - row.remainingBalance)) < 0.02
+    );
   }
 });
 
@@ -187,11 +322,20 @@ test('fully funded property has no loan and zero deposits are allowed', () => {
   assert.equal(cash[0].minimumRepayment, 0);
   assert.equal(cash.at(-1).totalInterestPaid, 0);
   assertFinite(calculatePropertyGrowth({ ...inputs, deposit: 0 }));
-  assert.throws(() => calculatePropertyGrowth({ ...inputs, deposit: inputs.propertyPrice + 1 }), /Deposit/);
+  assert.throws(
+    () => calculatePropertyGrowth({ ...inputs, deposit: inputs.propertyPrice + 1 }),
+    /Deposit/
+  );
 });
 
 test('property input normalization ignores inapplicable costs and derives the loan amount', () => {
-  const inputs = { ...initialPropertyData.propertyInputData, borrowedAmount: 1, propertyPurchaseReason: 'Owner Occupied', rentalIncome: 1000, quarterlyStrata: 1000 };
+  const inputs = {
+    ...initialPropertyData.propertyInputData,
+    borrowedAmount: 1,
+    propertyPurchaseReason: 'Owner Occupied',
+    rentalIncome: 1000,
+    quarterlyStrata: 1000,
+  };
   const rows = calculatePropertyGrowth(inputs);
   assert.equal(rows[0].minimumRepayment, 2797.12);
   assert.equal(rows[0].annualRentalIncome, 0);
@@ -199,9 +343,17 @@ test('property input normalization ignores inapplicable costs and derives the lo
 });
 
 test('property inflation maintains the equity identity and cashflow units', () => {
-  const rows = calculatePropertyGrowth({ ...initialPropertyData.propertyInputData, inflation: 'Yes' });
+  const rows = calculatePropertyGrowth({
+    ...initialPropertyData.propertyInputData,
+    inflation: 'Yes',
+  });
   for (const row of rows) {
-    assert.ok(Math.abs(row.equityInProperty - row.appreciatedPropertyPrice + row.remainingBalance) <= 0.02);
-    assert.ok(Math.abs(row.cashflow - row.annualRentalIncome + row.annualCost + row.annualPrincipalPaid) <= 0.03);
+    assert.ok(
+      Math.abs(row.equityInProperty - row.appreciatedPropertyPrice + row.remainingBalance) <= 0.02
+    );
+    assert.ok(
+      Math.abs(row.cashflow - row.annualRentalIncome + row.annualCost + row.annualPrincipalPaid) <=
+        0.03
+    );
   }
 });

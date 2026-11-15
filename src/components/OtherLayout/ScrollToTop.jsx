@@ -1,5 +1,5 @@
-import { useLayoutEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLayoutEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 function ScrollToTop() {
   const { pathname } = useLocation();

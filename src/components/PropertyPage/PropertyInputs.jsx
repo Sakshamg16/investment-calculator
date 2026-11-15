@@ -1,56 +1,94 @@
-import { useCalculatorForm } from "../../hooks/useCalculatorForm.js";
-import { parsePropertyInputs } from "../../validation/calculators.js";
-import { propertyDefaults } from "../../data/defaults.js";
-import { useState } from "react";
-import CalcInput from "../Inputs/CalcInput";
-import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
-import CalcButton from "../Inputs/CalcButton";
-import { calculatePropertyGrowth } from "../../scripts/propertyCalculations";
+import { useCalculatorForm } from '../../hooks/useCalculatorForm.js';
+import { parsePropertyInputs } from '../../validation/calculators.js';
+import { propertyDefaults } from '../../data/defaults.js';
+import { useState, useId } from 'react';
+import CalcInput from '../Inputs/CalcInput';
+import CalcDropDownMenu from '../Inputs/CalcDropDownMenu';
+import CalcButton from '../Inputs/CalcButton';
+import { calculatePropertyGrowth } from '../../scripts/propertyCalculations';
 
-function PropertyInputs({
-  setPropertyData,
-  scrollToResults,
-  timeframe,
-  setTimeframe,
-}) {
+function PropertyInputs({ setPropertyData, scrollToResults, timeframe, setTimeframe }) {
+  const advancedId = useId();
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
-  const { values, setField, validation, calculate, calculationError } = useCalculatorForm({ ...propertyDefaults, rentPaid: "", stampDuty: "", lmi: "", solicitorFees: "", landTax: "", quarterlyRates: "", quarterlyStrata: "", propertyMaintenanceFees: "", propertyManagerFees: "", homeInsurance: "", initialOffset: "", offsetPayment: "" }, parsePropertyInputs);
-  const { propertyPurchaseReason, propertyType, propertyPrice, deposit, interestRate, repaymentFrequency, loanTerm, propertyAppreciation, rentalIncome, repaymentType, rentPaid, inflation, stampDuty, lmi, solicitorFees, landTax, quarterlyRates, quarterlyStrata, propertyMaintenanceFees, propertyManagerFees, homeInsurance, initialOffset, offsetPayment, offsetFrequency } = values;
+  const { values, setField, validation, calculate, calculationError } = useCalculatorForm(
+    {
+      ...propertyDefaults,
+      rentPaid: '',
+      stampDuty: '',
+      lmi: '',
+      solicitorFees: '',
+      landTax: '',
+      quarterlyRates: '',
+      quarterlyStrata: '',
+      propertyMaintenanceFees: '',
+      propertyManagerFees: '',
+      homeInsurance: '',
+      initialOffset: '',
+      offsetPayment: '',
+    },
+    parsePropertyInputs
+  );
+  const {
+    propertyPurchaseReason,
+    propertyType,
+    propertyPrice,
+    deposit,
+    interestRate,
+    repaymentFrequency,
+    loanTerm,
+    propertyAppreciation,
+    rentalIncome,
+    repaymentType,
+    rentPaid,
+    inflation,
+    stampDuty,
+    lmi,
+    solicitorFees,
+    landTax,
+    quarterlyRates,
+    quarterlyStrata,
+    propertyMaintenanceFees,
+    propertyManagerFees,
+    homeInsurance,
+    initialOffset,
+    offsetPayment,
+    offsetFrequency,
+  } = values;
   const errors = validation.errors;
 
-  const onlyInvestment = propertyPurchaseReason === "Owner Occupied";
-  const noPayStrata = propertyType === "House";
+  const onlyInvestment = propertyPurchaseReason === 'Owner Occupied';
+  const noPayStrata = propertyType === 'House';
 
   const handlePurchaseReasonChange = (event) => {
     const reason = event.target.value;
-    setField("propertyPurchaseReason", reason);
-    if (reason === "Owner Occupied") {
-      setField("rentalIncome", "");
-      setField("rentPaid", "");
-      setField("landTax", "");
-      setField("propertyManagerFees", "");
+    setField('propertyPurchaseReason', reason);
+    if (reason === 'Owner Occupied') {
+      setField('rentalIncome', '');
+      setField('rentPaid', '');
+      setField('landTax', '');
+      setField('propertyManagerFees', '');
     }
   };
 
   const handlePropertyTypeChange = (event) => {
     const type = event.target.value;
-    setField("propertyType", type);
-    if (type === "House") setField("quarterlyStrata", "");
+    setField('propertyType', type);
+    if (type === 'House') setField('quarterlyStrata', '');
   };
 
-  const property_purchase_reason_items = ["Owner Occupied", "Investment"];
-  const property_type_items = ["Apartment/Unit", "Townhouse", "House"];
-  const repayment_frequncy_items = ["Weekly", "Fortnightly", "Monthly"];
+  const property_purchase_reason_items = ['Owner Occupied', 'Investment'];
+  const property_type_items = ['Apartment/Unit', 'Townhouse', 'House'];
+  const repayment_frequncy_items = ['Weekly', 'Fortnightly', 'Monthly'];
   const repayment_types = [
-    "1 year Interest only",
-    "2 year Interest only",
-    "3 year Interest only",
-    "Principal and Interest",
+    '1 year Interest only',
+    '2 year Interest only',
+    '3 year Interest only',
+    'Principal and Interest',
   ];
-  const inflation_values = ["Yes", "No"];
-  const inputWidth = "180px";
-  const dropdownWidth = "200px";
+  const inflation_values = ['Yes', 'No'];
+  const inputWidth = '180px';
+  const dropdownWidth = '200px';
 
   const processPropertyData = () => {
     const data = validation.data;
@@ -72,9 +110,7 @@ function PropertyInputs({
 
   return (
     <div className="flex flex-col gap-5 c-mob-xs:w-[20rem] c-mob-s:w-[22rem] c-mob-lg:w-[25rem] c-sm:w-[42rem] c-md:w-[60rem] c-lg:w-[70%] p-5 bg-[#f9fafb] shadow-md rounded-xl">
-      <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">
-        Property Details
-      </h2>
+      <h2 className="ml-4 text-[#451e70] font-bold text-left text-2xl">Property Details</h2>
 
       <div className="flex flex-col bg-[#f9fafb] gap-5 rounded-xl p-5">
         {/* Standard Inputs */}
@@ -100,8 +136,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={propertyPrice}
-        errorMessage={errors.propertyPrice}
-              onChange={(value) => setField("propertyPrice", value)}
+              errorMessage={errors.propertyPrice}
+              onChange={(value) => setField('propertyPrice', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -109,8 +145,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={deposit}
-        errorMessage={errors.deposit}
-              onChange={(value) => setField("deposit", value)}
+              errorMessage={errors.deposit}
+              onChange={(value) => setField('deposit', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -118,21 +154,21 @@ function PropertyInputs({
               icon="%"
               position="right"
               value={interestRate}
-        errorMessage={errors.interestRate}
-              onChange={(value) => setField("interestRate", value)}
+              errorMessage={errors.interestRate}
+              onChange={(value) => setField('interestRate', value)}
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Repayment Type:"
               dropdownValue={repaymentType}
-              dropdownChange={(e) => setField("repaymentType", e.target.value)}
+              dropdownChange={(e) => setField('repaymentType', e.target.value)}
               items={repayment_types}
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Repayment Frequency:"
               dropdownValue={repaymentFrequency}
-              dropdownChange={(e) => setField("repaymentFrequency", e.target.value)}
+              dropdownChange={(e) => setField('repaymentFrequency', e.target.value)}
               items={repayment_frequncy_items}
             />
             <CalcInput
@@ -142,8 +178,8 @@ function PropertyInputs({
               icon="Years"
               position="right"
               value={loanTerm}
-        errorMessage={errors.loanTerm}
-              onChange={(value) => setField("loanTerm", value)}
+              errorMessage={errors.loanTerm}
+              onChange={(value) => setField('loanTerm', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -152,8 +188,8 @@ function PropertyInputs({
               icon="%"
               position="right"
               value={propertyAppreciation}
-        errorMessage={errors.propertyAppreciation}
-              onChange={(value) => setField("propertyAppreciation", value)}
+              errorMessage={errors.propertyAppreciation}
+              onChange={(value) => setField('propertyAppreciation', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -162,8 +198,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={rentalIncome}
-        errorMessage={errors.rentalIncome}
-              onChange={(value) => setField("rentalIncome", value)}
+              errorMessage={errors.rentalIncome}
+              onChange={(value) => setField('rentalIncome', value)}
               isDisabled={onlyInvestment}
             />
             <CalcInput
@@ -173,31 +209,32 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={rentPaid}
-        errorMessage={errors.rentPaid}
-              onChange={(value) => setField("rentPaid", value)}
+              errorMessage={errors.rentPaid}
+              onChange={(value) => setField('rentPaid', value)}
               isDisabled={onlyInvestment}
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Inflation (3% p.a.):"
               dropdownValue={inflation}
-              dropdownChange={(e) => setField("inflation", e.target.value)}
+              dropdownChange={(e) => setField('inflation', e.target.value)}
               items={inflation_values}
             />
           </div>
 
           {/* Calculate Button (Hidden if advanced is open) */}
           <div
+            inert={isAdvancedOpen}
             className={`flex justify-end mt-5 h-[50px] transition-opacity transform duration-300 ease-in-out
-              ${
-                isAdvancedOpen
-                  ? "opacity-0 -translate-y-5 pointer-events-none"
-                  : ""
-              }
+              ${isAdvancedOpen ? 'opacity-0 -translate-y-5 pointer-events-none' : ''}
             `}
           >
-            {calculationError && <p role="alert" className="mx-5 text-sm text-red-500">{calculationError}</p>}
-      <CalcButton
+            {calculationError && (
+              <p role="alert" className="mx-5 text-sm text-red-500">
+                {calculationError}
+              </p>
+            )}
+            <CalcButton
               color="#461e70"
               text="Calculate"
               width="120px"
@@ -208,22 +245,28 @@ function PropertyInputs({
         </div>
 
         {/* Advanced Section Toggle */}
-        <h3
+        <button
+          type="button"
+          aria-expanded={isAdvancedOpen}
+          aria-controls={advancedId}
           className="text-xl font-bold cursor-pointer text-[#461e70] text-center flex items-center justify-center m-0"
           onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}
         >
           Advanced Details (Optional)
           <span
             className={`ml-[10px] text-base transition-transform duration-300 ease-in-out ${
-              isAdvancedOpen ? "rotate-180" : ""
+              isAdvancedOpen ? 'rotate-180' : ''
             }`}
           >
             ▼
           </span>
-        </h3>
+        </button>
 
         {/* Advanced Input Section */}
         <div
+          id={advancedId}
+          inert={!isAdvancedOpen}
+          aria-hidden={!isAdvancedOpen}
           className={`
             overflow-hidden
             transition-[height,opacity]
@@ -239,12 +282,12 @@ function PropertyInputs({
             flex-col
             gap-[20px]
             px-[20px]
-            ${isAdvancedOpen ? "opacity-100 h-auto p-[20px]" : ""}
+            ${isAdvancedOpen ? 'opacity-100 h-auto p-[20px]' : ''}
           `}
         >
           <h3 className="font-bold">
-            All fields are optional. Fill in as many as you can. The more you
-            fill, the more accurate the estimate.
+            All fields are optional. Fill in as many as you can. The more you fill, the more
+            accurate the estimate.
           </h3>
 
           <div className="grid c-mob:grid-cols-1 c-sm:grid-cols-2 c-md:grid-cols-3 gap-3">
@@ -254,8 +297,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={stampDuty}
-        errorMessage={errors.stampDuty}
-              onChange={(value) => setField("stampDuty", value)}
+              errorMessage={errors.stampDuty}
+              onChange={(value) => setField('stampDuty', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -263,8 +306,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={lmi}
-        errorMessage={errors.lmi}
-              onChange={(value) => setField("lmi", value)}
+              errorMessage={errors.lmi}
+              onChange={(value) => setField('lmi', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -272,8 +315,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={solicitorFees}
-        errorMessage={errors.solicitorFees}
-              onChange={(value) => setField("solicitorFees", value)}
+              errorMessage={errors.solicitorFees}
+              onChange={(value) => setField('solicitorFees', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -281,8 +324,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={landTax}
-        errorMessage={errors.landTax}
-              onChange={(value) => setField("landTax", value)}
+              errorMessage={errors.landTax}
+              onChange={(value) => setField('landTax', value)}
               isDisabled={onlyInvestment}
             />
             <CalcInput
@@ -291,8 +334,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={quarterlyRates}
-        errorMessage={errors.quarterlyRates}
-              onChange={(value) => setField("quarterlyRates", value)}
+              errorMessage={errors.quarterlyRates}
+              onChange={(value) => setField('quarterlyRates', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -300,8 +343,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={quarterlyStrata}
-        errorMessage={errors.quarterlyStrata}
-              onChange={(value) => setField("quarterlyStrata", value)}
+              errorMessage={errors.quarterlyStrata}
+              onChange={(value) => setField('quarterlyStrata', value)}
               isDisabled={noPayStrata}
             />
             <CalcInput
@@ -310,8 +353,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={propertyMaintenanceFees}
-        errorMessage={errors.propertyMaintenanceFees}
-              onChange={(value) => setField("propertyMaintenanceFees", value)}
+              errorMessage={errors.propertyMaintenanceFees}
+              onChange={(value) => setField('propertyMaintenanceFees', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -319,8 +362,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={propertyManagerFees}
-        errorMessage={errors.propertyManagerFees}
-              onChange={(value) => setField("propertyManagerFees", value)}
+              errorMessage={errors.propertyManagerFees}
+              onChange={(value) => setField('propertyManagerFees', value)}
               isDisabled={onlyInvestment}
             />
             <CalcInput
@@ -329,8 +372,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={homeInsurance}
-        errorMessage={errors.homeInsurance}
-              onChange={(value) => setField("homeInsurance", value)}
+              errorMessage={errors.homeInsurance}
+              onChange={(value) => setField('homeInsurance', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -338,8 +381,8 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={initialOffset}
-        errorMessage={errors.initialOffset}
-              onChange={(value) => setField("initialOffset", value)}
+              errorMessage={errors.initialOffset}
+              onChange={(value) => setField('initialOffset', value)}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -347,22 +390,26 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={offsetPayment}
-        errorMessage={errors.offsetPayment}
-              onChange={(value) => setField("offsetPayment", value)}
+              errorMessage={errors.offsetPayment}
+              onChange={(value) => setField('offsetPayment', value)}
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Offset Repayment Frequency:"
               dropdownValue={offsetFrequency}
-              dropdownChange={(e) => setField("offsetFrequency", e.target.value)}
+              dropdownChange={(e) => setField('offsetFrequency', e.target.value)}
               items={repayment_frequncy_items}
             />
           </div>
 
           {/* Calculate Button (Advanced) */}
           <div className="flex justify-end mt-5 h-[50px] transition-opacity transform duration-300 ease-in-out">
-            {calculationError && <p role="alert" className="mx-5 text-sm text-red-500">{calculationError}</p>}
-      <CalcButton
+            {calculationError && (
+              <p role="alert" className="mx-5 text-sm text-red-500">
+                {calculationError}
+              </p>
+            )}
+            <CalcButton
               color="#461e70"
               text="Calculate"
               width="120px"

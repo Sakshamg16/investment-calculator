@@ -1,37 +1,43 @@
-import { useCalculatorForm } from "../../hooks/useCalculatorForm.js";
-import { parseCompoundInputs } from "../../validation/calculators.js";
-import { compoundDefaults } from "../../data/defaults.js";
-import { useState, useEffect } from "react";
-import CalcInput from "../Inputs/CalcInput";
-import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
-import InlineInputAndDropdown from "../Inputs/InlineInputAndDropdown";
-import CalcButton from "../Inputs/CalcButton";
-import { calculateCI } from "../../scripts/compoundInterest";
+import { useCalculatorForm } from '../../hooks/useCalculatorForm.js';
+import { parseCompoundInputs } from '../../validation/calculators.js';
+import { compoundDefaults } from '../../data/defaults.js';
+import { useState, useEffect } from 'react';
+import CalcInput from '../Inputs/CalcInput';
+import CalcDropDownMenu from '../Inputs/CalcDropDownMenu';
+import InlineInputAndDropdown from '../Inputs/InlineInputAndDropdown';
+import CalcButton from '../Inputs/CalcButton';
+import { calculateCI } from '../../scripts/compoundInterest';
 
 function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
-  const { values, setField, validation, calculate, calculationError } = useCalculatorForm({ ...compoundDefaults, regularDeposits: "", annualDepositIncrease: "" }, parseCompoundInputs);
-  const { initialInvestment, interestRate, interestRateFrequency, compoundFrequency, years, regularDeposits, regularDepositFrequency, annualDepositIncrease } = values;
+  const { values, setField, validation, calculate, calculationError } = useCalculatorForm(
+    { ...compoundDefaults, regularDeposits: '', annualDepositIncrease: '' },
+    parseCompoundInputs
+  );
+  const {
+    initialInvestment,
+    interestRate,
+    interestRateFrequency,
+    compoundFrequency,
+    years,
+    regularDeposits,
+    regularDepositFrequency,
+    annualDepositIncrease,
+  } = values;
   const errors = validation.errors;
   const [isMobileView, setIsMobileView] = useState(window.innerWidth < 480);
 
-  const interest_rate_frequencies = [
-    "Daily",
-    "Weekly",
-    "Fortnightly",
-    "Monthly",
-    "Yearly",
-  ];
-  const compound_frequencies = ["Daily", "Monthly", "Yearly"];
-  var inputWidth = "200px";
-  var dropdownWidth = "160px";
+  const interest_rate_frequencies = ['Daily', 'Weekly', 'Fortnightly', 'Monthly', 'Yearly'];
+  const compound_frequencies = ['Daily', 'Monthly', 'Yearly'];
+  var inputWidth = '200px';
+  var dropdownWidth = '160px';
 
   useEffect(() => {
     const handleResize = () => {
       setIsMobileView(window.innerWidth < 480);
     };
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const calculateCompoundInterest = () => {
@@ -51,7 +57,7 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         position="left"
         value={initialInvestment}
         errorMessage={errors.initialInvestment}
-        onChange={(value) => setField("initialInvestment", value)}
+        onChange={(value) => setField('initialInvestment', value)}
       />
       {isMobileView ? (
         <>
@@ -61,15 +67,15 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
             icon="%"
             position="right"
             value={interestRate}
-        errorMessage={errors.interestRate}
-            onChange={(value) => setField("interestRate", value)}
+            errorMessage={errors.interestRate}
+            onChange={(value) => setField('interestRate', value)}
           />
           <CalcDropDownMenu
             dropdownWidth={dropdownWidth}
             items={interest_rate_frequencies}
             dropdownLabel="Interest Rate Frequency:"
             dropdownValue={interestRateFrequency}
-            dropdownChange={(e) => setField("interestRateFrequency", e.target.value)}
+            dropdownChange={(e) => setField('interestRateFrequency', e.target.value)}
           />
         </>
       ) : (
@@ -81,10 +87,10 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
           dropdownWidth={dropdownWidth}
           items={interest_rate_frequencies}
           value={interestRate}
-        errorMessage={errors.interestRate}
-          onChange={(value) => setField("interestRate", value)}
+          errorMessage={errors.interestRate}
+          onChange={(value) => setField('interestRate', value)}
           dropdownValue={interestRateFrequency}
-          dropdownChange={(e) => setField("interestRateFrequency", e.target.value)}
+          dropdownChange={(e) => setField('interestRateFrequency', e.target.value)}
         />
       )}
       <CalcDropDownMenu
@@ -92,14 +98,14 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         items={compound_frequencies}
         dropdownLabel="Compound Frequency:"
         dropdownValue={compoundFrequency}
-        dropdownChange={(e) => setField("compoundFrequency", e.target.value)}
+        dropdownChange={(e) => setField('compoundFrequency', e.target.value)}
       />
       <CalcInput
         inputWidth={inputWidth}
         labelName="Years:"
         value={years}
         errorMessage={errors.years}
-        onChange={(value) => setField("years", value)}
+        onChange={(value) => setField('years', value)}
         labelFaded="(Up to 100 Years)"
       />
       {isMobileView ? (
@@ -111,15 +117,15 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
             position="left"
             icon="$"
             value={regularDeposits}
-        errorMessage={errors.regularDeposits}
-            onChange={(value) => setField("regularDeposits", value)}
+            errorMessage={errors.regularDeposits}
+            onChange={(value) => setField('regularDeposits', value)}
           />
           <CalcDropDownMenu
             dropdownWidth={dropdownWidth}
             items={interest_rate_frequencies}
             dropdownLabel="Deposit Frequency: "
             dropdownValue={regularDepositFrequency}
-            dropdownChange={(e) => setField("regularDepositFrequency", e.target.value)}
+            dropdownChange={(e) => setField('regularDepositFrequency', e.target.value)}
           />
         </>
       ) : (
@@ -132,10 +138,10 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
           dropdownWidth={dropdownWidth}
           items={interest_rate_frequencies}
           value={regularDeposits}
-        errorMessage={errors.regularDeposits}
-          onChange={(value) => setField("regularDeposits", value)}
+          errorMessage={errors.regularDeposits}
+          onChange={(value) => setField('regularDeposits', value)}
           dropdownValue={regularDepositFrequency}
-          dropdownChange={(e) => setField("regularDepositFrequency", e.target.value)}
+          dropdownChange={(e) => setField('regularDepositFrequency', e.target.value)}
         />
       )}
       <CalcInput
@@ -146,9 +152,13 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         position="right"
         value={annualDepositIncrease}
         errorMessage={errors.annualDepositIncrease}
-        onChange={(value) => setField("annualDepositIncrease", value)}
+        onChange={(value) => setField('annualDepositIncrease', value)}
       />
-      {calculationError && <p role="alert" className="mx-5 text-sm text-red-500">{calculationError}</p>}
+      {calculationError && (
+        <p role="alert" className="mx-5 text-sm text-red-500">
+          {calculationError}
+        </p>
+      )}
       <CalcButton
         color="#461e70"
         width="120px"

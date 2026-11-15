@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { downloadTableAsCSV } from "../../browser/downloadCsv";
-import CalcTable from "./CalcTable";
-import { FaDownload } from "react-icons/fa"; // FontAwesome Download Icon
+import { useState } from 'react';
+import { downloadTableAsCSV } from '../../browser/downloadCsv';
+import CalcTable from './CalcTable';
+import { FaDownload } from 'react-icons/fa'; // FontAwesome Download Icon
 
 function TableDisplay({ data, convertingFunction, title, fileName }) {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -37,7 +37,7 @@ function TableDisplay({ data, convertingFunction, title, fileName }) {
           )}
         </div>
       </div>
-      <CalcTable headers={headers} rows={rows} />
+      <CalcTable title={title} headers={headers} rows={rows} />
     </div>
   );
 }

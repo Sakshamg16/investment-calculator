@@ -10,8 +10,10 @@
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
-    "typecheck": "tsc --noEmit"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "chart.js": "^4.6.1",
@@ -22,6 +24,7 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@eslint-react/eslint-plugin": "^5.30.2",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
@@ -33,9 +36,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.14.0",
+    "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8"
   },
   "engines": {
     "node": "^24.15.0 || >=26.0.0"

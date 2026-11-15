@@ -1,114 +1,99 @@
-function readableNumber(value) {
-  return (
-    "$" +
-    Number(value).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-    })
-  );
-}
+import { formatCurrency } from './currency.js';
+/** @typedef {ReturnType<typeof import('../scripts/mortgage.js').calculateMortgageDetails>} MortgageResult */
+/** @typedef {{propertyInputData: import('../types/calculations').PropertyInputs, propertyGrowthData: ReturnType<typeof import('../scripts/propertyCalculations.js').calculatePropertyGrowth>}} PropertyScenario */
 
-export function convertToMortgageTable(mortgageDetails) {
-  const headers = [
-    "Year",
-    "Annual Interest Paid",
-    "Annual Principal Paid",
-    "Total Interest Paid",
-    "Total Principal Paid",
-    "Remaining Balance",
+/** @param {MortgageResult} result */
+export function convertToMortgageTable(result) {
+  return [
+    [
+      'Year',
+      'Annual Interest Paid',
+      'Annual Principal Paid',
+      'Total Interest Paid',
+      'Total Principal Paid',
+      'Remaining Balance',
+    ],
+    result.yearlyBreakdown.map((row) => [
+      row.year,
+      ...[
+        row.interestPaid,
+        row.principalPaid,
+        row.totalInterestPaid,
+        row.totalPrincipalPaid,
+        row.remainingBalance,
+      ].map(formatCurrency),
+    ]),
   ];
-
-  const rows = [];
-  const mortYearlyBreakdown = mortgageDetails["yearlyBreakdown"];
-  for (var data of mortYearlyBreakdown) {
-    const tableRow = [
-      data.year,
-      readableNumber(data.interestPaid),
-      readableNumber(data.principalPaid),
-      readableNumber(data.totalInterestPaid),
-      readableNumber(data.totalPrincipalPaid),
-      readableNumber(data.remainingBalance),
-    ];
-
-    rows.push(tableRow);
-  }
-  return [headers, rows];
 }
-export function convertToPropertyTable(propertyData) {
-  const headers = [
-    "Year",
-    "Annual Interest Paid",
-    "Annual Cost",
-    "Annual Principal Paid",
-    "Annual Rental Income",
-    "Cashflow",
-    `Minimum ${propertyData["propertyInputData"]["repaymentFrequency"]} Mortgage Repayment`,
-    "Remaining Balance",
-    "Appreciated Property Price",
-    "Total Interest Paid",
-    "Total Principal Paid",
-    "Total Cost",
-    "Equity in Property",
-    "Net Profit",
+
+/** @param {PropertyScenario} scenario */
+export function convertToPropertyTable(scenario) {
+  return [
+    [
+      'Year',
+      'Annual Interest Paid',
+      'Annual Cost',
+      'Annual Principal Paid',
+      'Annual Rental Income',
+      'Cashflow',
+      `Minimum ${scenario.propertyInputData.repaymentFrequency} Mortgage Repayment`,
+      'Remaining Balance',
+      'Appreciated Property Price',
+      'Total Interest Paid',
+      'Total Principal Paid',
+      'Total Cost',
+      'Equity in Property',
+      'Net Profit',
+    ],
+    scenario.propertyGrowthData.map((row) => [
+      row.year,
+      ...[
+        row.annualInterestPaid,
+        row.annualCost,
+        row.annualPrincipalPaid,
+        row.annualRentalIncome,
+        row.cashflow,
+        row.minimumRepayment,
+        row.remainingBalance,
+        row.appreciatedPropertyPrice,
+        row.totalInterestPaid,
+        row.totalPrincipalPaid,
+        row.totalCost,
+        row.equityInProperty,
+        row.netProfit,
+      ].map(formatCurrency),
+    ]),
   ];
-
-  const rows = [];
-  const propertyGrowthData = propertyData["propertyGrowthData"];
-  for (var data of propertyGrowthData) {
-    const tableRow = [
-      data.year,
-      readableNumber(data.annualInterestPaid),
-      readableNumber(data.annualCost),
-      readableNumber(data.annualPrincipalPaid),
-      readableNumber(data.annualRentalIncome),
-      readableNumber(data.cashflow),
-      readableNumber(data.minimumRepayment),
-      readableNumber(data.remainingBalance),
-      readableNumber(data.appreciatedPropertyPrice),
-      readableNumber(data.totalInterestPaid),
-      readableNumber(data.totalPrincipalPaid),
-      readableNumber(data.totalCost),
-      readableNumber(data.equityInProperty),
-      readableNumber(data.netProfit),
-    ];
-
-    rows.push(tableRow);
-  }
-  return [headers, rows];
 }
 
-export function convertToIOData(propertyData) {
-  let propertyGrowthData = propertyData["propertyGrowthData"];
-  const netProfits = propertyGrowthData.map((obj) => obj.netProfit);
-  const equities = propertyGrowthData.map((obj) => obj.equityInProperty);
-  const totalCosts = propertyGrowthData.map((obj) => obj.totalCost);
-
-  return [netProfits, equities, totalCosts];
-}
-
-export function convertToPIData(data) {
-  if (data["propertyGrowthData"]) {
-    data = data["propertyGrowthData"];
-  } else {
-    data = data["yearlyBreakdown"];
-  }
-  const labels = [];
-  const interests = data.map((obj) => obj.totalInterestPaid);
-  const principals = data.map((obj) => obj.totalPrincipalPaid);
-  for (let i = 0; i < data.length; i++) {
-    labels.push("Year " + (i + 1).toString());
-  }
-  const datasets = [
-    { label: "Principal Paid", data: principals },
-    { label: "Interest Paid", data: interests },
+/** @param {PropertyScenario} scenario */
+export function convertToIOData(scenario) {
+  const rows = scenario.propertyGrowthData;
+  return [
+    rows.map((row) => row.netProfit),
+    rows.map((row) => row.equityInProperty),
+    rows.map((row) => row.totalCost),
   ];
-  return [labels, datasets];
 }
 
-export function convertToCashflowData(propertyData) {
-  let propertyGrowthData = propertyData["propertyGrowthData"];
-  const rentalIncome = propertyGrowthData.map((obj) => obj.annualRentalIncome);
-  const annualCost = propertyGrowthData.map((obj) => obj.annualCost);
-  const cashflow = propertyGrowthData.map((obj) => obj.cashflow);
+/** @param {PropertyScenario | MortgageResult} result */
+export function convertToPIData(result) {
+  const rows = 'propertyGrowthData' in result ? result.propertyGrowthData : result.yearlyBreakdown;
+  return [
+    rows.map((row) => `Year ${row.year}`),
+    [
+      { label: 'Principal Paid', data: rows.map((row) => row.totalPrincipalPaid) },
+      { label: 'Interest Paid', data: rows.map((row) => row.totalInterestPaid) },
+    ],
+  ];
+}
 
-  return [cashflow, rentalIncome, annualCost];
+/** @param {PropertyScenario} scenario */
+export function convertToCashflowData(scenario) {
+  const rows = scenario.propertyGrowthData;
+  return [
+    rows.map((row) => row.cashflow),
+    rows.map((row) => row.annualRentalIncome),
+    rows.map((row) => row.annualCost),
+  ];
 }

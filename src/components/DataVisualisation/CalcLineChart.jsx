@@ -1,5 +1,5 @@
 // Import required libraries
-import { Line } from "react-chartjs-2";
+import { Line } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
   LineElement,
@@ -9,27 +9,11 @@ import {
   Tooltip,
   Legend,
   CategoryScale,
-} from "chart.js";
+} from 'chart.js';
 
-ChartJS.register(
-  LineElement,
-  PointElement,
-  LinearScale,
-  Title,
-  Tooltip,
-  Legend,
-  CategoryScale
-);
+ChartJS.register(LineElement, PointElement, LinearScale, Title, Tooltip, Legend, CategoryScale);
 
-function CalcLineChart({
-  data,
-  xTitle,
-  yTitle,
-  colors,
-  labels,
-  height,
-  title,
-}) {
+function CalcLineChart({ data, xTitle, yTitle, colors, labels, height, title }) {
   // Prepare datasets dynamically based on provided data and properties
   const datasets = data.map((lineData, index) => ({
     label: labels[index],
@@ -43,7 +27,7 @@ function CalcLineChart({
   }));
 
   const chartData = {
-    labels: Array.from({ length: data[0].length }, (_, i) => `Year ${i + 1}`), // X-axis labels
+    labels: Array.from({ length: data[0]?.length ?? 0 }, (_, i) => `Year ${i + 1}`), // X-axis labels
     datasets: datasets,
   };
 
@@ -52,7 +36,7 @@ function CalcLineChart({
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "top",
+        position: 'top',
         labels: {
           font: {
             size: 14,
@@ -64,18 +48,17 @@ function CalcLineChart({
         text: title,
         font: {
           size: 16,
-          weight: "bold",
+          weight: 'bold',
         },
         padding: 15,
       },
       tooltip: {
         callbacks: {
-          label: (context) =>
-            `${context.dataset.label}: ${context.raw.toLocaleString()}`,
+          label: (context) => `${context.dataset.label}: ${context.raw.toLocaleString()}`,
         },
-        backgroundColor: "rgba(0, 0, 0, 0.7)",
-        titleColor: "#fff",
-        bodyColor: "#fff",
+        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        titleColor: '#fff',
+        bodyColor: '#fff',
         cornerRadius: 5,
         padding: 10,
       },
@@ -87,7 +70,7 @@ function CalcLineChart({
           text: xTitle,
           font: {
             size: 14,
-            weight: "bold",
+            weight: 'bold',
           },
         },
         grid: {
@@ -100,11 +83,11 @@ function CalcLineChart({
           text: yTitle,
           font: {
             size: 14,
-            weight: "bold",
+            weight: 'bold',
           },
         },
         grid: {
-          color: "rgba(200, 200, 200, 0.3)",
+          color: 'rgba(200, 200, 200, 0.3)',
           borderDash: [5, 5],
         },
       },
@@ -115,13 +98,19 @@ function CalcLineChart({
     <div
       style={{
         height: height,
-        padding: "20px",
-        backgroundColor: "#f9fafb",
-        borderRadius: "8px",
-        boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+        padding: '20px',
+        backgroundColor: '#f9fafb',
+        borderRadius: '8px',
+        boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)',
       }}
     >
-      <Line data={chartData} options={options} />
+      <Line
+        data={chartData}
+        options={options}
+        role="img"
+        aria-label={title || 'Investment projection chart'}
+        fallbackContent="The values in this chart are available in the yearly breakdown table below."
+      />
     </div>
   );
 }

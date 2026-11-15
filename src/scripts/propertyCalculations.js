@@ -5,11 +5,18 @@ export { calculateMortgageDetails } from './mortgage.js';
 /** @param {import('../types/calculations').PropertyInputs} input @param {number | null} newRepayment */
 export function calculatePropertyGrowth(input, newRepayment = null) {
   const data = validated(parsePropertyInputs(input));
-  const mortgage = data.borrowedAmount > 0
-    ? calculateMortgageDetails({ ...data, customMortgageRepayment: newRepayment }) : null;
+  const mortgage =
+    data.borrowedAmount > 0
+      ? calculateMortgageDetails({ ...data, customMortgageRepayment: newRepayment })
+      : null;
   const acquisitionCosts = data.stampDuty + data.solicitorFees + data.lmi;
-  const recurringCosts = 4 * (data.quarterlyRates + data.quarterlyStrata) + 52 * data.rentPaid +
-    data.propertyMaintenanceFees + 12 * data.propertyManagerFees + data.homeInsurance + data.landTax;
+  const recurringCosts =
+    4 * (data.quarterlyRates + data.quarterlyStrata) +
+    52 * data.rentPaid +
+    data.propertyMaintenanceFees +
+    12 * data.propertyManagerFees +
+    data.homeInsurance +
+    data.landTax;
   const annualRent = data.rentalIncome * 52;
   let propertyValue = data.propertyPrice;
   let totalCost = 0;
@@ -36,16 +43,25 @@ export function calculatePropertyGrowth(input, newRepayment = null) {
     const factor = data.inflation === 'Yes' ? 1.03 ** year : 1;
     const money = (/** @type {number} */ value) => {
       assertRepresentable(value);
-      return Math.round(value / factor * 100) / 100;
+      return Math.round((value / factor) * 100) / 100;
     };
     yearlyData.push({
-      year, annualCost: money(annualCost), totalCost: money(totalCost),
-      appreciatedPropertyPrice: money(propertyValue), minimumRepayment: mortgage?.minimumRepayment ?? 0,
-      annualInterestPaid: money(interest), annualPrincipalPaid: money(principal),
-      equityInProperty: money(equity), totalPrincipalPaid: money(totalPrincipalPaid),
-      totalInterestPaid: money(totalInterestPaid), loanTermTaken: mortgage?.loanTermTaken ?? { years: 0, months: 0 },
-      annualRentalIncome: money(annualRent), remainingBalance: money(balance), deposit: money(data.deposit),
-      cashflow: money(cashflow), netProfit: money(profit),
+      year,
+      annualCost: money(annualCost),
+      totalCost: money(totalCost),
+      appreciatedPropertyPrice: money(propertyValue),
+      minimumRepayment: mortgage?.minimumRepayment ?? 0,
+      annualInterestPaid: money(interest),
+      annualPrincipalPaid: money(principal),
+      equityInProperty: money(equity),
+      totalPrincipalPaid: money(totalPrincipalPaid),
+      totalInterestPaid: money(totalInterestPaid),
+      loanTermTaken: mortgage?.loanTermTaken ?? { years: 0, months: 0 },
+      annualRentalIncome: money(annualRent),
+      remainingBalance: money(balance),
+      deposit: money(data.deposit),
+      cashflow: money(cashflow),
+      netProfit: money(profit),
     });
   }
   return yearlyData;

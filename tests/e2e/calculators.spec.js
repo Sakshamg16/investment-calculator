@@ -2,9 +2,17 @@ import { test, expect } from '@playwright/test';
 
 // Keep smoke tests independent of analytics, font availability and network access.
 test.beforeEach(async ({ page }) => {
-  await page.route(/googletagmanager\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/, route => route.fulfill({ body: '' }));
-  page.on('pageerror', error => { throw error; });
-  page.on('console', message => {
+  await page.route(/googletagmanager\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/, (route) =>
+    route.fulfill({
+      body: '',
+      contentType:
+        route.request().resourceType() === 'stylesheet' ? 'text/css' : 'application/javascript',
+    })
+  );
+  page.on('pageerror', (error) => {
+    throw error;
+  });
+  page.on('console', (message) => {
     if (message.type() === 'error') throw new Error(message.text());
   });
 });
@@ -16,9 +24,14 @@ test('home links open all calculators and terms', async ({ page }) => {
     ['Mortgage Repayment', '/mortgage-repayment-calculator'],
   ]) {
     await page.goto('/');
-    await page.getByRole('link').filter({ has: page.getByRole('heading', { name: new RegExp(name) }) }).click();
+    await page
+      .getByRole('link')
+      .filter({ has: page.getByRole('heading', { name: new RegExp(name) }) })
+      .click();
     await expect(page).toHaveURL(new RegExp(path));
-    await expect(page.getByRole('heading', { name: new RegExp(`${name} Calculator`), level: 1 })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: new RegExp(`${name} Calculator`), level: 1 })
+    ).toBeVisible();
     await expect(page.locator('canvas').first()).toBeVisible();
     await expect(page.locator('table tbody tr').first()).toBeAttached();
   }
@@ -103,7 +116,9 @@ test('optional malformed amounts are blocked and zero amounts stay valid', async
   await expect(page.locator('body')).not.toContainText('NaN');
 });
 
-test('property validation handles cash purchases and invalid advanced amounts', async ({ page }) => {
+test('property validation handles cash purchases and invalid advanced amounts', async ({
+  page,
+}) => {
   await page.goto('/property-growth-calculator');
   await page.getByLabel('Deposit:', { exact: true }).fill('500001');
   await expect(page.getByRole('button', { name: 'Calculate', exact: true }).first()).toBeDisabled();
@@ -130,4 +145,32 @@ test('numeric entry keeps decimal digits and permits keyboard editing', async ({
   await expect(rate).toHaveValue('005');
   await page.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(page.locator('body')).not.toContainText('NaN');
+});
+
+test('advanced controls support keyboard toggling and hide collapsed inputs', async ({ page }) => {
+  await page.goto('/property-growth-calculator');
+  const toggle = page.getByRole('button', { name: /Advanced Details/ });
+  await toggle.focus();
+  await toggle.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('textbox', { name: 'Stamp Duty:' })).toBeVisible();
+  await toggle.press('Space');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('textbox', { name: 'Stamp Duty:' })).toHaveCount(0);
+});
+
+test('home defers calculators and unknown routes recover to home', async ({ page }) => {
+  const chunks = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') chunks.push(request.url());
+  });
+  await page.goto('/');
+  expect(
+    chunks.some((url) =>
+      /CompoundInterestDisplay|PropertyMain|MortgageRepaymentMain|CalcStackedChart/.test(url)
+    )
+  ).toBe(false);
+  await page.goto('/unknown-calculator');
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { name: 'Investulator', level: 1 })).toBeVisible();
 });

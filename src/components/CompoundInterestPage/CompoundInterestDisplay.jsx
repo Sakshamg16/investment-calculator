@@ -1,38 +1,36 @@
-import { useState, useRef, useEffect } from "react";
-import CompoundInterestInputs from "./CompoundInterestInputs";
-import CompoundInterestOutputs from "./CompoundInterestOutputs";
-import CalcHeader from "../OtherLayout/CalcHeader";
-import TableDisplay from "../DataVisualisation/TableDisplay";
-import FAQSection from "../FAQ/FAQSection";
-import PageTitle from "../OtherLayout/PageTitle";
-import { convertToTableFormat } from "../../presentation/compoundInterest";
-import CIFAQData from "../../data/CIFAQData.json";
-import CalculatorGrid from "../Calculators/CalculatorGrid";
+import { useState, useRef, useEffect } from 'react';
+import CompoundInterestInputs from './CompoundInterestInputs';
+import CompoundInterestOutputs from './CompoundInterestOutputs';
+import CalcHeader from '../OtherLayout/CalcHeader';
+import TableDisplay from '../DataVisualisation/TableDisplay';
+import FAQSection from '../FAQ/FAQSection';
+import PageTitle from '../OtherLayout/PageTitle';
+import { convertToTableFormat } from '../../presentation/compoundInterest';
+import CIFAQData from '../../data/CIFAQData.json';
+import CalculatorGrid from '../Calculators/CalculatorGrid';
 import {
   defaultCompoundInterestYears,
   links,
   moneyGrowth,
   homeLoan,
   homeGrowth,
-} from "../../data/initialData";
-import { assets } from "../../assets/assets";
-import { setFavicon } from "../../scripts/setFavicon";
-import CalcFooter from "../OtherLayout/CalcFooter";
+} from '../../data/initialData';
+import { assets } from '../../assets/assets';
+import { setFavicon } from '../../scripts/setFavicon';
+import CalcFooter from '../OtherLayout/CalcFooter';
 
 function CompoundInterestDisplay() {
   useEffect(() => {
-    document.title = "Compound Interest Calculator";
+    document.title = 'Compound Interest Calculator';
     setFavicon(assets.moneyGrowth);
   }, []);
 
   const calculateRef = useRef(null);
-  const [compoundInterestYears, setCompoundInterestYears] = useState(
-    defaultCompoundInterestYears
-  );
+  const [compoundInterestYears, setCompoundInterestYears] = useState(defaultCompoundInterestYears);
 
   const scrollToResults = () => {
     if (calculateRef.current) {
-      calculateRef.current.scrollIntoView({ behavior: "smooth" });
+      calculateRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -67,10 +65,7 @@ function CompoundInterestDisplay() {
         />
 
         <FAQSection data={CIFAQData} />
-        <CalculatorGrid
-          calculators={calculators}
-          title="Calculators that might interest you"
-        />
+        <CalculatorGrid calculators={calculators} title="Calculators that might interest you" />
       </div>
       <CalcFooter />
     </div>

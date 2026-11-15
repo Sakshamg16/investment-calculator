@@ -1,30 +1,38 @@
-import { useCalculatorForm } from "../../hooks/useCalculatorForm.js";
-import { parseMortgageInputs } from "../../validation/calculators.js";
-import { mortgageDefaults } from "../../data/defaults.js";
-import CalcInput from "../Inputs/CalcInput";
-import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
-import CalcButton from "../Inputs/CalcButton";
-import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
+import { useCalculatorForm } from '../../hooks/useCalculatorForm.js';
+import { parseMortgageInputs } from '../../validation/calculators.js';
+import { mortgageDefaults } from '../../data/defaults.js';
+import CalcInput from '../Inputs/CalcInput';
+import CalcDropDownMenu from '../Inputs/CalcDropDownMenu';
+import CalcButton from '../Inputs/CalcButton';
+import { calculateMortgageDetails } from '../../scripts/propertyCalculations';
 
-function MortgageRepaymentInputs({
-  setMortgageData,
-  scrollToResults,
-  setRepayment,
-}) {
-  const { values, setField, validation, calculate, calculationError } = useCalculatorForm({ ...mortgageDefaults, initialOffset: "", offsetPayment: "" }, parseMortgageInputs);
-  const { interestRate, repaymentType, borrowedAmount, loanTerm, repaymentFrequency, initialOffset, offsetPayment, offsetFrequency } = values;
+function MortgageRepaymentInputs({ setMortgageData, scrollToResults, setRepayment }) {
+  const { values, setField, validation, calculate, calculationError } = useCalculatorForm(
+    { ...mortgageDefaults, initialOffset: '', offsetPayment: '' },
+    parseMortgageInputs
+  );
+  const {
+    interestRate,
+    repaymentType,
+    borrowedAmount,
+    loanTerm,
+    repaymentFrequency,
+    initialOffset,
+    offsetPayment,
+    offsetFrequency,
+  } = values;
   const errors = validation.errors;
 
   const repayment_types = [
-    "1 year Interest only",
-    "2 year Interest only",
-    "3 year Interest only",
-    "Principal and Interest",
+    '1 year Interest only',
+    '2 year Interest only',
+    '3 year Interest only',
+    'Principal and Interest',
   ];
-  var inputWidth = "180px";
-  var dropdownWidth = "200px";
+  var inputWidth = '180px';
+  var dropdownWidth = '200px';
 
-  const repayment_frequncy_items = ["Weekly", "Fortnightly", "Monthly"];
+  const repayment_frequncy_items = ['Weekly', 'Fortnightly', 'Monthly'];
 
   const processMortgageRepaymentData = () => {
     const data = validation.data;
@@ -50,7 +58,7 @@ function MortgageRepaymentInputs({
         position="left"
         value={borrowedAmount}
         errorMessage={errors.borrowedAmount}
-        onChange={(value) => setField("borrowedAmount", value)}
+        onChange={(value) => setField('borrowedAmount', value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -60,7 +68,7 @@ function MortgageRepaymentInputs({
         position="right"
         value={loanTerm}
         errorMessage={errors.loanTerm}
-        onChange={(value) => setField("loanTerm", value)}
+        onChange={(value) => setField('loanTerm', value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -69,21 +77,21 @@ function MortgageRepaymentInputs({
         position="right"
         value={interestRate}
         errorMessage={errors.interestRate}
-        onChange={(value) => setField("interestRate", value)}
+        onChange={(value) => setField('interestRate', value)}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={repayment_types}
         dropdownLabel="Repayment Type:"
         dropdownValue={repaymentType}
-        dropdownChange={(e) => setField("repaymentType", e.target.value)}
+        dropdownChange={(e) => setField('repaymentType', e.target.value)}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={repayment_frequncy_items}
         dropdownLabel="Repayment Frequency:"
         dropdownValue={repaymentFrequency}
-        dropdownChange={(e) => setField("repaymentFrequency", e.target.value)}
+        dropdownChange={(e) => setField('repaymentFrequency', e.target.value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -93,7 +101,7 @@ function MortgageRepaymentInputs({
         position="left"
         value={initialOffset}
         errorMessage={errors.initialOffset}
-        onChange={(value) => setField("initialOffset", value)}
+        onChange={(value) => setField('initialOffset', value)}
       />
       <CalcInput
         inputWidth={inputWidth}
@@ -103,16 +111,20 @@ function MortgageRepaymentInputs({
         position="left"
         value={offsetPayment}
         errorMessage={errors.offsetPayment}
-        onChange={(value) => setField("offsetPayment", value)}
+        onChange={(value) => setField('offsetPayment', value)}
       />
       <CalcDropDownMenu
         dropdownWidth={dropdownWidth}
         items={repayment_frequncy_items}
         dropdownLabel="Offset Repayment Frequency:"
         dropdownValue={offsetFrequency}
-        dropdownChange={(e) => setField("offsetFrequency", e.target.value)}
+        dropdownChange={(e) => setField('offsetFrequency', e.target.value)}
       />
-      {calculationError && <p role="alert" className="mx-5 text-sm text-red-500">{calculationError}</p>}
+      {calculationError && (
+        <p role="alert" className="mx-5 text-sm text-red-500">
+          {calculationError}
+        </p>
+      )}
       <CalcButton
         color="#461e70"
         width="120px"

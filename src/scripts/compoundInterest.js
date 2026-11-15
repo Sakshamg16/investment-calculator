@@ -12,7 +12,7 @@ const convertToPeriodRate = (interestRate, interestRateFrequency, compoundFreque
   // rates for their stated period, converted once to the compounding period.
   return interestRateFrequency === 'Yearly'
     ? interestRate / 100 / targetPeriods
-    : Math.expm1(Math.log1p(interestRate / 100) * sourcePeriods / targetPeriods);
+    : Math.expm1((Math.log1p(interestRate / 100) * sourcePeriods) / targetPeriods);
 };
 
 /** @param {import('../types/calculations').CompoundInputs} inputs */
@@ -25,13 +25,9 @@ const calculateFlexibleCompoundInterest = ({
   regularDeposits,
   regularDepositFrequency,
   annualDepositIncrease,
-  inflation = "No",
+  inflation = 'No',
 }) => {
-  const periodRate = convertToPeriodRate(
-    interestRate,
-    interestRateFrequency,
-    compoundFrequency
-  );
+  const periodRate = convertToPeriodRate(interestRate, interestRateFrequency, compoundFrequency);
 
   const compoundPeriodsPerYear = timeHorizonToPeriods[compoundFrequency]; // Compounding frequency
   const depositPeriodsPerYear = timeHorizonToPeriods[regularDepositFrequency]; // Deposit frequency
@@ -46,8 +42,7 @@ const calculateFlexibleCompoundInterest = ({
 
   // Loop through each year
   for (let year = 1; year <= years; year++) {
-    const adjustedDeposit =
-      regularDeposits * Math.pow(1 + annualDepositIncrease / 100, year - 1);
+    const adjustedDeposit = regularDeposits * Math.pow(1 + annualDepositIncrease / 100, year - 1);
 
     let depositsThisYear = 0;
     let interestThisYear = 0;
@@ -58,10 +53,10 @@ const calculateFlexibleCompoundInterest = ({
     let nextDeposit = 1;
     let nextCompound = 1;
     while (nextDeposit <= depositPeriodsPerYear || nextCompound <= compoundPeriodsPerYear) {
-      const depositComesFirst = nextDeposit <= depositPeriodsPerYear && (
-        nextCompound > compoundPeriodsPerYear ||
-        nextDeposit * compoundPeriodsPerYear <= nextCompound * depositPeriodsPerYear
-      );
+      const depositComesFirst =
+        nextDeposit <= depositPeriodsPerYear &&
+        (nextCompound > compoundPeriodsPerYear ||
+          nextDeposit * compoundPeriodsPerYear <= nextCompound * depositPeriodsPerYear);
       if (depositComesFirst) {
         totalAmount += adjustedDeposit;
         depositsThisYear += adjustedDeposit;
@@ -81,34 +76,30 @@ const calculateFlexibleCompoundInterest = ({
     totalDeposits += depositsThisYear;
 
     // Update cumulative inflation factor (3% annual inflation)
-    if (inflation === "Yes") {
+    if (inflation === 'Yes') {
       cumulativeInflationFactor *= 1.03;
     }
 
     // Adjust total amount and interest accrued for inflation
     const inflationAdjustedTotalAmount =
-      inflation === "Yes"
-        ? totalAmount / cumulativeInflationFactor
-        : totalAmount;
+      inflation === 'Yes' ? totalAmount / cumulativeInflationFactor : totalAmount;
     const inflationAdjustedInterestAccrued =
-      inflation === "Yes"
-        ? totalInterest / cumulativeInflationFactor
-        : totalInterest;
+      inflation === 'Yes' ? totalInterest / cumulativeInflationFactor : totalInterest;
 
     // Store yearly data
     yearlyData.push({
       year: year,
-      annualDeposits: Math.round(depositsThisYear / cumulativeInflationFactor * 100) / 100,
-      annualInterest: Math.round(interestThisYear / cumulativeInflationFactor * 100) / 100,
+      annualDeposits: Math.round((depositsThisYear / cumulativeInflationFactor) * 100) / 100,
+      annualInterest: Math.round((interestThisYear / cumulativeInflationFactor) * 100) / 100,
       totalAmount: Math.round(inflationAdjustedTotalAmount * 100) / 100, // Inflation-adjusted investment value
-      initialInvestment: Math.round(initialInvestment / cumulativeInflationFactor * 100) / 100,
+      initialInvestment: Math.round((initialInvestment / cumulativeInflationFactor) * 100) / 100,
       interestAccrued: Math.round(inflationAdjustedInterestAccrued * 100) / 100, // Inflation-adjusted interest
-      totalDeposits: Math.round(totalDeposits / cumulativeInflationFactor * 100) / 100,
+      totalDeposits: Math.round((totalDeposits / cumulativeInflationFactor) * 100) / 100,
     });
   }
 
   return {
-    totalAmount: Math.round(totalAmount / cumulativeInflationFactor * 100) / 100,
+    totalAmount: Math.round((totalAmount / cumulativeInflationFactor) * 100) / 100,
     yearlyData,
   };
 };

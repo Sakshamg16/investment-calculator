@@ -1,29 +1,41 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import CompoundInterestDisplay from "./components/CompoundInterestPage/CompoundInterestDisplay";
-import PropertyMain from "./components/PropertyPage/PropertyMain";
-import ScrollToTop from "./components/OtherLayout/ScrollToTop";
-import MortgageRepaymentMain from "./components/MortgageRepaymentPage/MortgageRepaymentMain";
-import LandingPage from "./components/LandingPage";
-import TOS from "./components/OtherLayout/TOS";
-import "./index.css";
+import { lazy, Suspense } from 'react';
+import RouteErrorBoundary from './components/OtherLayout/RouteErrorBoundary';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import ScrollToTop from './components/OtherLayout/ScrollToTop';
+import LandingPage from './components/LandingPage';
+import './index.css';
+
+const CompoundInterestDisplay = lazy(
+  () => import('./components/CompoundInterestPage/CompoundInterestDisplay.jsx')
+);
+const PropertyMain = lazy(() => import('./components/PropertyPage/PropertyMain.jsx'));
+const MortgageRepaymentMain = lazy(
+  () => import('./components/MortgageRepaymentPage/MortgageRepaymentMain.jsx')
+);
+const TOS = lazy(() => import('./components/OtherLayout/TOS.jsx'));
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route
-          path="/compound-interest-calculator"
-          element={<CompoundInterestDisplay />}
-        />
-        <Route path="/property-growth-calculator" element={<PropertyMain />} />
-        <Route
-          path="/mortgage-repayment-calculator"
-          element={<MortgageRepaymentMain />}
-        />
-        <Route path="/tos" element={<TOS />} />
-      </Routes>
+      <RouteErrorBoundary>
+        <Suspense
+          fallback={
+            <p role="status" className="p-8 text-center text-[#451e70]">
+              Loading calculator…
+            </p>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/compound-interest-calculator" element={<CompoundInterestDisplay />} />
+            <Route path="/property-growth-calculator" element={<PropertyMain />} />
+            <Route path="/mortgage-repayment-calculator" element={<MortgageRepaymentMain />} />
+            <Route path="/tos" element={<TOS />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
     </Router>
   );
 }

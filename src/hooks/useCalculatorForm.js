@@ -6,7 +6,7 @@ export function useCalculatorForm(defaults, parse) {
   const [calculationError, setCalculationError] = useState('');
   const validation = parse(values);
   const setField = (name, value) => {
-    setValues(previous => ({ ...previous, [name]: value }));
+    setValues((previous) => ({ ...previous, [name]: value }));
     setCalculationError('');
   };
   const calculate = (fn) => {
@@ -16,7 +16,9 @@ export function useCalculatorForm(defaults, parse) {
       setCalculationError('');
       return result;
     } catch (error) {
-      setCalculationError(error instanceof Error ? error.message : 'Unable to calculate this scenario');
+      setCalculationError(
+        error instanceof Error ? error.message : 'Unable to calculate this scenario'
+      );
       return null;
     }
   };

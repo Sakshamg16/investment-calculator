@@ -1,11 +1,11 @@
+import { formatCurrency } from '../../presentation/currency.js';
 function CalcStat({ label, text, altText, cardWidth, cardHeight }) {
-  const formattedText =
-    "$" + Number(text).toLocaleString("en-US", { minimumFractionDigits: 2 });
+  const formattedText = formatCurrency(text);
 
   return (
     <div
       className={`bg-gray-50 rounded-lg shadow-md p-8 pt-20 pb-20 flex items-center justify-center text-center mt-0 relative`}
-      style={{ width: cardWidth, height: cardHeight, maxHeight: "7.8125rem" }}
+      style={{ width: cardWidth, height: cardHeight, maxHeight: '7.8125rem' }}
     >
       <p className="absolute top-2 left-3 c-mob-xs:text-sm c-mob-lg:text-base font-bold text-black m-0">
         {label}

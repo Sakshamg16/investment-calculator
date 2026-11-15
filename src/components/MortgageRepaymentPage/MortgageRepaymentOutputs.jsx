@@ -1,7 +1,7 @@
-import CalcStat from "../DataVisualisation/CalcStat";
-import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
-import CalcSlider from "../Inputs/CalcSlider";
-import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
+import CalcStat from '../DataVisualisation/CalcStat';
+import CalcStackedChart from '../DataVisualisation/CalcStackedChart';
+import CalcSlider from '../Inputs/CalcSlider';
+import { calculateMortgageDetails } from '../../scripts/propertyCalculations';
 
 function MortgageRepaymentOutputs({
   minimumRepayment,
@@ -17,12 +17,13 @@ function MortgageRepaymentOutputs({
   setRepayment,
   repayment,
 }) {
-  var calc_stat_color = "#451e70";
+  var calc_stat_color = '#451e70';
   let maxRepayment = Math.max(minimumRepayment, Math.ceil((minimumRepayment * 5) / 1000) * 1000);
 
   const handleRepaymentChange = (value) => {
     const mortgageDetails = calculateMortgageDetails({
-      ...mortgageInputs, customMortgageRepayment: value,
+      ...mortgageInputs,
+      customMortgageRepayment: value,
     });
     const mortgageData = {
       mortgageInputs: mortgageInputs,
@@ -39,7 +40,7 @@ function MortgageRepaymentOutputs({
         ref={calculateRef}
       >
         <CalcStat
-          label={`Net ${mortgageInputs["repaymentFrequency"]}  Minimum Mortgage Repayment:`}
+          label={`Net ${mortgageInputs['repaymentFrequency']}  Minimum Mortgage Repayment:`}
           text={minimumRepayment}
           size="50px"
           color={calc_stat_color}
@@ -60,16 +61,10 @@ function MortgageRepaymentOutputs({
           label="Time Saved using Offset Account:"
           altText={
             <span>
-              <span style={{ fontSize: "50px", marginRight: "4px" }}>
-                {timeSaved.years}
-              </span>
-              <span style={{ fontSize: "14px", marginRight: "12px" }}>
-                Years
-              </span>
-              <span style={{ fontSize: "50px", marginRight: "4px" }}>
-                {timeSaved.months}
-              </span>
-              <span style={{ fontSize: "14px" }}>Months</span>
+              <span style={{ fontSize: '50px', marginRight: '4px' }}>{timeSaved.years}</span>
+              <span style={{ fontSize: '14px', marginRight: '12px' }}>Years</span>
+              <span style={{ fontSize: '50px', marginRight: '4px' }}>{timeSaved.months}</span>
+              <span style={{ fontSize: '14px' }}>Months</span>
             </span>
           }
           // size="50px" // can remove or keep if used elsewhere in CalcStat
@@ -81,7 +76,7 @@ function MortgageRepaymentOutputs({
         startRange={Number(minimumRepayment)}
         endRange={Number(maxRepayment)}
         sliderColor="#451e70"
-        title={`${mortgageInputs["repaymentFrequency"]} Mortgage Repayment (starting at min)`}
+        title={`${mortgageInputs['repaymentFrequency']} Mortgage Repayment (starting at min)`}
         onChangeFunction={handleRepaymentChange}
         startValue={Math.max(minimumRepayment, repayment)}
       />

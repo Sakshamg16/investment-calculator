@@ -1,5 +1,8 @@
 import { calculateCI } from '../scripts/compoundInterest.js';
-import { calculateMortgageDetails, calculatePropertyGrowth } from '../scripts/propertyCalculations.js';
+import {
+  calculateMortgageDetails,
+  calculatePropertyGrowth,
+} from '../scripts/propertyCalculations.js';
 import { compoundDefaults, mortgageDefaults, propertyDefaults } from './defaults.js';
 
 export { links, moneyGrowth, homeGrowth, homeLoan } from './calculators.js';

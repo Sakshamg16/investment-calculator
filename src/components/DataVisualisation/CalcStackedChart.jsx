@@ -1,4 +1,4 @@
-import { Bar } from "react-chartjs-2";
+import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -9,7 +9,7 @@ import {
   Title,
   Tooltip,
   Legend,
-} from "chart.js";
+} from 'chart.js';
 
 ChartJS.register(
   CategoryScale,
@@ -23,35 +23,32 @@ ChartJS.register(
 );
 
 const whiteBackgroundPlugin = {
-  id: "whiteBackgroundPlugin",
+  id: 'whiteBackgroundPlugin',
   beforeDraw: (chart) => {
     const { ctx, chartArea } = chart;
+    if (!chartArea) return;
     ctx.save();
-    ctx.fillStyle = "#f9fafb";
-    ctx.fillRect(
-      chartArea.left,
-      chartArea.top,
-      chartArea.width,
-      chartArea.height
-    );
+    ctx.fillStyle = '#f9fafb';
+    ctx.fillRect(chartArea.left, chartArea.top, chartArea.width, chartArea.height);
     ctx.restore();
   },
 };
 
 // Improved hover background plugin
 const barHoverBackgroundPlugin = {
-  id: "barHoverBackgroundPlugin",
+  id: 'barHoverBackgroundPlugin',
   afterDraw: (chart) => {
-    const { ctx, tooltip, chartArea } = chart;
-    if (tooltip && tooltip._active && tooltip._active.length) {
+    const { ctx, chartArea } = chart;
+    const active = chart.getActiveElements();
+    if (chartArea && active.length && active[0].element.width) {
       // Get the active element (hovered bar)
-      const activeElement = tooltip._active[0];
+      const activeElement = active[0];
       const barX = activeElement.element.x;
       const barWidth = activeElement.element.width;
 
       // Draw background hover effect
       ctx.save();
-      ctx.fillStyle = "rgba(208, 179, 225, 0.15)"; // Semi-transparent hover color
+      ctx.fillStyle = 'rgba(208, 179, 225, 0.15)'; // Semi-transparent hover color
       ctx.fillRect(
         barX - barWidth / 2, // Center the background on the bar
         chartArea.top,
@@ -62,8 +59,6 @@ const barHoverBackgroundPlugin = {
     }
   },
 };
-
-ChartJS.register(whiteBackgroundPlugin, barHoverBackgroundPlugin);
 
 function CalcStackedChart({
   labels,
@@ -78,25 +73,24 @@ function CalcStackedChart({
   const barData = datasets.map((dataset, index) => ({
     ...dataset,
     backgroundColor: colors[index],
-    borderColor: "#FFFFFF",
+    borderColor: '#FFFFFF',
     borderWidth: 1.5,
-    stack: "stack1",
+    stack: 'stack1',
   }));
 
   const lineData = {
     label: stacked_title,
-    data: labels.map((_, i) =>
-      datasets.reduce((sum, dataset) => sum + dataset.data[i], 0)
-    ),
-    borderColor: "#008000",
+    data: labels.map((_, i) => datasets.reduce((sum, dataset) => sum + dataset.data[i], 0)),
+    borderColor: '#008000',
     borderWidth: 2,
-    pointBackgroundColor: "#FFFFFF",
-    pointBorderColor: "#333",
+    pointBackgroundColor: '#FFFFFF',
+    pointBorderColor: '#333',
     pointRadius: 5,
     pointHoverRadius: 7,
     fill: false,
     tension: 0.2,
-    type: "line",
+    type: 'line',
+    stack: 'total',
     order: 1, // Ensures the line and its points appear on top of the bars
   };
 
@@ -110,7 +104,7 @@ function CalcStackedChart({
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "bottom",
+        position: 'bottom',
         labels: {
           font: { size: 12 },
           padding: 15,
@@ -121,17 +115,17 @@ function CalcStackedChart({
       title: {
         display: true,
         text: title,
-        font: { size: 16, weight: "bold" },
-        color: "#333",
+        font: { size: 16, weight: 'bold' },
+        color: '#333',
         padding: 15,
       },
       tooltip: {
-        mode: "index",
+        mode: 'index',
         intersect: false,
-        backgroundColor: "rgba(255, 255, 255, 0.9)",
-        titleColor: "#333",
-        bodyColor: "#333",
-        borderColor: "#ccc",
+        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+        titleColor: '#333',
+        bodyColor: '#333',
+        borderColor: '#ccc',
         borderWidth: 1,
         cornerRadius: 4,
         padding: 10,
@@ -139,7 +133,7 @@ function CalcStackedChart({
         callbacks: {
           title: (tooltipItems) => `${tooltipItems[0].label}`,
           label: (context) => {
-            const label = context.dataset.label || "";
+            const label = context.dataset.label || '';
             const value = context.raw;
             return `${label}: $${value.toLocaleString()}`;
           },
@@ -152,8 +146,8 @@ function CalcStackedChart({
         title: {
           display: true,
           text: x_title,
-          font: { size: 14, weight: "bold" },
-          color: "#666",
+          font: { size: 14, weight: 'bold' },
+          color: '#666',
         },
         grid: {
           display: false,
@@ -166,11 +160,11 @@ function CalcStackedChart({
         title: {
           display: true,
           text: y_title,
-          font: { size: 14, weight: "bold" },
-          color: "#666",
+          font: { size: 14, weight: 'bold' },
+          color: '#666',
         },
         grid: {
-          color: "rgba(200, 200, 200, 0.3)",
+          color: 'rgba(200, 200, 200, 0.3)',
           borderDash: [5, 5],
         },
         ticks: {
@@ -180,10 +174,10 @@ function CalcStackedChart({
     },
     animation: {
       duration: 1000,
-      easing: "easeInOutQuad",
+      easing: 'easeInOutQuad',
     },
     hover: {
-      mode: "nearest",
+      mode: 'nearest',
       intersect: true,
     },
   };
@@ -195,7 +189,14 @@ function CalcStackedChart({
         height: height,
       }}
     >
-      <Bar data={data} options={options} />
+      <Bar
+        data={data}
+        options={options}
+        plugins={[whiteBackgroundPlugin, barHoverBackgroundPlugin]}
+        role="img"
+        aria-label={title || 'Investment breakdown chart'}
+        fallbackContent="The values in this chart are available in the yearly breakdown table below."
+      />
     </div>
   );
 }

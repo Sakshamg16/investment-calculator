@@ -1,5 +1,5 @@
-import CalcInput from "./CalcInput";
-import CalcDropDownMenu from "./CalcDropDownMenu";
+import CalcInput from './CalcInput';
+import CalcDropDownMenu from './CalcDropDownMenu';
 
 function InlineInputAndDropdown({
   inputWidth,
@@ -28,7 +28,7 @@ function InlineInputAndDropdown({
         errorMessage={errorMessage}
       />
       <CalcDropDownMenu
-        ariaLabel={`${labelName.replace(/:$/, "")} frequency`}
+        ariaLabel={`${labelName.replace(/:$/, '')} frequency`}
         dropdownWidth={dropdownWidth}
         items={items}
         dropdownValue={dropdownValue}

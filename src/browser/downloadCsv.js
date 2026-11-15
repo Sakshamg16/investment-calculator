@@ -1,34 +1,15 @@
-export function downloadTableAsCSV(headers, rows, filename = "table_data.csv") {
-  const csvRows = [];
+import { serializeCsv } from '../presentation/csv.js';
 
-  // Add headers as the first row
-  csvRows.push(headers.join(","));
-
-  // Add rows
-  rows.forEach((row) => {
-    const formattedRow = row.map((cell) => {
-      if (
-        typeof cell === "string" &&
-        (cell.includes(",") || cell.includes('"') || cell.includes("\n"))
-      ) {
-        return `"${cell.replace(/"/g, '""')}"`; // Escape double quotes by doubling them
-      }
-      return cell;
-    });
-    csvRows.push(formattedRow.join(","));
-  });
-
-  // Create CSV blob
-  const csvBlob = new Blob([csvRows.join("\n")], { type: "text/csv" });
-
-  // Create a link to trigger the download
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(csvBlob);
+/** @param {readonly unknown[]} headers @param {readonly (readonly unknown[])[]} rows @param {string} filename */
+export function downloadTableAsCSV(headers, rows, filename = 'table_data.csv') {
+  const blob = new Blob([serializeCsv(headers, rows)], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
   link.download = filename;
-
-  // Trigger the download
+  document.body.appendChild(link);
   link.click();
-
-  // Clean up
-  URL.revokeObjectURL(link.href);
+  link.remove();
+  // Let the browser consume the download URL before releasing it.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

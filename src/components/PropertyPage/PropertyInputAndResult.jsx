@@ -1,6 +1,6 @@
-import { useRef } from "react";
-import PropertyInputs from "./PropertyInputs";
-import CalcStat from "../DataVisualisation/CalcStat";
+import { useRef } from 'react';
+import PropertyInputs from './PropertyInputs';
+import CalcStat from '../DataVisualisation/CalcStat';
 
 function PropertyInputAndResult({
   setPropertyData,
@@ -14,7 +14,7 @@ function PropertyInputAndResult({
   const calculateRef = useRef(null);
   const scrollToResults = () => {
     if (calculateRef.current) {
-      calculateRef.current.scrollIntoView({ behavior: "smooth" });
+      calculateRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   };
   return (
@@ -25,10 +25,7 @@ function PropertyInputAndResult({
         timeframe={timeframe}
         setTimeframe={setTimeframe}
       />
-      <div
-        className="flex flex-col gap-5 c-mob-xs:w-full c-lg:w-[30%]"
-        ref={calculateRef}
-      >
+      <div className="flex flex-col gap-5 c-mob-xs:w-full c-lg:w-[30%]" ref={calculateRef}>
         <h3 className="ml-4 text-[#451e70;] font-bold text-left text-2xl ">
           Projection of {timeframe} Years
         </h3>

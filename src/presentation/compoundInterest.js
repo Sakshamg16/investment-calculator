@@ -1,63 +1,36 @@
-export function convertToTableFormat(yearlyCompoundInterestData) {
+import { formatCurrency } from './currency.js';
+/** @typedef {ReturnType<typeof import('../scripts/compoundInterest.js').calculateCI>} CompoundResult */
+
+/** @param {CompoundResult} result */
+export function convertToTableFormat(result) {
   const headers = [
-    "Year",
-    "Deposits",
-    "Accrued Interest",
-    "Total Deposits",
-    "Total Accrued Interest",
-    "Investment Value",
+    'Year',
+    'Deposits',
+    'Accrued Interest',
+    'Total Deposits',
+    'Total Accrued Interest',
+    'Investment Value',
   ];
-  const rows = [];
-
-  for (const yearData of yearlyCompoundInterestData.yearlyData) {
-    const year = yearData.year;
-    const yearDeposit = yearData.annualDeposits;
-    const interestYear = yearData.annualInterest;
-    const totalDeposit = yearData.initialInvestment + yearData.totalDeposits;
-    const totalInterest = yearData.interestAccrued;
-    const total = yearData.totalAmount;
-
-
-    const tableRow = [
-      year,
-      "$" + yearDeposit.toLocaleString(),
-      "$" + interestYear.toLocaleString(),
-      "$" + totalDeposit.toLocaleString(),
-      "$" + totalInterest.toLocaleString(),
-      "$" + total.toLocaleString(),
-    ];
-    rows.push(tableRow);
-  }
+  const rows = result.yearlyData.map((row) => [
+    row.year,
+    formatCurrency(row.annualDeposits),
+    formatCurrency(row.annualInterest),
+    formatCurrency(row.initialInvestment + row.totalDeposits),
+    formatCurrency(row.interestAccrued),
+    formatCurrency(row.totalAmount),
+  ]);
   return [headers, rows];
 }
 
-export function convertToStackedChartFormat(yearlyCompoundInterestData) {
-  const labels = [];
-  const initial_investments = [];
-  const deposits = [];
-  const interests = [];
-  var year = yearlyCompoundInterestData["yearlyData"].at(-1)["year"];
-  var initial_investment =
-    yearlyCompoundInterestData["yearlyData"][0]["initialInvestment"];
-  for (let i = 1; i <= year; i++) {
-    labels.push("Year " + i.toString());
-  }
-
-  for (var yearData of yearlyCompoundInterestData["yearlyData"]) {
-    var currentDeposit = yearData["totalDeposits"];
-    deposits.push(currentDeposit);
-
-    var currentInterest = yearData["interestAccrued"];
-    interests.push(currentInterest);
-
-    initial_investments.push(initial_investment);
-  }
-  const datasets = [
-    { label: "Initial Investment", data: initial_investments },
-    { label: "Deposits", data: deposits },
-    { label: "Interest Accrued", data: interests },
+/** @param {CompoundResult} result */
+export function convertToStackedChartFormat(result) {
+  const rows = result.yearlyData;
+  return [
+    rows.map((row) => `Year ${row.year}`),
+    [
+      { label: 'Initial Investment', data: rows.map((row) => row.initialInvestment) },
+      { label: 'Deposits', data: rows.map((row) => row.totalDeposits) },
+      { label: 'Interest Accrued', data: rows.map((row) => row.interestAccrued) },
+    ],
   ];
-
-  return [labels, datasets];
 }
-

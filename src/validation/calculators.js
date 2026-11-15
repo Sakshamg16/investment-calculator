@@ -8,7 +8,12 @@ export const frequencies = ['Daily', 'Weekly', 'Fortnightly', 'Monthly', 'Yearly
 /** @type {import('../types/calculations').RepaymentFrequency[]} */
 export const repaymentFrequencies = ['Weekly', 'Fortnightly', 'Monthly'];
 /** @type {import('../types/calculations').RepaymentType[]} */
-export const repaymentTypes = ['1 year Interest only', '2 year Interest only', '3 year Interest only', 'Principal and Interest'];
+export const repaymentTypes = [
+  '1 year Interest only',
+  '2 year Interest only',
+  '3 year Interest only',
+  'Principal and Interest',
+];
 
 export class InputError extends Error {
   /** @param {FieldErrors} errors */
@@ -29,10 +34,21 @@ function numberValue(value, optional) {
 
 /** @param {Record<string, unknown>} raw @param {FieldErrors} errors @param {string} field
  * @param {{ optional?: boolean, min?: number, max?: number, whole?: boolean }} options */
-function readNumber(raw, errors, field, { optional = false, min = 0, max = MAX_INPUT_AMOUNT, whole = false } = {}) {
+function readNumber(
+  raw,
+  errors,
+  field,
+  { optional = false, min = 0, max = MAX_INPUT_AMOUNT, whole = false } = {}
+) {
   const value = numberValue(raw[field], optional);
-  if (!Number.isFinite(value) || value < min || value > max || (whole && !Number.isInteger(value))) {
-    errors[field] = `Enter ${whole ? 'whole numbers' : 'a number'} from ${min.toLocaleString('en-US')} to ${max.toLocaleString('en-US')}`;
+  if (
+    !Number.isFinite(value) ||
+    value < min ||
+    value > max ||
+    (whole && !Number.isInteger(value))
+  ) {
+    errors[field] =
+      `Enter ${whole ? 'whole numbers' : 'a number'} from ${min.toLocaleString('en-US')} to ${max.toLocaleString('en-US')}`;
   }
   return value;
 }
@@ -56,7 +72,9 @@ export function interestOnlyYears(repaymentType) {
 
 /** @param {object} input @returns {Validation<import('../types/calculations').CompoundInputs>} */
 export function parseCompoundInputs(input) {
-  const raw = /** @type {Record<string, unknown>} */ (input && typeof input === 'object' ? input : {});
+  const raw = /** @type {Record<string, unknown>} */ (
+    input && typeof input === 'object' ? input : {}
+  );
   /** @type {FieldErrors} */
   const errors = {};
   const data = {
@@ -64,10 +82,31 @@ export function parseCompoundInputs(input) {
     interestRate: readNumber(raw, errors, 'interestRate', { max: 100 }),
     years: readNumber(raw, errors, 'years', { min: 1, max: 100, whole: true }),
     regularDeposits: readNumber(raw, errors, 'regularDeposits', { optional: true }),
-    annualDepositIncrease: readNumber(raw, errors, 'annualDepositIncrease', { optional: true, max: 100 }),
-    interestRateFrequency: choice(raw.interestRateFrequency, frequencies, errors, 'interestRateFrequency', 'Yearly'),
-    compoundFrequency: choice(raw.compoundFrequency, frequencies, errors, 'compoundFrequency', 'Monthly'),
-    regularDepositFrequency: choice(raw.regularDepositFrequency, frequencies, errors, 'regularDepositFrequency', 'Monthly'),
+    annualDepositIncrease: readNumber(raw, errors, 'annualDepositIncrease', {
+      optional: true,
+      max: 100,
+    }),
+    interestRateFrequency: choice(
+      raw.interestRateFrequency,
+      frequencies,
+      errors,
+      'interestRateFrequency',
+      'Yearly'
+    ),
+    compoundFrequency: choice(
+      raw.compoundFrequency,
+      frequencies,
+      errors,
+      'compoundFrequency',
+      'Monthly'
+    ),
+    regularDepositFrequency: choice(
+      raw.regularDepositFrequency,
+      frequencies,
+      errors,
+      'regularDepositFrequency',
+      'Monthly'
+    ),
     inflation: choice(raw.inflation, ['Yes', 'No'], errors, 'inflation', 'No'),
   };
   return { data, errors, valid: Object.keys(errors).length === 0 };
@@ -76,27 +115,53 @@ export function parseCompoundInputs(input) {
 /** @param {object} input @param {boolean} allowDebtFree
  * @returns {Validation<import('../types/calculations').MortgageOptions>} */
 export function parseMortgageInputs(input, allowDebtFree = false) {
-  const raw = /** @type {Record<string, unknown>} */ (input && typeof input === 'object' ? input : {});
+  const raw = /** @type {Record<string, unknown>} */ (
+    input && typeof input === 'object' ? input : {}
+  );
   /** @type {FieldErrors} */
   const errors = {};
   const data = {
     borrowedAmount: readNumber(raw, errors, 'borrowedAmount', { min: allowDebtFree ? 0 : 0.01 }),
     interestRate: readNumber(raw, errors, 'interestRate', { max: 100 }),
     loanTerm: readNumber(raw, errors, 'loanTerm', { min: 1, max: 30, whole: true }),
-    repaymentType: choice(raw.repaymentType, repaymentTypes, errors, 'repaymentType', 'Principal and Interest'),
-    repaymentFrequency: choice(raw.repaymentFrequency, repaymentFrequencies, errors, 'repaymentFrequency', 'Monthly'),
+    repaymentType: choice(
+      raw.repaymentType,
+      repaymentTypes,
+      errors,
+      'repaymentType',
+      'Principal and Interest'
+    ),
+    repaymentFrequency: choice(
+      raw.repaymentFrequency,
+      repaymentFrequencies,
+      errors,
+      'repaymentFrequency',
+      'Monthly'
+    ),
     initialOffset: readNumber(raw, errors, 'initialOffset', { optional: true }),
     offsetPayment: readNumber(raw, errors, 'offsetPayment', { optional: true }),
-    offsetFrequency: choice(raw.offsetFrequency, repaymentFrequencies, errors, 'offsetFrequency', 'Monthly'),
-    customMortgageRepayment: raw.customMortgageRepayment == null ? null : readNumber(raw, errors, 'customMortgageRepayment'),
+    offsetFrequency: choice(
+      raw.offsetFrequency,
+      repaymentFrequencies,
+      errors,
+      'offsetFrequency',
+      'Monthly'
+    ),
+    customMortgageRepayment:
+      raw.customMortgageRepayment == null
+        ? null
+        : readNumber(raw, errors, 'customMortgageRepayment'),
   };
-  if (data.loanTerm <= interestOnlyYears(data.repaymentType)) errors.loanTerm = 'Loan term must exceed the interest-only period';
+  if (data.loanTerm <= interestOnlyYears(data.repaymentType))
+    errors.loanTerm = 'Loan term must exceed the interest-only period';
   return { data, errors, valid: Object.keys(errors).length === 0 };
 }
 
 /** @param {object} input @returns {Validation<import('../types/calculations').PropertyInputs>} */
 export function parsePropertyInputs(input) {
-  const raw = /** @type {Record<string, unknown>} */ (input && typeof input === 'object' ? input : {});
+  const raw = /** @type {Record<string, unknown>} */ (
+    input && typeof input === 'object' ? input : {}
+  );
   /** @type {FieldErrors} */
   const errors = {};
   const propertyPrice = readNumber(raw, errors, 'propertyPrice', { min: 0.01 });
@@ -105,9 +170,23 @@ export function parsePropertyInputs(input) {
   const mortgage = parseMortgageInputs({ ...raw, borrowedAmount: propertyPrice - deposit }, true);
   Object.assign(errors, mortgage.errors);
   const data = {
-    ...mortgage.data, propertyPrice, deposit,
-    propertyPurchaseReason: choice(raw.propertyPurchaseReason, ['Investment', 'Owner Occupied'], errors, 'propertyPurchaseReason', 'Investment'),
-    propertyType: choice(raw.propertyType, ['House', 'Townhouse', 'Apartment/Unit'], errors, 'propertyType', 'House'),
+    ...mortgage.data,
+    propertyPrice,
+    deposit,
+    propertyPurchaseReason: choice(
+      raw.propertyPurchaseReason,
+      ['Investment', 'Owner Occupied'],
+      errors,
+      'propertyPurchaseReason',
+      'Investment'
+    ),
+    propertyType: choice(
+      raw.propertyType,
+      ['House', 'Townhouse', 'Apartment/Unit'],
+      errors,
+      'propertyType',
+      'House'
+    ),
     propertyAppreciation: readNumber(raw, errors, 'propertyAppreciation', { min: -100, max: 100 }),
     inflation: choice(raw.inflation, ['Yes', 'No'], errors, 'inflation', 'No'),
     rentalIncome: readNumber(raw, errors, 'rentalIncome', { optional: true }),
@@ -124,12 +203,20 @@ export function parsePropertyInputs(input) {
   };
   // Inapplicable fields must not affect results, even for direct API callers.
   if (data.propertyPurchaseReason === 'Owner Occupied') {
-    for (const field of /** @type {const} */ (['rentalIncome', 'rentPaid', 'landTax', 'propertyManagerFees'])) {
+    for (const field of /** @type {const} */ ([
+      'rentalIncome',
+      'rentPaid',
+      'landTax',
+      'propertyManagerFees',
+    ])) {
       data[field] = 0;
       delete errors[field];
     }
   }
-  if (data.propertyType === 'House') { data.quarterlyStrata = 0; delete errors.quarterlyStrata; }
+  if (data.propertyType === 'House') {
+    data.quarterlyStrata = 0;
+    delete errors.quarterlyStrata;
+  }
   return { data, errors, valid: Object.keys(errors).length === 0 };
 }
 
@@ -142,6 +229,8 @@ export function validated(validation) {
 /** @param {number} value */
 export function assertRepresentable(value) {
   if (!Number.isFinite(value) || Math.abs(value) > MAX_RESULT_AMOUNT) {
-    throw new InputError({ _form: 'This projection exceeds the supported range. Reduce the amount, rate, or term.' });
+    throw new InputError({
+      _form: 'This projection exceeds the supported range. Reduce the amount, rate, or term.',
+    });
   }
 }

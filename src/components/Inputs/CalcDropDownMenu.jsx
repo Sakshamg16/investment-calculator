@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId } from 'react';
 function CalcDropDownMenu({
   dropdownWidth,
   items,
@@ -9,10 +9,7 @@ function CalcDropDownMenu({
 }) {
   const dropdownId = useId();
   return (
-    <div
-      className={`flex flex-col relative m-5`}
-      style={{ width: dropdownWidth }}
-    >
+    <div className={`flex flex-col relative m-5`} style={{ width: dropdownWidth }}>
       {dropdownLabel && (
         <label htmlFor={dropdownId} className="mb-2 text-sm text-black">
           {dropdownLabel}

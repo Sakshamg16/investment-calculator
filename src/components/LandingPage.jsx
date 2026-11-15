@@ -1,15 +1,15 @@
-import { useEffect } from "react";
-import CalcHeader from "./OtherLayout/CalcHeader";
-import PageTitle from "./OtherLayout/PageTitle";
-import CalculatorGrid from "./Calculators/CalculatorGrid";
-import { homeGrowth, homeLoan, moneyGrowth } from "../data/initialData";
-import { assets } from "../assets/assets";
-import { setFavicon } from "../scripts/setFavicon";
-import CalcFooter from "./OtherLayout/CalcFooter";
+import { useEffect } from 'react';
+import CalcHeader from './OtherLayout/CalcHeader';
+import PageTitle from './OtherLayout/PageTitle';
+import CalculatorGrid from './Calculators/CalculatorGrid';
+import { homeGrowth, homeLoan, moneyGrowth } from '../data/calculators';
+import { assets } from '../assets/assets';
+import { setFavicon } from '../scripts/setFavicon';
+import CalcFooter from './OtherLayout/CalcFooter';
 
 function LandingPage() {
   useEffect(() => {
-    document.title = "Investulator";
+    document.title = 'Investulator';
     setFavicon(assets.growth);
   }, []);
 

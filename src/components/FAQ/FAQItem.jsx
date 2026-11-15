@@ -1,13 +1,11 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 function FAQItem({ question, answer }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleDropdown = () => setIsOpen(!isOpen);
 
-  const renderAnswer = (text) => (
-    <span className="whitespace-pre-line">{text}</span>
-  );
+  const renderAnswer = (text) => <span className="whitespace-pre-line">{text}</span>;
 
   return (
     <div className="mb-4 rounded-lg shadow-md overflow-hidden bg-[#f9fafb] cursor-pointer transition-shadow duration-300 ease-in-out hover:shadow-lg">
@@ -20,7 +18,7 @@ function FAQItem({ question, answer }) {
         <span>{question}</span>
         <span
           className={`text-2xl transition-transform duration-300 ease-in-out ${
-            isOpen ? "rotate-180" : ""
+            isOpen ? 'rotate-180' : ''
           }`}
         >
           &#9662;
