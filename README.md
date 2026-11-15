@@ -77,9 +77,9 @@ Run a single project while developing:
 npm run test:e2e -- --project=desktop
 ```
 
-Tests stub Google Analytics and Google Fonts requests so external services do not affect results. Accessibility checks cover selected WCAG A rules and keyboard interactions; they are not a complete accessibility audit. Failures retain screenshots and traces in `test-results/`.
+The app serves its scripts, styles, and fonts locally; browser tests do not require third-party services. Accessibility checks cover selected WCAG A rules and keyboard interactions; they are not a complete accessibility audit. Failures retain screenshots and traces in `test-results/`.
 
-[GitHub Actions](.github/workflows/ci.yml) runs `npm ci`, the complete check command, and all browser projects on pushes to `main` and pull requests. Failed runs upload browser reports and traces.
+[GitHub Actions](.github/workflows/ci.yml) runs `npm ci`, a dependency security audit, the complete check command, and all browser projects on pushes to `main` and pull requests. Failed runs upload browser reports and traces.
 
 ### Project layout
 
@@ -115,9 +115,11 @@ Publish the contents of `dist/` to a static host. Configure the host to serve `i
 
 The default build assumes the site is served at the domain root. A subdirectory deployment also needs matching Vite base and router configuration. `npm run preview` is for local verification, not a production server.
 
-### External services
+### Security and privacy
 
-Financial inputs are processed locally; there is no application API for storing them. The page currently loads Google Fonts and a Google Analytics tag from `index.html`. Analytics can receive page and interaction metadata. Before publishing your own deployment, replace or remove the existing analytics configuration. Font imports are in `src/index.css`.
+Financial inputs stay in page memory; there is no application API, analytics tag, or third-party font request. Roboto Mono is bundled locally under its [SIL Open Font License](public/roboto-mono-license.txt).
+
+Production builds include a content security policy and generate `dist/_headers` for Netlify and Cloudflare Pages. Other hosts need equivalent response headers, particularly the framing restrictions that cannot be set through HTML. Hashed assets can be cached for a year; keep `index.html` revalidated so users receive new releases. See [security and deployment notes](docs/SECURITY.md) for the policy, verification, and limits.
 
 ## Contributing
 

@@ -1,7 +1,10 @@
 function escapeCell(value: unknown) {
   let text = value == null ? '' : String(value);
-  // Keep user-provided text from becoming a spreadsheet formula when opened.
-  if (typeof value === 'string' && /^\s*[=+@-]/.test(text)) text = "'" + text;
+  // Some spreadsheets strip leading controls or recognize full-width operators.
+  // Treat those strings as text too, while preserving actual numeric cells.
+  if (typeof value === 'string' && /^(?:[\s\p{Cc}]*[=+@＝＋－＠-]|[\t\r\n])/u.test(text)) {
+    text = "'" + text;
+  }
   return /[,"\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 

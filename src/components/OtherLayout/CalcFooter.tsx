@@ -16,10 +16,6 @@ function CalcFooter() {
             Empowering your financial growth with insights that let your money work smarter, not
             harder.
           </p>
-          <p className="c-mob-xs:text-xs c-xs:text-sm max-w-xs">
-            Provide feedback/feature requests at{' '}
-            <span className="font-bold">feedback@investulator.com </span>
-          </p>
           <p className="text-xs">&copy; Copyright {year} - All rights reserved.</p>
         </div>
 

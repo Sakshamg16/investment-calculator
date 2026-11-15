@@ -17,6 +17,7 @@
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/scripts/*.ts\" --test-coverage-include=\"src/validation/*.ts\" --test-coverage-include=\"src/presentation/*.ts\" --test-coverage-include=\"src/browser/*.ts\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 tests/*.test.js"
   },
   "dependencies": {
+    "@fontsource/roboto-mono": "^5.3.0",
     "chart.js": "^4.6.1",
     "react": "^19.3.1",
     "react-chartjs-2": "^5.3.1",

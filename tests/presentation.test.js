@@ -39,3 +39,24 @@ test('inflation-adjusted tables use annual deposits, not differences between dis
     ) <= 0.02
   );
 });
+
+test('CSV protects control-prefixed and full-width formula strings in headers and cells', () => {
+  for (const value of [
+    '＝1+1',
+    '＋1+1',
+    '－1+1',
+    '＠SUM(A1)',
+    '\u0000=1+1',
+    '\u001f@SUM(A1)',
+    '\ttext',
+    '\rtext',
+    '\ntext',
+    '  ＝1+1',
+    '\uFEFF=1+1',
+  ]) {
+    const escaped = "'" + value;
+    const expected = /[,"\r\n]/.test(escaped) ? `"${escaped.replaceAll('"', '""')}"` : escaped;
+    assert.equal(serializeCsv([value], [[value]]), `${expected}\r\n${expected}`);
+  }
+  assert.equal(serializeCsv(['negative', 'zero'], [[-25, 0]]), 'negative,zero\r\n-25,0');
+});
