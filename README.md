@@ -1,57 +1,142 @@
 # Investulator
 
-A browser-based React app for compound interest, property growth, and mortgage repayment scenarios, with charts, annual breakdowns, and CSV exports. Calculations run locally in the browser; there is no application backend. The existing Google Analytics tag and Google Fonts request remain in place.
+Explore how savings, mortgage repayments, and property ownership could change over time. Investulator is an MIT-licensed React application with interactive charts, annual breakdowns, and CSV exports.
 
-## Setup
+Calculations run in your browser. No account, application server, database, or API key is required.
 
-Use Node.js 24 LTS (the tested version is pinned in `.nvmrc`). The older Node 22.7 installation cannot run the current build/lint tools.
+## Calculators
+
+| Calculator         | What you can explore                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Compound interest  | Initial savings, recurring deposits, deposit increases, and different interest and compounding frequencies. |
+| Mortgage repayment | Repayment schedules, extra repayments, offset balances and contributions, and interest-only periods.        |
+| Property growth    | Property value, equity, rental income, ownership costs, cashflow, and inflation-adjusted results.           |
+
+Results are estimates based on the assumptions you enter, not forecasts or financial advice. Read the [calculation model](docs/CALCULATIONS.md) for formulas, timing conventions, limits, and exclusions.
+
+## Quick start
+
+Install [Node.js](https://nodejs.org/) 24 LTS and npm. The tested Node version is recorded in [`.nvmrc`](.nvmrc).
 
 ```sh
-nvm install
-nvm use
+git clone https://github.com/Sakshamg16/Investment-Calculator.git investulator
+cd investulator
 npm ci
 npm run dev
 ```
 
-The Git repository, `package.json`, and `src/` now live directly in the `investulator` directory. The former `Investment Calculator/reactjs-Investment` wrapper directories are unnecessary. When cloning, use `git clone https://github.com/Sakshamg16/Investment-Calculator.git investulator`.
+Open the local URL printed by Vite, normally `http://localhost:5173`.
 
-## Commands
+If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and `nvm use` inside the repository before `npm ci`. No `.env` file is needed. The repository root contains `package.json` and `src/`; there are no intermediate project directories.
 
-- `npm run dev`: start the Vite development server.
-- `npm run check`: lint with zero warnings, run calculation tests, and build production assets.
-- `npm run build`: write the production app to `dist/`.
-- `npm run preview`: serve the production build locally.
-- `npm test`: run the calculation regression tests with Node's built-in test runner.
-- `npx playwright install chromium`: install the browser used by smoke tests.
-- `npm run test:e2e`: test the production build on desktop and mobile Chromium (run `npm run build` first). The test runner starts its own preview server.
+## Using the app
 
-Deploy `dist/` to a static host configured to fall back to `index.html` for browser routes, including `/compound-interest-calculator`, `/property-growth-calculator`, `/mortgage-repayment-calculator`, and `/tos`.
+1. Choose a calculator from the home page.
+2. Enter your scenario, checking the units and frequencies beside each field. Optional blank amounts are treated as zero; invalid entries display an error and prevent calculation.
+3. Select **Calculate** to update the results. Property acquisition costs, ongoing expenses, and offset settings are under **Advanced Details**.
+4. Explore the available repayment and timeframe sliders, then inspect the charts and annual table. A new mortgage or property calculation resets the repayment slider to that scenario's minimum.
+5. Use the table's CSV download to inspect or compare results in a spreadsheet.
 
-## Structure
+Scenarios are held in page memory and are not saved across reloads. Amounts use a dollar symbol; the app does not convert currencies. Keep all amounts in one currency.
 
-- `src/components/`: calculator pages and shared inputs, charts, tables, and layout.
-- `src/scripts/compoundInterest.js`: investment calculations and output formatting.
-- `src/scripts/propertyCalculations.js`: mortgage schedules, property projections, and output formatting.
-- `src/data/`: existing default results, FAQ content, terms, and planning notes.
-- `tests/`: calculation regressions and Playwright interaction tests.
+## Development
 
-## Dependency maintenance
+The app uses React, React Router, Vite, Tailwind CSS, and Chart.js. Financial engines are plain JavaScript with strict checked JSDoc and shared type definitions; presentation and browser operations live separately.
 
-Direct dependencies were updated to current stable npm releases on 15 November 2026. Vite 8 uses the Tailwind 4 Vite plugin; the old PostCSS/Autoprefixer setup was removed. The existing Tailwind theme and visual styles are retained through the compatibility config and renamed utilities. Tailwind 4 requires modern browsers (Safari 16.4+, Chrome 111+, Firefox 128+).
+| Command                | Purpose                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`          | Start the development server with live updates.                                |
+| `npm run check`        | Check formatting, lint, check types, run unit tests, and build.                |
+| `npm run format`       | Apply the shared Prettier style.                                               |
+| `npm run format:check` | Check formatting without editing files.                                        |
+| `npm run lint`         | Run ESLint with zero warnings allowed.                                         |
+| `npm run typecheck`    | Check the calculation, validation, data, presentation, and browser modules.    |
+| `npm test`             | Run calculation and presentation regression tests.                             |
+| `npm run build`        | Build the production app into `dist/`.                                         |
+| `npm run preview`      | Preview an existing production build locally.                                  |
+| `npm run test:e2e`     | Run browser interaction and accessibility checks against the production build. |
 
-ESLint 10 uses `@eslint-react/eslint-plugin`, replacing `eslint-plugin-react`, whose peer requirements exclude ESLint 10. React Hooks and Fast Refresh checks remain enabled. A scoped override updates `@typescript-eslint/typescript-estree`'s `minimatch` dependency to patched 11.0.8 or later (GHSA-g3hv-75wg-m249); remove it once upstream adopts the fixed version. Commit `package-lock.json` with dependency changes and verify with a clean `npm ci`.
+### Browser tests
 
-## Calculation behavior
+Install Playwright's browsers once, then build and test:
 
-Default investment and mortgage results are covered by regression tests. Deposits at a compounding boundary are applied before interest. Different frequencies use evenly spaced periods within a year rather than actual calendar dates. Mortgage offset contributions are spread proportionally across repayment periods. Submitting a new mortgage/property scenario resets the repayment slider to that scenario's minimum, preventing a monthly custom payment from being reused as a weekly payment.
+```sh
+npx playwright install chromium firefox webkit
+npm run build
+npm run test:e2e
+```
 
-The upgrade also fixes zero-interest loans, invalid or fractional terms, property offset argument order, partial-year indexing, mixed compound/deposit period counts, and stale slider values. The tests cover these cases; they are not an exhaustive validation of every financial assumption.
+On Linux, use `npx playwright install --with-deps chromium firefox webkit` to also install system dependencies. Tests start their own preview server on port 4173. They cover desktop Chromium, Firefox, WebKit, and a mobile Chromium viewport; the mobile project is not a real-device Safari test.
 
-## Recommended next improvements
+Run a single project while developing:
 
-1. **Define typed calculation contracts.** Replace the nine positional mortgage arguments with a named options object and use TypeScript or checked JSDoc for inputs/results. The offset argument bug demonstrates the value of this change.
-2. **Keep one source of default inputs.** `initialData.js` contains over 1,000 lines, mostly hard-coded calculation results. Generate those results from shared defaults, and move historical examples into test fixtures so initial displays cannot drift from the engine.
-3. **Separate calculation, formatting, and browser operations.** Extract currency/table formatting and CSV download code from the calculation modules. Consolidate form validation and handle errors next to the relevant fields; optional malformed or extreme numeric inputs need broader coverage.
-4. **Document and test the financial model.** Specify nominal versus effective rates, deposit timing, calendar conventions, inflation, and partial-year costs. Property cashflow currently excludes principal repayments, and projections stop at loan payoff; review those semantics before changing formulas or labels.
-5. **Load calculator routes on demand.** All routes and Chart.js currently load together, producing a JavaScript bundle above Vite's 500 kB warning threshold. Lazy route imports would reduce the landing page's initial download.
-6. **Automate checks and finish accessibility coverage.** Run the existing check/browser commands in CI, add Firefox/WebKit coverage, and audit the advanced-section toggle, chart alternatives, focus handling, and responsive widths.
+```sh
+npm run test:e2e -- --project=desktop
+```
+
+Tests stub Google Analytics and Google Fonts requests so external services do not affect results. Accessibility checks cover selected WCAG A rules and keyboard interactions; they are not a complete accessibility audit. Failures retain screenshots and traces in `test-results/`.
+
+[GitHub Actions](.github/workflows/ci.yml) runs `npm ci`, the complete check command, and all browser projects on pushes to `main` and pull requests. Failed runs upload browser reports and traces.
+
+### Project layout
+
+```text
+src/
+  components/     Calculator pages, inputs, charts, tables, and layout
+  hooks/          Shared form state and validation integration
+  validation/     Runtime input parsing, bounds, and supported options
+  scripts/        Pure calculation engines and small app utilities
+  types/          Shared calculation input and result contracts
+  presentation/   Currency, table, chart-data, and CSV formatting
+  browser/        Browser-only operations such as file downloads
+  data/           Default inputs, derived initial results, and content
+tests/           Unit tests and Playwright browser tests
+docs/            Calculation assumptions and conventions
+```
+
+Calculator routes load on demand. Defaults are generated from shared inputs and the same engines used by the forms, so the initial results cannot drift from the calculation logic.
+
+## Deploying
+
+```sh
+npm ci
+npm run build
+```
+
+Publish the contents of `dist/` to a static host. Configure the host to serve `index.html` for application routes, including:
+
+- `/compound-interest-calculator`
+- `/mortgage-repayment-calculator`
+- `/property-growth-calculator`
+- `/tos`
+
+The default build assumes the site is served at the domain root. A subdirectory deployment also needs matching Vite base and router configuration. `npm run preview` is for local verification, not a production server.
+
+### External services
+
+Financial inputs are processed locally; there is no application API for storing them. The page currently loads Google Fonts and a Google Analytics tag from `index.html`. Analytics can receive page and interaction metadata. Before publishing your own deployment, replace or remove the existing analytics configuration. Font imports are in `src/index.css`.
+
+## Contributing
+
+Bug reports, documentation improvements, tests, and focused pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) for setup, validation requirements, and guidance on calculation changes.
+
+Use [GitHub Issues](https://github.com/Sakshamg16/Investment-Calculator/issues) to describe a bug or discuss a feature. For calculation bugs, include the input values, expected result and its derivation, and actual result. Use fictional financial details in public reports.
+
+Commit `package-lock.json` with dependency changes and verify with a clean `npm ci`. TypeScript is currently kept on the compatible 6.x line because the ESLint parser depends on its compiler API. A scoped `minimatch` override addresses a transitive dependency; review it when updating the parser.
+
+## Limitations and possible next steps
+
+The calculators use constant rates and evenly spaced periods, not actual calendar dates or changing market conditions. The property horizon follows the loan term. Taxes, selling costs, vacancy, and automatic expense growth are not modeled. See the [model documentation](docs/CALCULATIONS.md) before interpreting results.
+
+Potential contributions include:
+
+- Side-by-side scenarios on the same horizon and monthly budget.
+- Low, central, and high assumptions for returns, rates, rent, and vacancy.
+- More complete ownership costs and an investment horizon independent of the loan term.
+- Saving and sharing scenarios, plus working backward from a savings or debt-free target.
+
+These are ideas for discussion, not existing features or a committed release schedule.
+
+## License
+
+Investulator is available under the [MIT License](LICENSE). Third-party dependencies and assets retain their respective licenses.
