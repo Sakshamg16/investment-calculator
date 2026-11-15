@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import CalcButton from "../Inputs/CalcButton";
@@ -7,7 +7,7 @@ import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
 function MortgageRepaymentInputs({
   setMortgageData,
   scrollToResults,
-  repayment,
+  setRepayment,
 }) {
   const [interestRate, setInterestRate] = useState(6.34);
   const [repaymentType, setRepaymentType] = useState("Principal and Interest");
@@ -46,7 +46,7 @@ function MortgageRepaymentInputs({
       Number(loanTerm),
       repaymentFrequency,
       repaymentType,
-      repayment,
+      null,
       Number(initialOffset),
       Number(offsetPayment),
       offsetFrequency
@@ -56,14 +56,18 @@ function MortgageRepaymentInputs({
       mortgageDetails: mortgageDetails,
     };
     setMortgageData(mortgageData);
+    setRepayment(mortgageDetails.minimumRepayment);
     if (scrollToResults) {
       scrollToResults();
     }
   };
 
+  const interestOnlyYears = Number(repaymentType.match(/^(\d+) year/)?.[1] ?? 0);
+  const invalidTerm = !Number.isInteger(Number(loanTerm)) || Number(loanTerm) <= interestOnlyYears || Number(loanTerm) > 30;
+
   var errorMessage = "";
-  if (!loanTerm) {
-    errorMessage = "Please input the loan term";
+  if (invalidTerm) {
+    errorMessage = "Enter whole years longer than the interest-only period";
   }
   if (loanTerm > 30) {
     errorMessage = "Please enter a value up to 30";
@@ -144,7 +148,7 @@ function MortgageRepaymentInputs({
         text="Calculate"
         onClick={processMortgageRepaymentData}
         disabled={
-          !borrowedAmount || !loanTerm || !interestRate || loanTerm > 30
+          Number(borrowedAmount) <= 0 || interestRate === "" || invalidTerm
         }
       />
     </div>

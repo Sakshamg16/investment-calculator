@@ -48,14 +48,25 @@ function runMortgageCalculation({
     ? parseInt(interestOnlyMatch[1], 10)
     : 0;
 
-  const interestOnlyPeriods = interestOnlyYears * periodsPerYear;
   const remainingLoanTerm = loanTerm - interestOnlyYears;
   const remainingPeriods = remainingLoanTerm * periodsPerYear;
 
+  if (
+    !Number.isFinite(borrowedAmount) || borrowedAmount <= 0 ||
+    !Number.isFinite(interestRate) || interestRate < 0 ||
+    !Number.isInteger(loanTerm) || loanTerm > 30 || remainingLoanTerm <= 0 ||
+    ![offsetInitial, offsetContribution].every(value => Number.isFinite(value) && value >= 0) ||
+    (customMortgageRepayment !== null && (!Number.isFinite(customMortgageRepayment) || customMortgageRepayment < 0))
+  ) {
+    throw new Error("Invalid mortgage inputs");
+  }
+
   // Minimum repayment for the principal-and-interest portion
   const adjustedMinimumRepayment =
-    (borrowedAmount * ratePerPeriod) /
-    (1 - Math.pow(1 + ratePerPeriod, -remainingPeriods));
+    ratePerPeriod === 0
+      ? borrowedAmount / remainingPeriods
+      : (borrowedAmount * ratePerPeriod) /
+        (1 - Math.pow(1 + ratePerPeriod, -remainingPeriods));
 
   let repaymentAmount = customMortgageRepayment
     ? Math.max(customMortgageRepayment, adjustedMinimumRepayment)
@@ -102,7 +113,7 @@ function runMortgageCalculation({
       // Interest for this period
       const interestForPeriod = effectiveBalance * ratePerPeriod;
 
-      let principalForPeriod = 0;
+      let principalForPeriod;
 
       // During interest-only years
       if (year <= interestOnlyYears) {
@@ -129,7 +140,7 @@ function runMortgageCalculation({
     totalPrincipalPaid += principalPaidThisYear;
     totalInterestPaid += interestPaidThisYear;
 
-    if (interestPaidThisYear > 0 || principalPaidThisYear > 0) {
+    if (interestPaidThisYear > 0 || principalPaidThisYear > 0 || remainingBalance > 0) {
       yearlyBreakdown.push({
         year,
         principalPaid: Math.round(principalPaidThisYear * 100) / 100,
@@ -253,8 +264,6 @@ export function calculateMortgageDetails(
 
 export function calculatePropertyGrowth(
   {
-    propertyPurchaseReason,
-    propertyType,
     propertyPrice,
     deposit,
     borrowedAmount,
@@ -292,48 +301,25 @@ export function calculatePropertyGrowth(
   let equityInProperty = 0;
   let totalPrincipalPaid = 0;
   let yearlyData = [];
-  let mortgageDetails = null;
-
-  if (newRepayment) {
-    mortgageDetails = calculateMortgageDetails(
-      borrowedAmount,
-      interestRate,
-      loanTerm,
-      repaymentFrequency,
-      repaymentType,
-      newRepayment,
-      initialOffset,
-      offsetPayment,
-      offsetFrequency
-    );
-  } else {
-    mortgageDetails = calculateMortgageDetails(
-      borrowedAmount,
-      interestRate,
-      loanTerm,
-      repaymentFrequency,
-      repaymentType,
-      initialOffset,
-      offsetPayment,
-      offsetFrequency
-    );
-  }
+  const mortgageDetails = calculateMortgageDetails(
+    borrowedAmount,
+    interestRate,
+    loanTerm,
+    repaymentFrequency,
+    repaymentType,
+    newRepayment,
+    initialOffset,
+    offsetPayment,
+    offsetFrequency
+  );
 
   let minimumRepayment = mortgageDetails["minimumRepayment"];
   let lastYearPropertyPrice = propertyPrice;
   let totalInterestPaid = 0;
   let cumulativeInflationFactor = 1;
-  let loanTermTaken;
-
-  if (mortgageDetails["loanTermTaken"]["months"] != 0) {
-    loanTermTaken = mortgageDetails["loanTermTaken"]["years"] + 1;
-  } else {
-    loanTermTaken = mortgageDetails["loanTermTaken"]["years"];
-  }
-
-  for (let year = 1; year <= loanTermTaken; year++) {
+  // Use the actual schedule so partial final years cannot overrun the data.
+  for (let year = 1; year <= mortgageDetails.yearlyBreakdown.length; year++) {
     let annualCost = 0;
-    let cashflow = 0;
     let annualEquityInProperty = 0;
 
     if (year === 1) {
@@ -376,7 +362,7 @@ export function calculatePropertyGrowth(
     equityInProperty += annualEquityInProperty;
     totalPrincipalPaid += annualPrincipalPaid;
     totalInterestPaid += annualInterestPaid;
-    cashflow = annualRentalIncome - annualCost;
+    const cashflow = annualRentalIncome - annualCost;
 
     // Update cumulative inflation factor (3% inflation annually)
     if (inflation === "Yes") {

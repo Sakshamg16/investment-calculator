@@ -1,5 +1,3 @@
-import React from "react";
-
 function CalcStat({ label, text, altText, cardWidth, cardHeight }) {
   const formattedText =
     "$" + Number(text).toLocaleString("en-US", { minimumFractionDigits: 2 });
@@ -13,7 +11,7 @@ function CalcStat({ label, text, altText, cardWidth, cardHeight }) {
         {label}
       </p>
       <h3 className="font-bold font-mono whitespace-nowrap break-words text-[#451e70] c-mob-xs:text-[1.75rem] c-mob-lg:text-[2.5rem] c-sm:text-[3rem] c-lg:text-[50px] ">
-        {altText ? altText : formattedText}
+        {altText != null ? altText : formattedText}
       </h3>
     </div>
   );

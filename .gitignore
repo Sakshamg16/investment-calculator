@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Browser test artifacts and temporary Office files
+playwright-report/
+test-results/
+~$*

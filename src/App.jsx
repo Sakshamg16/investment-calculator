@@ -1,4 +1,3 @@
-import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import CompoundInterestDisplay from "./components/CompoundInterestPage/CompoundInterestDisplay";
 import PropertyMain from "./components/PropertyPage/PropertyMain";

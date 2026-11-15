@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import CalcButton from "../Inputs/CalcButton";
@@ -7,7 +7,6 @@ import { calculatePropertyGrowth } from "../../scripts/propertyCalculations";
 function PropertyInputs({
   setPropertyData,
   scrollToResults,
-  currentRepayment,
   timeframe,
   setTimeframe,
 }) {
@@ -28,7 +27,7 @@ function PropertyInputs({
   const [inflation, setInflation] = useState("No");
 
   const [stampDuty, setStampDuty] = useState("");
-  const [lmi, setlmi] = useState("");
+  const [lmi, setLmi] = useState("");
   const [solicitorFees, setSolicitorFees] = useState("");
   const [landTax, setLandTax] = useState("");
   const [quarterlyRates, setQuarterlyRates] = useState("");
@@ -40,26 +39,25 @@ function PropertyInputs({
   const [offsetPayment, setOffsetPayment] = useState("");
   const [offsetFrequency, setOffsetFrequency] = useState("Monthly");
 
-  const [onlyInvestment, setOnlyInvestment] = useState(false);
-  const [noPayStrata, setNoPayStrata] = useState(false);
+  const onlyInvestment = propertyPurchaseReason === "Owner Occupied";
+  const noPayStrata = propertyType === "House";
 
-  useEffect(() => {
-    if (propertyPurchaseReason === "Owner Occupied") {
-      setOnlyInvestment(true);
+  const handlePurchaseReasonChange = (event) => {
+    const reason = event.target.value;
+    setPropertyPurchaseReason(reason);
+    if (reason === "Owner Occupied") {
       setRentalIncome("");
       setRentPaid("");
       setLandTax("");
       setPropertyManagerFees("");
-    } else {
-      setOnlyInvestment(false);
     }
-    if (propertyType === "House") {
-      setNoPayStrata(true);
-      setQuarterlyStrata("");
-    } else {
-      setNoPayStrata(false);
-    }
-  }, [propertyPurchaseReason, propertyType]);
+  };
+
+  const handlePropertyTypeChange = (event) => {
+    const type = event.target.value;
+    setPropertyType(type);
+    if (type === "House") setQuarterlyStrata("");
+  };
 
   const property_purchase_reason_items = ["Owner Occupied", "Investment"];
   const property_type_items = ["Apartment/Unit", "Townhouse", "House"];
@@ -102,7 +100,7 @@ function PropertyInputs({
       offsetPayment: Number(offsetPayment),
       offsetFrequency: offsetFrequency,
     };
-    const propertyGrowthData = calculatePropertyGrowth(data, currentRepayment);
+    const propertyGrowthData = calculatePropertyGrowth(data);
     const propertyData = {
       propertyInputData: data,
       propertyGrowthData: propertyGrowthData,
@@ -117,9 +115,13 @@ function PropertyInputs({
     if (scrollToResults) scrollToResults();
   };
 
+  const interestOnlyYears = Number(repaymentType.match(/^(\d+) year/)?.[1] ?? 0);
+  const invalidTerm = !Number.isInteger(Number(loanTerm)) || Number(loanTerm) <= interestOnlyYears || Number(loanTerm) > 30;
+  const invalidInputs = !propertyPrice || Number(propertyPrice) <= Number(deposit) || !deposit || interestRate === "" || invalidTerm || propertyAppreciation === "";
+
   var errorMessage = "";
-  if (!loanTerm) {
-    errorMessage = "Please input the loan term";
+  if (invalidTerm) {
+    errorMessage = "Enter whole years longer than the interest-only period";
   }
   if (loanTerm > 30) {
     errorMessage = "Please enter a value up to 30 years";
@@ -139,14 +141,14 @@ function PropertyInputs({
               dropdownWidth={dropdownWidth}
               dropdownLabel="Property Purchase Reason:"
               dropdownValue={propertyPurchaseReason}
-              dropdownChange={(e) => setPropertyPurchaseReason(e.target.value)}
+              dropdownChange={handlePurchaseReasonChange}
               items={property_purchase_reason_items}
             />
             <CalcDropDownMenu
               dropdownWidth={dropdownWidth}
               dropdownLabel="Property Type:"
               dropdownValue={propertyType}
-              dropdownChange={(e) => setPropertyType(e.target.value)}
+              dropdownChange={handlePropertyTypeChange}
               items={property_type_items}
             />
             <CalcInput
@@ -255,14 +257,7 @@ function PropertyInputs({
               text="Calculate"
               width="120px"
               onClick={processPropertyData}
-              disabled={
-                !propertyPrice ||
-                !deposit ||
-                !interestRate ||
-                !loanTerm ||
-                !propertyAppreciation ||
-                loanTerm > 30
-              }
+              disabled={invalidInputs}
             />
           </div>
         </div>
@@ -322,7 +317,7 @@ function PropertyInputs({
               icon="$"
               position="left"
               value={lmi}
-              onChange={setlmi}
+              onChange={setLmi}
             />
             <CalcInput
               inputWidth={inputWidth}
@@ -415,13 +410,7 @@ function PropertyInputs({
               text="Calculate"
               width="120px"
               onClick={processPropertyData}
-              disabled={
-                !propertyPrice ||
-                !deposit ||
-                !interestRate ||
-                !loanTerm ||
-                !propertyAppreciation
-              }
+              disabled={invalidInputs}
             />
           </div>
         </div>

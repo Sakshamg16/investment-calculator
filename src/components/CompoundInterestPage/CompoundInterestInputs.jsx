@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import CalcInput from "../Inputs/CalcInput";
 import CalcDropDownMenu from "../Inputs/CalcDropDownMenu";
 import InlineInputAndDropdown from "../Inputs/InlineInputAndDropdown";
@@ -29,8 +29,8 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
   var dropdownWidth = "160px";
 
   var errorMessage = "";
-  if (!years || Number(years) <= 0) {
-    errorMessage = "Please enter a value greater than 0";
+  if (!Number.isInteger(Number(years)) || Number(years) <= 0) {
+    errorMessage = "Please enter whole years greater than 0";
   }
   if (Number(years) > 100) {
     errorMessage = "Please enter a value up to 100";
@@ -174,7 +174,7 @@ function CompoundInterestInputs({ setCompoundInterestYears, scrollToResults }) {
         text="Calculate"
         onClick={calculateCompoundInterest}
         disabled={
-          !years ||
+          !Number.isInteger(Number(years)) ||
           Number(years) <= 0 ||
           Number(years) > 100 ||
           !initialInvestment ||

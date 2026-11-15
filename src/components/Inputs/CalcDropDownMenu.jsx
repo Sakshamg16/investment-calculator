@@ -1,31 +1,33 @@
-import React from "react";
-
+import { useId } from "react";
 function CalcDropDownMenu({
   dropdownWidth,
   items,
   dropdownLabel,
   dropdownValue,
   dropdownChange,
+  ariaLabel,
 }) {
+  const dropdownId = useId();
   return (
     <div
       className={`flex flex-col relative m-5`}
       style={{ width: dropdownWidth }}
     >
       {dropdownLabel && (
-        <label htmlFor="dropdown" className="mb-2 text-sm text-black">
+        <label htmlFor={dropdownId} className="mb-2 text-sm text-black">
           {dropdownLabel}
         </label>
       )}
       <div className="relative">
         <select
-          id="dropdown"
-          className="w-full px-3 py-2 text-base border-2 border-[#451e70] rounded-lg shadow-sm bg-white appearance-none h-[46px]"
+          id={dropdownId}
+          aria-label={ariaLabel}
+          className="w-full px-3 py-2 text-base border-2 border-[#451e70] rounded-lg shadow-xs bg-white appearance-none h-[46px]"
           value={dropdownValue}
           onChange={dropdownChange}
         >
-          {items.map((item, index) => (
-            <option key={index} value={item}>
+          {items.map((item) => (
+            <option key={item} value={item}>
               {item}
             </option>
           ))}

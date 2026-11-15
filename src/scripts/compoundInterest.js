@@ -13,7 +13,7 @@ function isNumericWhole(str) {
 
 function isNumeric(str) {
   const num = parseFloat(str);
-  return !isNaN(num) && num >= 0;
+  return Number.isFinite(num) && num >= 0;
 }
 
 const validateInput = ({
@@ -23,17 +23,14 @@ const validateInput = ({
   regularDeposits,
   annualDepositIncrease,
 }) => {
-  if (initialInvestment < 0 || !interestRate) {
-    console.log("Initial Investment and Annual Interest are required");
+  if (initialInvestment < 0 || !Number.isFinite(interestRate)) {
     return false;
   }
   if (!isNumeric(initialInvestment) || !isNumeric(interestRate)) {
     return false;
   }
-  if (years) {
-    if (!isNumericWhole(years) || years > 100) {
-      return false;
-    }
+  if (!isNumericWhole(years) || years > 100) {
+    return false;
   }
   if (regularDeposits) {
     if (!isNumeric(regularDeposits)) {
@@ -78,16 +75,6 @@ const calculateFlexibleCompoundInterest = ({
   const compoundPeriodsPerYear = timeHorizonToPeriods[compoundFrequency]; // Compounding frequency
   const depositPeriodsPerYear = timeHorizonToPeriods[regularDepositFrequency]; // Deposit frequency
 
-  // Calculate deposit and compound intervals
-  const depositInterval = Math.max(
-    1,
-    Math.round(compoundPeriodsPerYear / depositPeriodsPerYear)
-  );
-  const compoundInterval = Math.max(
-    1,
-    Math.round(depositPeriodsPerYear / compoundPeriodsPerYear)
-  );
-
   // Initialize variables for tracking totals and yearly breakdown
   let totalAmount = initialInvestment;
   let totalDeposits = 0;
@@ -103,25 +90,25 @@ const calculateFlexibleCompoundInterest = ({
 
     let depositsThisYear = 0;
 
-    // Determine the maximum number of periods in the year for combined compounding and deposit intervals
-    const maxPeriods = Math.max(compoundPeriodsPerYear, depositPeriodsPerYear);
-
-    // Loop through each period within the year
-    for (let period = 1; period <= maxPeriods; period++) {
-      // Check if it's a deposit period
-      if (period % depositInterval === 0) {
+    // Merge the two schedules without rounding their frequency ratio.
+    // Integer cross-products compare event times exactly. A deposit at the
+    // same boundary is applied before interest, preserving existing behavior.
+    let nextDeposit = 1;
+    let nextCompound = 1;
+    while (nextDeposit <= depositPeriodsPerYear || nextCompound <= compoundPeriodsPerYear) {
+      const depositComesFirst = nextDeposit <= depositPeriodsPerYear && (
+        nextCompound > compoundPeriodsPerYear ||
+        nextDeposit * compoundPeriodsPerYear <= nextCompound * depositPeriodsPerYear
+      );
+      if (depositComesFirst) {
         totalAmount += adjustedDeposit;
         depositsThisYear += adjustedDeposit;
-      }
-
-      // Check if it's a compounding period
-      if (period % compoundInterval === 0) {
-        const previousAmount = totalAmount;
-        totalAmount *= 1 + annualInterestRate / compoundPeriodsPerYear;
-        const interestForThisPeriod = totalAmount - previousAmount;
-
-        // Track interest for this year
+        nextDeposit++;
+      } else {
+        const interestForThisPeriod = totalAmount * annualInterestRate / compoundPeriodsPerYear;
+        totalAmount += interestForThisPeriod;
         totalInterest += interestForThisPeriod;
+        nextCompound++;
       }
     }
 
@@ -160,7 +147,11 @@ const calculateFlexibleCompoundInterest = ({
 };
 
 export function calculateCI(data) {
-  if (validateInput(data)) {
+  if (
+    validateInput(data) &&
+    [data.interestRateFrequency, data.compoundFrequency, data.regularDepositFrequency]
+      .every(frequency => Object.hasOwn(timeHorizonToPeriods, frequency))
+  ) {
     return calculateFlexibleCompoundInterest(data);
   } else {
     throw new Error("Invalid Input");
@@ -177,32 +168,19 @@ export function convertToTableFormat(yearlyCompoundInterestData) {
     "Investment Value",
   ];
   const rows = [];
-  var previousYearInterest, previousYearDeposit;
+  let previousYearInterest = 0;
+  let previousYearDeposit = 0;
 
-  for (var yearData of yearlyCompoundInterestData["yearlyData"]) {
-    if (yearData["year"] == 1) {
-      var year = yearData["year"];
-      var yearDeposit = yearData["totalDeposits"];
-      var interestYear = yearData["interestAccrued"];
-      var totalDeposit =
-        yearData["initialInvestment"] + yearData["totalDeposits"];
-      var totalInterest = yearData["interestAccrued"];
-      var total = yearData["totalAmount"];
+  for (const yearData of yearlyCompoundInterestData.yearlyData) {
+    const year = yearData.year;
+    const yearDeposit = yearData.totalDeposits - previousYearDeposit;
+    const interestYear = yearData.interestAccrued - previousYearInterest;
+    const totalDeposit = yearData.initialInvestment + yearData.totalDeposits;
+    const totalInterest = yearData.interestAccrued;
+    const total = yearData.totalAmount;
 
-      previousYearInterest = interestYear;
-      previousYearDeposit = yearDeposit;
-    } else {
-      var year = yearData["year"];
-      var yearDeposit = yearData["totalDeposits"] - previousYearDeposit;
-      var interestYear = yearData["interestAccrued"] - previousYearInterest;
-      var totalDeposit =
-        yearData["initialInvestment"] + yearData["totalDeposits"];
-      var totalInterest = yearData["interestAccrued"];
-      var total = yearData["totalAmount"];
-
-      previousYearInterest = yearData["interestAccrued"];
-      previousYearDeposit = yearData["totalDeposits"];
-    }
+    previousYearInterest = yearData.interestAccrued;
+    previousYearDeposit = yearData.totalDeposits;
 
     const tableRow = [
       year,

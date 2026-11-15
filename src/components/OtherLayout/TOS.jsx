@@ -1,17 +1,13 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import termsData from "../../data/TOS.json";
 import { assets } from "../../assets/assets";
 import { setFavicon } from "../../scripts/setFavicon";
 import CalcHeader from "./CalcHeader";
 
 function TOS() {
-  const renderAnswer = (text) =>
-    text.split("\n").map((line, index) => (
-      <span key={index}>
-        {line}
-        <br />
-      </span>
-    ));
+  const renderAnswer = (text) => (
+    <span className="whitespace-pre-line">{text}</span>
+  );
 
   useEffect(() => {
     document.title = "Terms of Service";
@@ -28,8 +24,8 @@ function TOS() {
           Terms of Service
         </h1>
         <div className="space-y-8">
-          {termsData.map((section, index) => (
-            <div key={index}>
+          {termsData.map((section) => (
+            <div key={section.heading}>
               <h2 className="text-[#451e70] text-2xl font-semibold mb-4 text-center c-md:text-left">
                 {section.heading}
               </h2>

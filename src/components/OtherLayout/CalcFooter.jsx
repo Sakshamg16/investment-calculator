@@ -1,8 +1,9 @@
-import React from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { assets } from "../../assets/assets";
 
 function CalcFooter() {
+  const [year] = useState(() => new Date().getFullYear());
   return (
     <footer className="bg-[#451e70] text-[#e6ecf2] py-10 c-mob-xs:px-2 c-xs:px-6 mt-40">
       <div className="flex justify-between items-start">
@@ -24,7 +25,7 @@ function CalcFooter() {
             <span className="font-bold">feedback@investulator.com </span>
           </p>
           <p className="text-xs">
-            &copy; Copyright {new Date().getFullYear()} - All rights reserved.
+            &copy; Copyright {year} - All rights reserved.
           </p>
         </div>
 

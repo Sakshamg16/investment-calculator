@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import CompoundInterestInputs from "./CompoundInterestInputs";
 import CompoundInterestOutputs from "./CompoundInterestOutputs";
 import CalcHeader from "../OtherLayout/CalcHeader";

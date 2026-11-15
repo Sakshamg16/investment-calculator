@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import MortgageRepaymentInputs from "./MortgageRepaymentInputs";
 import CalcHeader from "../OtherLayout/CalcHeader";
 import PageTitle from "../OtherLayout/PageTitle";
@@ -48,7 +48,6 @@ function MortgageRepaymentMain() {
     }
   };
 
-  console.log(mortgageDetails);
 
   return (
     <div>
@@ -62,7 +61,7 @@ function MortgageRepaymentMain() {
           <MortgageRepaymentInputs
             setMortgageData={setMortgageData}
             scrollToResults={scrollToResults}
-            repayment={repayment}
+            setRepayment={setRepayment}
           />
           <MortgageRepaymentOutputs
             minimumRepayment={minimumRepayment}
@@ -76,6 +75,7 @@ function MortgageRepaymentMain() {
             colors={colors}
             calculateRef={calculateRef}
             setRepayment={setRepayment}
+            repayment={repayment}
           />
         </div>
         <TableDisplay

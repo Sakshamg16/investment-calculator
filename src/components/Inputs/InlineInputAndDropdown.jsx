@@ -1,4 +1,3 @@
-import React from "react";
 import CalcInput from "./CalcInput";
 import CalcDropDownMenu from "./CalcDropDownMenu";
 
@@ -17,7 +16,7 @@ function InlineInputAndDropdown({
   dropdownChange,
 }) {
   return (
-    <div class="flex items-end">
+    <div className="flex items-end">
       <CalcInput
         inputWidth={inputWidth}
         labelName={labelName}
@@ -29,6 +28,7 @@ function InlineInputAndDropdown({
         errorMessage={errorMessage}
       />
       <CalcDropDownMenu
+        ariaLabel={`${labelName.replace(/:$/, "")} frequency`}
         dropdownWidth={dropdownWidth}
         items={items}
         dropdownValue={dropdownValue}

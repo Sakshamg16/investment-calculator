@@ -1,5 +1,3 @@
-import React, { useState } from "react";
-
 function CalcSlider({
   startRange,
   endRange,
@@ -8,18 +6,10 @@ function CalcSlider({
   title,
   startValue,
 }) {
-  const [sliderValue, setSliderValue] = useState(startValue);
-
-  if (sliderValue > endRange) {
-    setSliderValue(endRange);
-  }
-  if (sliderValue < startRange) {
-    setSliderValue(startRange);
-  }
+  const sliderValue = Math.min(endRange, Math.max(startRange, startValue));
 
   const handleChange = (e) => {
     const value = Number(e.target.value);
-    setSliderValue(value);
     onChangeFunction(value);
   };
 
@@ -30,10 +20,12 @@ function CalcSlider({
       </p>
 
       <div
-        className="absolute bottom-8 transform -translate-x-1/2 px-2 py-1 bg-[#451e70] text-white rounded text-sm font-bold text-center pointer-events-none"
+        className="absolute bottom-8 transform -translate-x-1/2 px-2 py-1 bg-[#451e70] text-white rounded-sm text-sm font-bold text-center pointer-events-none"
         style={{
           left: `${
-            ((sliderValue - startRange) / (endRange - startRange)) * 100
+            endRange > startRange
+              ? ((sliderValue - startRange) / (endRange - startRange)) * 100
+              : 0
           }%`,
         }}
       >
@@ -43,12 +35,13 @@ function CalcSlider({
         <span className="text-sm text-gray-600">{startRange}</span>
         <input
           type="range"
+          aria-label={title}
           min={startRange}
           max={endRange}
           value={sliderValue}
           onChange={handleChange}
           style={{ background: sliderColor }}
-          className="appearance-none w-full h-2 rounded bg-gray-300 outline-none mx-4 cursor-pointer relative"
+          className="appearance-none w-full h-2 rounded-sm bg-gray-300 outline-hidden mx-4 cursor-pointer relative"
         />
 
         <span className="text-sm text-gray-600">{endRange}</span>

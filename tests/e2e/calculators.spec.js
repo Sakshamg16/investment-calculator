@@ -1,0 +1,91 @@
+import { test, expect } from '@playwright/test';
+
+// Keep smoke tests independent of analytics, font availability and network access.
+test.beforeEach(async ({ page }) => {
+  await page.route(/googletagmanager\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/, route => route.fulfill({ body: '' }));
+  page.on('pageerror', error => { throw error; });
+  page.on('console', message => {
+    if (message.type() === 'error') throw new Error(message.text());
+  });
+});
+
+test('home links open all calculators and terms', async ({ page }) => {
+  for (const [name, path] of [
+    ['Compound Interest', '/compound-interest-calculator'],
+    ['Property Growth', '/property-growth-calculator'],
+    ['Mortgage Repayment', '/mortgage-repayment-calculator'],
+  ]) {
+    await page.goto('/');
+    await page.getByRole('link').filter({ has: page.getByRole('heading', { name: new RegExp(name) }) }).click();
+    await expect(page).toHaveURL(new RegExp(path));
+    await expect(page.getByRole('heading', { name: new RegExp(`${name} Calculator`), level: 1 })).toBeVisible();
+    await expect(page.locator('canvas').first()).toBeVisible();
+    await expect(page.locator('table tbody tr').first()).toBeAttached();
+  }
+  await page.getByRole('link', { name: 'Terms of Service' }).click();
+  await expect(page.getByRole('heading', { name: 'Terms of Service', level: 1 })).toBeVisible();
+});
+
+test('compound calculator recalculates, validates and downloads CSV', async ({ page }) => {
+  await page.goto('/compound-interest-calculator');
+  await page.getByLabel('Initial Investment:', { exact: true }).fill('10000');
+  await page.getByLabel(/^Years:/).fill('5');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(page.locator('table tbody tr')).toHaveCount(5);
+  await expect(page.locator('table tbody tr').last()).toContainText('$14,176.25');
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download CSV' }).click();
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toBe('compound_interest_breakdown.csv');
+  const stream = await download.createReadStream();
+  let csv = '';
+  for await (const chunk of stream) csv += chunk.toString();
+  expect(csv).toContain('Year,Deposits,Accrued Interest');
+  expect(csv).toContain('"$14,176.25"');
+  await page.getByLabel(/^Years:/).fill('2.5');
+  await expect(page.getByRole('button', { name: 'Calculate', exact: true })).toBeDisabled();
+  await page.getByLabel(/^Years:/).fill('5');
+  await page.getByLabel('Interest Rate:', { exact: true }).fill('0');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(page.locator('table tbody tr').last()).toContainText('$10,000');
+  const faq = page.locator('#faq button').first();
+  await faq.click();
+  await expect(faq).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('mortgage offsets and repayment slider recalculate immediately', async ({ page }) => {
+  await page.goto('/mortgage-repayment-calculator');
+  await page.getByLabel(/^Offset Balance:/).fill('50000');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(page.locator('table tbody tr')).not.toHaveCount(30);
+  const before = await page.locator('table tbody tr').first().innerText();
+  await page.getByRole('slider').fill('6000.12');
+  await expect(page.locator('table tbody tr').first()).not.toHaveText(before);
+  await expect(page.getByRole('slider')).toHaveValue('6000.12');
+  await page.getByLabel('Repayment Frequency:', { exact: true }).selectOption('Weekly');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
+  await expect(page.getByRole('slider')).toHaveAttribute('aria-label', /^Weekly/);
+  await expect(page.locator('body')).not.toContainText('NaN');
+  await page.getByLabel(/^Loan Term:/).fill('0');
+  await expect(page.getByRole('button', { name: 'Calculate', exact: true })).toBeDisabled();
+});
+
+test('property advanced inputs, short terms and sliders stay synchronized', async ({ page }) => {
+  await page.goto('/property-growth-calculator');
+  const before = await page.locator('table tbody tr').first().innerText();
+  const repayment = page.getByRole('slider', { name: /Mortgage Repayment/ });
+  await repayment.fill('6000.12');
+  await expect(page.locator('table tbody tr').first()).not.toHaveText(before);
+  await expect(repayment).toHaveValue('6000.12');
+  await page.getByText('Advanced Details (Optional)', { exact: false }).click();
+  await page.getByLabel('Initial Offset Account Balance:', { exact: true }).fill('50000');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).last().click();
+  await expect(page.locator('body')).not.toContainText('NaN');
+  await page.getByLabel(/^Loan Term:/).fill('2');
+  await page.getByRole('button', { name: 'Calculate', exact: true }).first().click();
+  const timeframe = page.getByRole('slider', { name: 'Investment Timeframe (Years)' });
+  await expect(timeframe).toHaveValue('2');
+  await expect(page.locator('table tbody tr')).toHaveCount(2);
+  await page.getByLabel('Property Purchase Reason:').selectOption('Owner Occupied');
+  await expect(page.getByLabel(/^Weekly Rental Income:/)).toBeDisabled();
+});

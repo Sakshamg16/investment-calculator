@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  convertToTableFormat,
   downloadTableAsCSV,
 } from "../../scripts/compoundInterest";
 import CalcTable from "./CalcTable";
@@ -34,7 +33,7 @@ function TableDisplay({ data, convertingFunction, title, fileName }) {
             <FaDownload />
           </button>
           {showTooltip && (
-            <span className="absolute top-[85%] -translate-x-1/2 mt-3 bg-black text-white text-sm px-2 py-1 rounded-sm whitespace-nowrap opacity-90 shadow-md">
+            <span className="absolute top-[85%] -translate-x-1/2 mt-3 bg-black text-white text-sm px-2 py-1 rounded-xs whitespace-nowrap opacity-90 shadow-md">
               Download to CSV
             </span>
           )}

@@ -1,14 +1,13 @@
-import React from "react";
 import CalculatorContainer from "./CalculatorContainer"; 
 
 function CalculatorGrid({ calculators, title }) {
   return (
-    <div class="flex flex-col items-center bg-[#f9fafb] shadow-md rounded-lg p-8">
-      <h3 class="text-2xl font-bold text-black mb-16">{title}</h3>
-      <div class="flex flex-row justify-evenly w-full flex-wrap">
-        {calculators.map((calculator, index) => (
+    <div className="flex flex-col items-center bg-[#f9fafb] shadow-md rounded-lg p-8">
+      <h3 className="text-2xl font-bold text-black mb-16">{title}</h3>
+      <div className="flex flex-row justify-evenly w-full flex-wrap">
+        {calculators.map((calculator) => (
           <CalculatorContainer
-            key={index}
+            key={calculator.navigateTo}
             logoKey={calculator.logoKey}
             name={calculator.name}
             description={calculator.description}

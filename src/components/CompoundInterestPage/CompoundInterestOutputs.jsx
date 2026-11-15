@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { convertToStackedChartFormat } from "../../scripts/compoundInterest";
 import CalcStat from "../DataVisualisation/CalcStat";
 import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
@@ -18,7 +17,6 @@ function CompoundInterestOutputs({ compoundInterestYears, calculateRef }) {
   const total_interest =
     compoundInterestYears["yearlyData"].at(-1)["interestAccrued"];
 
-  var calc_stat_color = "#451e70";
 
   return (
     <div className="flex flex-col c-mob-xs:w-full c-lg:w-[65%]">

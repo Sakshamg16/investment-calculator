@@ -1,9 +1,7 @@
-import React, { useState } from "react";
 import CalcStat from "../DataVisualisation/CalcStat";
 import CalcStackedChart from "../DataVisualisation/CalcStackedChart";
 import CalcSlider from "../Inputs/CalcSlider";
 import { calculateMortgageDetails } from "../../scripts/propertyCalculations";
-import PropertyInputs from "../PropertyPage/PropertyInputs";
 
 function MortgageRepaymentOutputs({
   minimumRepayment,
@@ -17,6 +15,7 @@ function MortgageRepaymentOutputs({
   colors,
   calculateRef,
   setRepayment,
+  repayment,
 }) {
   var calc_stat_color = "#451e70";
   let maxRepayment = Math.round((minimumRepayment * 5) / 1000) * 1000;
@@ -41,7 +40,6 @@ function MortgageRepaymentOutputs({
     setMortgageData(mortgageData);
     setRepayment(value);
   };
-  console.log(loanTermTaken);
   return (
     <div className="flex flex-col w-full">
       <div
@@ -93,7 +91,7 @@ function MortgageRepaymentOutputs({
         sliderColor="#451e70"
         title={`${mortgageInputs["repaymentFrequency"]} Mortgage Repayment (starting at min)`}
         onChangeFunction={handleRepaymentChange}
-        startValue={Number(minimumRepayment)}
+        startValue={Math.max(minimumRepayment, repayment)}
       />
 
       <CalcStackedChart

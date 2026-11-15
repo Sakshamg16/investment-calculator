@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import PropertyInputAndResult from "./PropertyInputAndResult";
 import { setFavicon } from "../../scripts/setFavicon";
 import {
@@ -35,7 +35,6 @@ function PropertyMain() {
 
   const [propertyData, setPropertyData] = useState(initialPropertyData);
 
-  console.log(propertyData);
 
   let propertyInputData = propertyData["propertyInputData"];
   let propertyGrowthData = propertyData["propertyGrowthData"];
@@ -46,7 +45,7 @@ function PropertyMain() {
   const [timeframe, setTimeframe] = useState(10);
   const [newRepayment, setNewRepayment] = useState(minRepayment);
 
-  let loanTermTaken = propertyGrowthData[timeframe - 1].loanTermTaken.years;
+  const loanTermTaken = propertyGrowthData.length;
 
   let netProfit = propertyGrowthData[timeframe - 1].netProfit;
   let equityInProperty = propertyGrowthData[timeframe - 1].equityInProperty;
@@ -61,9 +60,8 @@ function PropertyMain() {
     setNewRepayment(value);
     let newPropertyGrowthData = calculatePropertyGrowth(
       propertyInputData,
-      newRepayment
+      value
     );
-    loanTermTaken = newPropertyGrowthData[0].loanTermTaken.years;
     let newPropertyData = {
       propertyInputData: propertyInputData,
       propertyGrowthData: newPropertyGrowthData,
@@ -88,7 +86,6 @@ function PropertyMain() {
 
   const calculators = [moneyGrowth, homeLoan, homeGrowth];
 
-  console.log(loanTermTaken);
 
   return (
     <div>
@@ -99,14 +96,16 @@ function PropertyMain() {
           subtitle="Plan smarter, invest better – understand how your property’s value can grow over time."
         />
         <PropertyInputAndResult
-          setPropertyData={setPropertyData}
+          setPropertyData={(data) => {
+            setPropertyData(data);
+            setNewRepayment(data.propertyGrowthData[0].minimumRepayment);
+          }}
           timeframe={timeframe}
           netProfit={netProfit}
           equityInProperty={equityInProperty}
           totalInterestPaid={totalInterestPaid}
           propertyPrice={propertyPrice}
           setTimeframe={setTimeframe}
-          currentRepayment={newRepayment}
         />
         <div className="flex c-mob-xs:flex-col c-lg:flex-row gap-12">
           <CalcSlider
@@ -115,7 +114,7 @@ function PropertyMain() {
             sliderColor="#451e70"
             title="Investment Timeframe (Years)"
             onChangeFunction={handleTimeframeChange}
-            startValue={10}
+            startValue={timeframe}
           />
           <CalcSlider
             startRange={Number(minRepayment)}
@@ -126,7 +125,7 @@ function PropertyMain() {
               " Mortgage Repayment (starting at min)"
             }
             onChangeFunction={handleRepaymentChange}
-            startValue={Number(minRepayment)}
+            startValue={Math.max(minRepayment, newRepayment)}
           />
         </div>
         <div className="w-full mt-20">

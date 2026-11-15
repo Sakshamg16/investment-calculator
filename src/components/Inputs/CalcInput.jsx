@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useId } from "react";
 
 function CalcInput({
   inputWidth,
@@ -11,7 +11,7 @@ function CalcInput({
   errorMessage,
   isDisabled = false,
 }) {
-  const [displayValue, setDisplayValue] = useState("");
+  const inputId = useId();
 
   const formatNumberWithCommas = (number) => {
     if (number === "") return "";
@@ -21,21 +21,19 @@ function CalcInput({
     return parts.length > 1 ? parts.join(".") : parts[0]; // Rejoin with decimal if present
   };
 
-  useEffect(() => {
-    setDisplayValue(formatNumberWithCommas(value));
-  }, [value]);
+  const displayValue = formatNumberWithCommas(value);
 
   const handleInputChange = (e) => {
     if (isDisabled) return;
     const rawInput = e.target.value.replace(/,/g, "");
     if (/^\d*\.?\d*$/.test(rawInput)) {
-      setDisplayValue(formatNumberWithCommas(rawInput));
       onChange(rawInput);
     }
   };
 
   const handleKeyDown = (e) => {
     if (isDisabled) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     const char = e.key;
     const allowedKeys = [
@@ -44,6 +42,10 @@ function CalcInput({
       "ArrowRight",
       "Tab",
       "Delete",
+      "Home",
+      "End",
+      "Enter",
+      "Escape",
     ];
     const isDigit = /^[0-9]$/.test(char);
 
@@ -58,7 +60,7 @@ function CalcInput({
 
   return (
     <div className="flex flex-col relative m-5">
-      <label htmlFor="inputField" className="mb-2 text-sm text-black">
+      <label htmlFor={inputId} className="mb-2 text-sm text-black">
         {labelName}{" "}
         {labelFaded && (
           <span className="ml-1 text-xs font-normal text-gray-500">
@@ -67,7 +69,7 @@ function CalcInput({
         )}
       </label>
       <div
-        className={`flex items-center relative border-2 border-[#451e70] rounded-lg shadow-sm bg-white p-2 ${
+        className={`flex items-center relative border-2 border-[#451e70] rounded-lg shadow-xs bg-white p-2 ${
           position === "left" ? "pr-4" : "pl-4"
         }`}
         style={{
@@ -80,8 +82,10 @@ function CalcInput({
         )}
         <input
           type="text"
-          id="inputField"
-          className={`flex-1 text-lg outline-none bg-transparent ${
+          id={inputId}
+          aria-invalid={!!errorMessage}
+          aria-describedby={errorMessage ? `${inputId}-error` : undefined}
+          className={`flex-1 text-lg outline-hidden bg-transparent ${
             position === "left" ? "pl-3" : "pr-3"
           }`}
           style={{
@@ -99,7 +103,7 @@ function CalcInput({
         )}
       </div>
       {errorMessage && (
-        <span className="absolute text-sm text-red-500 font-normal -bottom-6">
+        <span id={`${inputId}-error`} className="absolute text-sm text-red-500 font-normal -bottom-6">
           {errorMessage}
         </span>
       )}

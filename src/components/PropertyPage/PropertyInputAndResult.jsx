@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import PropertyInputs from "./PropertyInputs";
 import CalcStat from "../DataVisualisation/CalcStat";
 
@@ -9,13 +9,10 @@ function PropertyInputAndResult({
   equityInProperty,
   totalInterestPaid,
   propertyPrice,
-  currentRepayment,
   setTimeframe,
 }) {
   const calculateRef = useRef(null);
   const scrollToResults = () => {
-    console.log("yes scrolling");
-    console.log(calculateRef.current);
     if (calculateRef.current) {
       calculateRef.current.scrollIntoView({ behavior: "smooth" });
     }
@@ -25,7 +22,6 @@ function PropertyInputAndResult({
       <PropertyInputs
         setPropertyData={setPropertyData}
         scrollToResults={scrollToResults}
-        currentRepayment={currentRepayment}
         timeframe={timeframe}
         setTimeframe={setTimeframe}
       />

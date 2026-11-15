@@ -1,5 +1,3 @@
-import React from "react";
-
 function CalcButton({ color, onClick, width, height, text, disabled }) {
   return (
     <button
