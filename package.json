@@ -5,16 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run typecheck && vite build",
     "lint": "eslint . --max-warnings=0",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
     "test:e2e": "playwright test",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "check": "npm run format:check && npm run lint && npm run test:coverage && npm run build",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/scripts/*.js\" --test-coverage-include=\"src/validation/*.js\" --test-coverage-include=\"src/presentation/*.js\" --test-coverage-include=\"src/browser/*.js\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 tests/*.test.js"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/scripts/*.ts\" --test-coverage-include=\"src/validation/*.ts\" --test-coverage-include=\"src/presentation/*.ts\" --test-coverage-include=\"src/browser/*.ts\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 tests/*.test.js"
   },
   "dependencies": {
     "chart.js": "^4.6.1",
@@ -40,6 +40,7 @@
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8"
   },
   "engines": {

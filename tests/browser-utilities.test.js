@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { downloadTableAsCSV } from '../src/browser/downloadCsv.js';
-import { setFavicon } from '../src/scripts/setFavicon.js';
+import { downloadTableAsCSV } from '../src/browser/downloadCsv.ts';
+import { setFavicon } from '../src/scripts/setFavicon.ts';
 
 function documentStub(t, document) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'document');

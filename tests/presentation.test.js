@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { serializeCsv } from '../src/presentation/csv.js';
-import { formatCurrency } from '../src/presentation/currency.js';
+import { serializeCsv } from '../src/presentation/csv.ts';
+import { formatCurrency } from '../src/presentation/currency.ts';
 import {
   convertToTableFormat,
   convertToStackedChartFormat,
-} from '../src/presentation/compoundInterest.js';
-import { calculateCI } from '../src/scripts/compoundInterest.js';
-import { compoundDefaults } from '../src/data/defaults.js';
+} from '../src/presentation/compoundInterest.ts';
+import { calculateCI } from '../src/scripts/compoundInterest.ts';
+import { compoundDefaults } from '../src/data/defaults.ts';
 
 test('CSV escapes headers, quotes, commas and newlines without losing columns', () => {
   assert.equal(

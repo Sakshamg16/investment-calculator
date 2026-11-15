@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculateCI } from '../src/scripts/compoundInterest.js';
-import { convertToTableFormat } from '../src/presentation/compoundInterest.js';
+import { calculateCI } from '../src/scripts/compoundInterest.ts';
+import { convertToTableFormat } from '../src/presentation/compoundInterest.ts';
 import {
   calculateMortgageDetails,
   calculatePropertyGrowth,
-} from '../src/scripts/propertyCalculations.js';
-import { initialPropertyData } from '../src/data/initialData.js';
+} from '../src/scripts/propertyCalculations.ts';
+import { initialPropertyData } from '../src/data/initialData.ts';
 
 const compoundInputs = {
   initialInvestment: 10000,

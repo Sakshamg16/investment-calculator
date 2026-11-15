@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
 import react from '@eslint-react/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
@@ -17,8 +18,13 @@ export default defineConfig([
   },
   { files: ['*.config.js', 'tests/**/*.js'], languageOptions: { globals: globals.node } },
   {
-    files: ['src/**/*.{js,jsx}'],
-    extends: [react.configs.recommended, reactHooks.configs.flat.recommended],
+    files: ['src/**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      react.configs.recommended,
+      reactHooks.configs.flat.recommended,
+    ],
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },

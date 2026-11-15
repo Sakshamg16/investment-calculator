@@ -37,7 +37,7 @@ Build first with `npm run build` when running browser tests independently.
 | Presentation and utilities | Table columns and chart series; currency precision; CSV quoting and formula-text handling; download bytes, filenames, and cleanup; favicons.                                                  |
 | Browser smoke tests        | Navigation, recalculation, validation recovery, repayment/timeframe controls, advanced property fields, CSV download, keyboard entry, and basic accessibility on each route.                  |
 
-The unit tests are in `tests/*.test.js`. The browser tests are in `tests/e2e/` and run in desktop and mobile Chromium. They intentionally avoid exhaustive browser/viewport combinations, artificial network failures, and detailed visual snapshots.
+The unit tests are in `tests/*.test.js` and import the TypeScript modules directly using Node 24's built-in type stripping; no test transpiler is needed. Tests stay in JavaScript so invalid-input cases can exercise runtime validation. `npm run typecheck` checks all application `.ts` and `.tsx` files, and the production build also requires it to pass. The browser tests are in `tests/e2e/` and run in desktop and mobile Chromium. They intentionally avoid exhaustive browser/viewport combinations, artificial network failures, and detailed visual snapshots.
 
 ## Coverage and assertions
 

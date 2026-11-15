@@ -15,8 +15,9 @@ For larger features or changes to financial assumptions, open an issue describin
 ## Making changes
 
 - Keep calculation engines independent of React, DOM APIs, display formatting, and downloads.
-- Update the shared contracts in `src/types/calculations.d.ts` when inputs or results change. Keep runtime validation in `src/validation/` aligned with those contracts.
-- Use `src/data/defaults.js` for default inputs; initial results are calculated from them.
+- Write application code in TypeScript (`.ts` for logic, `.tsx` for React components). Keep strict checks passing without `any` or suppressed type errors.
+- Update input contracts in `src/types/calculations.ts` when inputs change; result types are inferred from the engines. Keep runtime validation in `src/validation/` aligned with those contracts.
+- Use `src/data/defaults.ts` for default inputs; initial results are calculated from them.
 - Preserve the existing visual design in maintenance changes. Discuss intentional design changes in the issue or pull request.
 - Keep commits focused and include `package-lock.json` when changing dependencies. Never commit generated builds, test reports, credentials, or real financial information.
 

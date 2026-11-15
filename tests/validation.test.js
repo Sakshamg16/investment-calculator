@@ -9,8 +9,8 @@ import {
   assertRepresentable,
   MAX_INPUT_AMOUNT,
   MAX_RESULT_AMOUNT,
-} from '../src/validation/calculators.js';
-import { compoundDefaults, mortgageDefaults, propertyDefaults } from '../src/data/defaults.js';
+} from '../src/validation/calculators.ts';
+import { compoundDefaults, mortgageDefaults, propertyDefaults } from '../src/data/defaults.ts';
 
 const specifications = [
   {

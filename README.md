@@ -41,7 +41,7 @@ Scenarios are held in page memory and are not saved across reloads. Amounts use 
 
 ## Development
 
-The app uses React, React Router, Vite, Tailwind CSS, and Chart.js. Financial engines are plain JavaScript with strict checked JSDoc and shared type definitions; presentation and browser operations live separately.
+The app uses TypeScript, React, React Router, Vite, Tailwind CSS, and Chart.js. Strict type checking covers all application code, including components, forms, calculation engines, and browser utilities. Shared input types and inferred result types keep the UI aligned with the engines; runtime validation still checks user input.
 
 | Command                 | Purpose                                                                             |
 | ----------------------- | ----------------------------------------------------------------------------------- |
@@ -50,10 +50,10 @@ The app uses React, React Router, Vite, Tailwind CSS, and Chart.js. Financial en
 | `npm run format`        | Apply the shared Prettier style.                                                    |
 | `npm run format:check`  | Check formatting without editing files.                                             |
 | `npm run lint`          | Run ESLint with zero warnings allowed.                                              |
-| `npm run typecheck`     | Check the calculation, validation, data, presentation, and browser modules.         |
+| `npm run typecheck`     | Check all application TypeScript and React components.                              |
 | `npm run test:coverage` | Run unit tests with coverage thresholds for the calculation and supporting modules. |
 | `npm test`              | Run calculation and presentation regression tests.                                  |
-| `npm run build`         | Build the production app into `dist/`.                                              |
+| `npm run build`         | Type-check and build the production app into `dist/`.                               |
 | `npm run preview`       | Preview an existing production build locally.                                       |
 | `npm run test:e2e`      | Run browser interaction and accessibility checks against the production build.      |
 

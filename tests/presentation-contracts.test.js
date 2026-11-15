@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { formatCurrency } from '../src/presentation/currency.js';
-import { serializeCsv } from '../src/presentation/csv.js';
+import { formatCurrency } from '../src/presentation/currency.ts';
+import { serializeCsv } from '../src/presentation/csv.ts';
 import {
   convertToTableFormat,
   convertToStackedChartFormat,
-} from '../src/presentation/compoundInterest.js';
+} from '../src/presentation/compoundInterest.ts';
 import {
   convertToMortgageTable,
   convertToPropertyTable,
   convertToIOData,
   convertToPIData,
   convertToCashflowData,
-} from '../src/presentation/property.js';
+} from '../src/presentation/property.ts';
 
 const propertyRow = Object.freeze({
   year: 2,

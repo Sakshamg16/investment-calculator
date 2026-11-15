@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calculateCI } from '../src/scripts/compoundInterest.js';
-import { calculateMortgageDetails } from '../src/scripts/mortgage.js';
-import { calculatePropertyGrowth } from '../src/scripts/propertyCalculations.js';
-import { compoundDefaults, mortgageDefaults, propertyDefaults } from '../src/data/defaults.js';
+import { calculateCI } from '../src/scripts/compoundInterest.ts';
+import { calculateMortgageDetails } from '../src/scripts/mortgage.ts';
+import { calculatePropertyGrowth } from '../src/scripts/propertyCalculations.ts';
+import { compoundDefaults, mortgageDefaults, propertyDefaults } from '../src/data/defaults.ts';
 import { near, assertFiniteTree } from './helpers/assertions.js';
 
 const frequencies = { Daily: 365, Weekly: 52, Fortnightly: 26, Monthly: 12, Yearly: 1 };
