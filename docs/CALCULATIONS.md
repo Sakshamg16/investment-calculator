@@ -17,6 +17,7 @@ Investulator is a deterministic scenario calculator, not a lender quote or a for
 - During interest-only years, only interest is paid. The displayed minimum is the subsequent principal-and-interest repayment, not an average over the entire loan. Custom principal repayments apply after the interest-only period.
 - Offset contributions are spread proportionally across repayment periods and added before interest is assessed. Interest applies to `max(loan balance - offset balance, 0)`; offset funds do not themselves repay principal.
 - A custom payment cannot be below the calculated minimum. The last installment is capped at the remaining debt plus interest. `repaymentAmount` is the scheduled payment; `finalRepayment` is the last installment.
+- Extra repayment interest savings compare against minimum repayments with the same loan terms and offset settings.
 - Offset savings compare the same custom payment with and without the offset. Duration and time saved are rounded to the nearest month and normalized to 0–11 months. `periodsUsed` retains the unrounded repayment-period count.
 - There are no lender fees, rate changes, actual-date interest accrual, redraws, or taxes. Switching repayment frequency recalculates the minimum; it does not assume an extra annual payment.
 
@@ -26,6 +27,7 @@ Investulator is a deterministic scenario calculator, not a lender quote or a for
 - The selected loan term doubles as the projection horizon. Property appreciation, rent, and ownership costs continue after early loan payoff. Every row represents a full year, even when the loan is repaid midway through that year.
 - **Equity** = property value minus remaining debt.
 - **Annual cost** = recurring ownership costs plus loan interest, with acquisition costs included in year one. Principal repayments purchase equity and are not included in economic costs.
+- **Average monthly cashflow** divides the selected year’s cashflow by 12. Upfront costs are included in year one and can make its average unusually low.
 - **Cashflow** = annual rental income minus annual costs minus principal repayments. Offset-account contributions remain the owner's cash and are not property expenses; a household liquidity budget would need to show those transfers separately.
 - **Net profit** = property appreciation plus cumulative rent minus cumulative economic costs. It excludes sale costs and tax. This is not an annualized investment return.
 - Rent, maintenance, rates, and other entered expenses remain constant. Appreciation may range from −100% to +100% annually. Owner-occupied properties ignore rent, rentvesting, land tax, and property-management fields; houses ignore strata fees.

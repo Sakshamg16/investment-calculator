@@ -77,9 +77,9 @@ test('property advanced inputs, short terms and sliders stay synchronized', asyn
     .innerText();
   await timeframe.fill('15');
   await expect(page.getByRole('heading', { name: 'Projection of 15 Years' })).toBeVisible();
-  await expect(page.getByText('Net Profit:', { exact: true }).locator('..')).toContainText(
-    year15Profit
-  );
+  await expect(
+    page.getByText('Net profit before tax and selling costs', { exact: true }).locator('..')
+  ).toContainText(year15Profit);
   await expect(page.locator('table tbody tr')).toHaveCount(30);
   const before = await page.locator('table tbody tr').first().innerText();
   const repayment = page.getByRole('slider', { name: /Mortgage Repayment/ });

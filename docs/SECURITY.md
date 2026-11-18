@@ -1,6 +1,6 @@
 # Security and deployment
 
-Investulator is a static client-side app. Financial inputs are validated before calculation, rendered as React text, and held only in memory. The existing Google Analytics tag in `index.html` remains enabled and can collect page/interaction metadata and set cookies. Calculator code does not send financial input values to it. Fonts are local and there is no application storage API. This describes the repository build; hosting providers may still keep access logs or inject their own scripts.
+Investulator is a static client-side app. Financial inputs are validated before calculation, rendered as React text, and held in memory during calculation. When you choose **Save baseline**, its inputs are stored on the current browser and can be removed with **Delete baseline**. The existing Google Analytics tag in `index.html` remains enabled and can collect page/interaction metadata and set cookies. Calculator code does not send financial input values to it. Fonts are local and there is no application storage API. This describes the repository build; hosting providers may still keep access logs or inject their own scripts.
 
 ## Browser policy
 

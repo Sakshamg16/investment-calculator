@@ -9,7 +9,7 @@ import {
   homeLoan,
   homeGrowth,
 } from '../../data/initialData.ts';
-import { convertToPIData, convertToMortgageTable } from '../../presentation/property.ts';
+import { convertToMortgageTable } from '../../presentation/property.ts';
 import MortgageRepaymentOutputs from './MortgageRepaymentOutputs.tsx';
 import TableDisplay from '../DataVisualisation/TableDisplay.tsx';
 import FAQSection from '../FAQ/FAQSection.tsx';
@@ -27,18 +27,8 @@ function MortgageRepaymentMain() {
   const calculateRef = useRef<HTMLDivElement>(null);
   const [mortgageData, setMortgageData] = useState(createInitialMortgageData);
   const mortgageDetails = mortgageData['mortgageDetails'];
-  const mortgageInputs = mortgageData['mortgageInputs'];
-  const loanTermTaken = Number(
-    (mortgageDetails.loanTermTaken.years + mortgageDetails.loanTermTaken.months / 12).toFixed(2)
-  );
-  const minimumRepayment = mortgageData['mortgageDetails']['minimumRepayment'];
-  const interestSaved = mortgageDetails['interestSaved'];
-  const timeSaved = mortgageDetails['timeSaved'];
+  const [repayment, setRepayment] = useState(mortgageDetails.minimumRepayment);
 
-  const [repayment, setRepayment] = useState(minimumRepayment);
-
-  const [labels, datasets] = convertToPIData(mortgageDetails);
-  const colors = ['#451e70', '#f50707'];
   const calculators = [moneyGrowth, homeGrowth, homeLoan];
 
   const scrollToResults = () => {
@@ -62,15 +52,8 @@ function MortgageRepaymentMain() {
             setRepayment={setRepayment}
           />
           <MortgageRepaymentOutputs
-            minimumRepayment={minimumRepayment}
-            loanTermTaken={loanTermTaken}
-            interestSaved={interestSaved}
-            timeSaved={timeSaved}
+            mortgageData={mortgageData}
             setMortgageData={setMortgageData}
-            mortgageInputs={mortgageInputs}
-            labels={labels}
-            datasets={datasets}
-            colors={colors}
             calculateRef={calculateRef}
             setRepayment={setRepayment}
             repayment={repayment}

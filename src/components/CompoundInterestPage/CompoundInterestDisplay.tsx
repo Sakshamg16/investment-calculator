@@ -26,7 +26,7 @@ function CompoundInterestDisplay() {
   }, []);
 
   const calculateRef = useRef<HTMLDivElement>(null);
-  const [compoundInterestYears, setCompoundInterestYears] = useState(createInitialCompoundData);
+  const [scenario, setScenario] = useState(createInitialCompoundData);
 
   const scrollToResults = () => {
     if (calculateRef.current) {
@@ -46,19 +46,13 @@ function CompoundInterestDisplay() {
         compounding made simple."
         />
         <div className="calculator-layout">
-          <CompoundInterestInputs
-            setCompoundInterestYears={setCompoundInterestYears}
-            scrollToResults={scrollToResults}
-          />
+          <CompoundInterestInputs setScenario={setScenario} scrollToResults={scrollToResults} />
 
-          <CompoundInterestOutputs
-            compoundInterestYears={compoundInterestYears}
-            calculateRef={calculateRef}
-          />
+          <CompoundInterestOutputs scenario={scenario} calculateRef={calculateRef} />
         </div>
 
         <TableDisplay
-          data={compoundInterestYears}
+          data={scenario.result}
           convertingFunction={convertToTableFormat}
           title="Yearly Investment Breakdown"
           fileName="compound_interest_breakdown.csv"

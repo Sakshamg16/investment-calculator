@@ -1,3 +1,8 @@
+import type { PropertyInputs, PropertyScenario } from '../../types/calculations.ts';
+import { parsePropertyInputs, validated } from '../../validation/calculators.ts';
+import { useSavedBaseline } from '../../hooks/useSavedBaseline.ts';
+import { averageMonthlyCashflow } from '../../presentation/scenarios.ts';
+import ScenarioComparison from '../Calculators/ScenarioComparison.tsx';
 import PropertyProjection from './PropertyProjection.tsx';
 import { useEffect, useState } from 'react';
 import PropertyInputAndResult from './PropertyInputAndResult.tsx';
@@ -27,8 +32,15 @@ function PropertyMain() {
 
   const [propertyData, setPropertyData] = useState(createInitialPropertyData);
 
-  const propertyInputData = propertyData['propertyInputData'];
-  const propertyGrowthData = propertyData['propertyGrowthData'];
+  const saved = useSavedBaseline<PropertyInputs, PropertyScenario>('property', (raw) => {
+    const inputs = validated(parsePropertyInputs(raw));
+    return {
+      propertyInputData: inputs,
+      propertyGrowthData: calculatePropertyGrowth(inputs, inputs.customMortgageRepayment),
+    };
+  });
+  const propertyInputData = propertyData.propertyInputData;
+  const propertyGrowthData = propertyData.propertyGrowthData;
 
   const minRepayment = propertyGrowthData[0]['minimumRepayment'];
   const maxRepayment = Math.max(minRepayment, Math.ceil((minRepayment * 4) / 1000) * 1000);
@@ -38,17 +50,23 @@ function PropertyMain() {
 
   const loanTermTaken = propertyGrowthData.length;
 
-  const netProfit = propertyGrowthData[timeframe - 1].netProfit;
-  const equityInProperty = propertyGrowthData[timeframe - 1].equityInProperty;
-  const totalInterestPaid = propertyGrowthData[timeframe - 1].totalInterestPaid;
-  const propertyPrice = propertyGrowthData[timeframe - 1].appreciatedPropertyPrice;
+  const { netProfit, equityInProperty, totalInterestPaid, appreciatedPropertyPrice, cashflow } =
+    propertyGrowthData[timeframe - 1];
+  const baseline = saved.baseline;
+  const sameDollarBasis = baseline?.propertyInputData.inflation === propertyInputData.inflation;
+  const year = Math.min(timeframe, baseline?.propertyGrowthData.length ?? timeframe);
+  const prior = baseline?.propertyGrowthData[year - 1];
+  const current = propertyGrowthData[year - 1];
 
   const handleTimeframeChange = (value: number) => {
     setTimeframe(value);
   };
   const handleRepaymentChange = (value: number) => {
     setNewRepayment(value);
-    const newPropertyGrowthData = calculatePropertyGrowth(propertyInputData, value);
+    const newPropertyGrowthData = calculatePropertyGrowth(
+      propertyInputData,
+      value === minRepayment ? null : value
+    );
     const newPropertyData = {
       propertyInputData: propertyInputData,
       propertyGrowthData: newPropertyGrowthData,
@@ -79,7 +97,9 @@ function PropertyMain() {
           netProfit={netProfit}
           equityInProperty={equityInProperty}
           totalInterestPaid={totalInterestPaid}
-          propertyPrice={propertyPrice}
+          propertyPrice={appreciatedPropertyPrice}
+          monthlyCashflow={averageMonthlyCashflow(cashflow)}
+          adjustedForInflation={propertyInputData.inflation === 'Yes'}
           setTimeframe={setTimeframe}
         />
         <div className="grid min-w-0 grid-cols-1 gap-12 wide:grid-cols-2">
@@ -102,6 +122,47 @@ function PropertyMain() {
             startValue={Math.max(minRepayment, newRepayment)}
           />
         </div>
+        <ScenarioComparison
+          comparison={
+            prior
+              ? {
+                  description: sameDollarBasis
+                    ? `Both scenarios at year ${year}${year < timeframe ? ' (the last year in the saved baseline)' : ''}. Profit excludes tax and selling costs.`
+                    : 'The scenarios use different dollar bases. Use the same inflation setting to compare.',
+                  rows: sameDollarBasis
+                    ? [
+                        {
+                          label: 'Monthly cashflow',
+                          baseline: averageMonthlyCashflow(prior.cashflow),
+                          current: averageMonthlyCashflow(current.cashflow),
+                        },
+                        {
+                          label: 'Equity',
+                          baseline: prior.equityInProperty,
+                          current: current.equityInProperty,
+                        },
+                        {
+                          label: 'Profit before tax and selling costs',
+                          baseline: prior.netProfit,
+                          current: current.netProfit,
+                        },
+                      ]
+                    : [],
+                }
+              : undefined
+          }
+          onSave={() =>
+            saved.save(
+              {
+                ...propertyInputData,
+                customMortgageRepayment: newRepayment === minRepayment ? null : newRepayment,
+              },
+              propertyData
+            )
+          }
+          onDelete={saved.remove}
+          status={saved.message}
+        />
         <PropertyProjection propertyData={propertyData} />
         <div className="w-full mt-20">
           <FAQSection data={PropertyGrowthFAQData} />

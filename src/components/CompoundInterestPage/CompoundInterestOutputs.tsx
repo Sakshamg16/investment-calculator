@@ -1,17 +1,40 @@
 import type { Ref } from 'react';
-import type { CompoundResult } from '../../types/calculations.ts';
+import type { CompoundInputs, CompoundScenario } from '../../types/calculations.ts';
 interface CompoundInterestOutputsProps {
-  compoundInterestYears: CompoundResult;
+  scenario: CompoundScenario;
   calculateRef: Ref<HTMLDivElement>;
 }
 import { convertToStackedChartFormat } from '../../presentation/compoundInterest.ts';
 import CalcStat from '../DataVisualisation/CalcStat.tsx';
+import { useSavedBaseline } from '../../hooks/useSavedBaseline.ts';
+import { calculateCI } from '../../scripts/compoundInterest.ts';
+import { parseCompoundInputs, validated } from '../../validation/calculators.ts';
+import ScenarioComparison from '../Calculators/ScenarioComparison.tsx';
 import CalcStackedChart from '../DataVisualisation/CalcStackedChart.tsx';
 
-function CompoundInterestOutputs({
-  compoundInterestYears,
-  calculateRef,
-}: CompoundInterestOutputsProps) {
+function CompoundInterestOutputs({ scenario, calculateRef }: CompoundInterestOutputsProps) {
+  const { inputs, result: compoundInterestYears } = scenario;
+  const saved = useSavedBaseline<CompoundInputs, CompoundScenario>('compound', (raw) => {
+    const inputs = validated(parseCompoundInputs(raw));
+    return { inputs, result: calculateCI(inputs) };
+  });
+  const baseline = saved.baseline;
+  const year = Math.min(inputs.years, baseline?.inputs.years ?? inputs.years);
+  const prior = baseline?.result.yearlyData[year - 1];
+  const current = compoundInterestYears.yearlyData[year - 1];
+  const comparison = prior &&
+    baseline && {
+      description: `Both scenarios at the end of year ${year}. Baseline term ${baseline.inputs.years} yr · Current term ${inputs.years} yr.`,
+      rows: [
+        { label: 'Investment value', baseline: prior.totalAmount, current: current.totalAmount },
+        {
+          label: 'Interest earned',
+          baseline: prior.interestAccrued,
+          current: current.interestAccrued,
+        },
+      ],
+    };
+
   const graphData = convertToStackedChartFormat(compoundInterestYears);
   const labels = graphData[0];
   const datasets = graphData[1];
@@ -34,6 +57,18 @@ function CompoundInterestOutputs({
         <CalcStat label="Total Deposits:" text={total_deposits} />
       </div>
 
+      <p className="mb-4 text-sm text-gray-700">
+        Projected after {inputs.years} {inputs.years === 1 ? 'year' : 'years'} at a constant rate,
+        before tax and fees. Values are in future dollars.
+      </p>
+      <div className="mb-5">
+        <ScenarioComparison
+          comparison={comparison}
+          onSave={() => saved.save(inputs, scenario)}
+          onDelete={saved.remove}
+          status={saved.message}
+        />
+      </div>
       <CalcStackedChart
         labels={labels}
         datasets={datasets}

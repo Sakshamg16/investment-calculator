@@ -1,45 +1,53 @@
 import type { Ref } from 'react';
-import type { MortgageInputs, MortgageResult, MortgageScenario } from '../../types/calculations.ts';
-import type { ChartSeries } from '../../types/presentation.ts';
+import type {
+  MortgageOptions,
+  MortgageResult,
+  MortgageScenario,
+} from '../../types/calculations.ts';
+import CalcStat from '../DataVisualisation/CalcStat.tsx';
+import CalcStackedChart from '../DataVisualisation/CalcStackedChart.tsx';
+import CalcSlider from '../Inputs/CalcSlider.tsx';
+import { calculateMortgageDetails } from '../../scripts/mortgage.ts';
+import { parseMortgageInputs, validated } from '../../validation/calculators.ts';
+import { useSavedBaseline } from '../../hooks/useSavedBaseline.ts';
+import { convertToPIData } from '../../presentation/property.ts';
+import { formatCurrency } from '../../presentation/currency.ts';
+import { formatPayoffChange, formatPayoffTime } from '../../presentation/scenarios.ts';
+import ScenarioComparison from '../Calculators/ScenarioComparison.tsx';
+
 interface MortgageRepaymentOutputsProps {
-  minimumRepayment: number;
-  loanTermTaken: number;
-  interestSaved: number;
-  timeSaved: MortgageResult['timeSaved'];
-  mortgageInputs: MortgageInputs;
+  mortgageData: MortgageScenario;
   setMortgageData: (data: MortgageScenario) => void;
-  labels: string[];
-  datasets: ChartSeries[];
-  colors: string[];
   calculateRef: Ref<HTMLDivElement>;
   setRepayment: (repayment: number) => void;
   repayment: number;
 }
-import CalcStat from '../DataVisualisation/CalcStat.tsx';
-import CalcStackedChart from '../DataVisualisation/CalcStackedChart.tsx';
-import CalcSlider from '../Inputs/CalcSlider.tsx';
-import { calculateMortgageDetails } from '../../scripts/propertyCalculations.ts';
+
+function payoffMonths({ loanTermTaken }: MortgageResult) {
+  return loanTermTaken.years * 12 + loanTermTaken.months;
+}
 
 function MortgageRepaymentOutputs({
-  minimumRepayment,
-  loanTermTaken,
-  interestSaved,
-  timeSaved,
-  mortgageInputs,
+  mortgageData,
   setMortgageData,
-  labels,
-  datasets,
-  colors,
   calculateRef,
   setRepayment,
   repayment,
 }: MortgageRepaymentOutputsProps) {
+  const { mortgageInputs, mortgageDetails } = mortgageData;
+  const { minimumRepayment, interestSaved, interestSavedVsMinimum, totalInterestPaid, timeSaved } =
+    mortgageDetails;
+  const [labels, datasets] = convertToPIData(mortgageDetails);
+  const saved = useSavedBaseline<MortgageOptions, MortgageResult>('mortgage', (raw) =>
+    calculateMortgageDetails(validated(parseMortgageInputs(raw)))
+  );
+  const baseline = saved.baseline;
   const maxRepayment = Math.max(minimumRepayment, Math.ceil((minimumRepayment * 5) / 1000) * 1000);
 
   const handleRepaymentChange = (value: number) => {
     const mortgageDetails = calculateMortgageDetails({
       ...mortgageInputs,
-      customMortgageRepayment: value,
+      customMortgageRepayment: value === minimumRepayment ? null : value,
     });
     const mortgageData = {
       mortgageInputs: mortgageInputs,
@@ -56,10 +64,13 @@ function MortgageRepaymentOutputs({
         ref={calculateRef}
       >
         <CalcStat
-          label={`Net ${mortgageInputs['repaymentFrequency']}  Minimum Mortgage Repayment:`}
+          label={`Minimum ${mortgageInputs.repaymentFrequency.toLowerCase()} repayment:`}
           text={minimumRepayment}
         />
-        <CalcStat label="Years left till Loan Paid off:" altText={loanTermTaken} />
+        <CalcStat
+          label="Time to pay off:"
+          altText={formatPayoffTime(payoffMonths(mortgageDetails))}
+        />
         <CalcStat label="Interest saved using Offset Account:" text={interestSaved} />
         <CalcStat
           label="Time Saved using Offset Account:"
@@ -83,10 +94,67 @@ function MortgageRepaymentOutputs({
         startValue={Math.max(minimumRepayment, repayment)}
       />
 
+      <div className="mb-5 space-y-4">
+        <div className="rounded-xl bg-[#f9fafb] p-4 text-sm text-gray-700">
+          <dl className="flex flex-wrap gap-x-8 gap-y-3">
+            <div>
+              <dt>Total interest paid</dt>
+              <dd className="font-bold text-[#451e70]">{formatCurrency(totalInterestPaid)}</dd>
+            </div>
+            <div>
+              <dt>Interest saved vs minimum repayments</dt>
+              <dd className="font-bold text-[#451e70]">{formatCurrency(interestSavedVsMinimum)}</dd>
+            </div>
+          </dl>
+          <p className="mt-2">
+            Extra repayment savings use the same offset settings in both scenarios. Offset savings
+            above compare the same repayment with and without the offset.
+          </p>
+          <p className="mt-1">
+            Assumes a constant rate and excludes lender fees. With an interest-only period, the
+            minimum shown applies after that period.
+          </p>
+        </div>
+        <ScenarioComparison
+          comparison={
+            baseline
+              ? {
+                  description:
+                    'Each scenario includes interest over its full payoff period. Payoff times are rounded to the nearest month.',
+                  rows: [
+                    {
+                      label: 'Total interest',
+                      baseline: baseline.totalInterestPaid,
+                      current: totalInterestPaid,
+                    },
+                    {
+                      label: 'Time to pay off',
+                      baseline: payoffMonths(baseline),
+                      current: payoffMonths(mortgageDetails),
+                      format: formatPayoffTime,
+                      formatChange: formatPayoffChange,
+                    },
+                  ],
+                }
+              : undefined
+          }
+          onSave={() =>
+            saved.save(
+              {
+                ...mortgageInputs,
+                customMortgageRepayment: repayment === minimumRepayment ? null : repayment,
+              },
+              mortgageDetails
+            )
+          }
+          onDelete={saved.remove}
+          status={saved.message}
+        />
+      </div>
       <CalcStackedChart
         labels={labels}
         datasets={datasets}
-        colors={colors}
+        colors={['#451e70', '#f50707']}
         x_title="Years"
         height="35rem"
         title="Principal vs Interest paid over the Years"

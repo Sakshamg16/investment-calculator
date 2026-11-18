@@ -35,9 +35,10 @@ If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and `nvm use`
 2. Enter your scenario, checking the units and frequencies beside each field. Optional blank amounts are treated as zero; invalid entries display an error and prevent calculation.
 3. Select **Calculate** to update the results. Property acquisition costs, ongoing expenses, and offset settings are under **Advanced Details**.
 4. Explore the available repayment and timeframe sliders, then inspect the charts and annual table. A new mortgage or property calculation resets the repayment slider to that scenario's minimum.
-5. Use the table's CSV download to inspect or compare results in a spreadsheet.
+5. Select **Save baseline**, then run a different scenario to compare the results. Use **Replace baseline** or **Delete baseline** to manage the saved comparison.
+6. Use the table's CSV download to inspect results in a spreadsheet.
 
-Scenarios are held in page memory and are not saved across reloads. Amounts use a dollar symbol; the app does not convert currencies. Keep all amounts in one currency.
+One baseline per calculator is saved in this browser and survives a reload. Your current inputs reset when you reopen a calculator. Savings and property comparisons use a year available in both scenarios. Amounts use a dollar symbol; the app does not convert currencies. Keep all amounts in one currency.
 
 ## Development
 
@@ -117,7 +118,7 @@ The default build assumes the site is served at the domain root. A subdirectory 
 
 ### Security and privacy
 
-Financial calculations run locally and inputs stay in page memory. The existing Google Analytics tag remains in `index.html`; it can collect page/interaction metadata and set analytics cookies. Replace its measurement ID for your own deployment. There is no application storage API or third-party font request. Roboto Mono is bundled locally under its [SIL Open Font License](public/roboto-mono-license.txt).
+Financial calculations run locally. Choosing **Save baseline** stores the applied inputs in this browser. The existing Google Analytics tag remains in `index.html`; it can collect page/interaction metadata and set analytics cookies. Replace its measurement ID for your own deployment. There is no application storage API or third-party font request. Roboto Mono is bundled locally under its [SIL Open Font License](public/roboto-mono-license.txt).
 
 Production builds include a content security policy and generate `dist/_headers` for Netlify and Cloudflare Pages. Other hosts need equivalent response headers, particularly the framing restrictions that cannot be set through HTML. Hashed assets can be cached for a year; keep `index.html` revalidated so users receive new releases. See [security and deployment notes](docs/SECURITY.md) for the policy, verification, and limits.
 
@@ -135,10 +136,10 @@ The calculators use constant rates and evenly spaced periods, not actual calenda
 
 Potential contributions include:
 
-- Side-by-side scenarios on the same horizon and monthly budget.
+- Compare investing, buying, and renting on the same horizon and monthly budget.
 - Low, central, and high assumptions for returns, rates, rent, and vacancy.
 - More complete ownership costs and an investment horizon independent of the loan term.
-- Saving and sharing scenarios, plus working backward from a savings or debt-free target.
+- Share scenarios and work backward from a savings or debt-free target.
 
 These are ideas for discussion, not existing features or a committed release schedule.
 

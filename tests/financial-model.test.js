@@ -199,6 +199,23 @@ for (const [repaymentFrequency, count] of Object.entries(repayments)) {
   }
 }
 
+test('mortgage: extra repayment savings hold the offset settings fixed', () => {
+  const options = { ...mortgageDefaults, initialOffset: 50000, offsetPayment: 200 };
+  const minimum = calculateMortgageDetails(options);
+  const extra = calculateMortgageDetails({ ...options, customMortgageRepayment: 4500 });
+  const withoutOffset = calculateMortgageDetails({
+    ...options,
+    initialOffset: 0,
+    offsetPayment: 0,
+    customMortgageRepayment: 4500,
+  });
+
+  assert.equal(minimum.interestSavedVsMinimum, 0);
+  near(extra.interestSavedVsMinimum, minimum.totalInterestPaid - extra.totalInterestPaid);
+  near(extra.interestSaved, withoutOffset.totalInterestPaid - extra.totalInterestPaid);
+  assert.ok(extra.interestSavedVsMinimum > 0);
+});
+
 test('mortgage: offset deposits precede interest and final payment is capped', () => {
   const result = calculateMortgageDetails({
     ...mortgageDefaults,

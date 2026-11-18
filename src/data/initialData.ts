@@ -1,4 +1,8 @@
-import type { MortgageScenario, PropertyScenario } from '../types/calculations.ts';
+import type {
+  CompoundScenario,
+  MortgageScenario,
+  PropertyScenario,
+} from '../types/calculations.ts';
 import { calculateCI } from '../scripts/compoundInterest.ts';
 import {
   calculateMortgageDetails,
@@ -14,8 +18,8 @@ export function createInitialMortgageData(): MortgageScenario {
   };
 }
 
-export function createInitialCompoundData() {
-  return calculateCI(compoundDefaults);
+export function createInitialCompoundData(): CompoundScenario {
+  return { inputs: compoundDefaults, result: calculateCI(compoundDefaults) };
 }
 
 export function createInitialPropertyData(): PropertyScenario {

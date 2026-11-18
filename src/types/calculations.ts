@@ -33,7 +33,7 @@ export interface MortgageInputs {
 export interface MortgageOptions extends MortgageInputs {
   customMortgageRepayment?: number | null;
 }
-export interface PropertyInputs extends MortgageInputs {
+export interface PropertyInputs extends MortgageOptions {
   propertyPurchaseReason: 'Investment' | 'Owner Occupied';
   propertyType: 'House' | 'Townhouse' | 'Apartment/Unit';
   propertyPrice: number;
@@ -56,6 +56,10 @@ export interface PropertyInputs extends MortgageInputs {
 // Derive result contracts from the engines so projections and UI stay in sync.
 export type CompoundResult = ReturnType<typeof calculateCI>;
 export type MortgageResult = ReturnType<typeof calculateMortgageDetails>;
+export interface CompoundScenario {
+  inputs: CompoundInputs;
+  result: CompoundResult;
+}
 export interface MortgageScenario {
   mortgageInputs: MortgageInputs;
   mortgageDetails: MortgageResult;

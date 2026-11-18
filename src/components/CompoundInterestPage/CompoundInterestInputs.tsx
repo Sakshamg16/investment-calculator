@@ -1,6 +1,6 @@
-import type { CompoundResult } from '../../types/calculations.ts';
+import type { CompoundScenario } from '../../types/calculations.ts';
 interface CompoundInterestInputsProps {
-  setCompoundInterestYears: (result: CompoundResult) => void;
+  setScenario: (scenario: CompoundScenario) => void;
   scrollToResults: () => void;
 }
 import { useCalculatorForm } from '../../hooks/useCalculatorForm.ts';
@@ -12,10 +12,7 @@ import InlineInputAndDropdown from '../Inputs/InlineInputAndDropdown.tsx';
 import CalcButton from '../Inputs/CalcButton.tsx';
 import { calculateCI } from '../../scripts/compoundInterest.ts';
 
-function CompoundInterestInputs({
-  setCompoundInterestYears,
-  scrollToResults,
-}: CompoundInterestInputsProps) {
+function CompoundInterestInputs({ setScenario, scrollToResults }: CompoundInterestInputsProps) {
   const { values, setField, validation, calculate, calculationError } = useCalculatorForm(
     { ...compoundDefaults, regularDeposits: '', annualDepositIncrease: '' },
     parseCompoundInputs
@@ -38,7 +35,7 @@ function CompoundInterestInputs({
   const calculateCompoundInterest = () => {
     const compoundInterestYears = calculate(calculateCI);
     if (compoundInterestYears === null) return;
-    setCompoundInterestYears(compoundInterestYears);
+    setScenario({ inputs: validation.data, result: compoundInterestYears });
     if (scrollToResults) {
       scrollToResults();
     }

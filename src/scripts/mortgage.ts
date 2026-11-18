@@ -95,8 +95,13 @@ export function calculateMortgageDetails(options: MortgageOptions) {
     input.initialOffset || input.offsetPayment
       ? amortize({ ...input, initialOffset: 0, offsetPayment: 0 })
       : withOffset;
+  const atMinimum =
+    input.customMortgageRepayment == null
+      ? withOffset
+      : amortize({ ...input, customMortgageRepayment: null });
   return {
     ...withOffset,
+    interestSavedVsMinimum: roundMoney(atMinimum.totalInterestPaid - withOffset.totalInterestPaid),
     interestSaved: roundMoney(withoutOffset.totalInterestPaid - withOffset.totalInterestPaid),
     timeSaved: duration(
       ((withoutOffset.periodsUsed - withOffset.periodsUsed) * 12) /
