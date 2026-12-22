@@ -1,5 +1,6 @@
 import type { PropertyInputsProps } from './PropertyInputs.tsx';
 interface PropertyInputAndResultProps extends Omit<PropertyInputsProps, 'scrollToResults'> {
+  timeframe: number;
   netProfit: number;
   equityInProperty: number;
   totalInterestPaid: number;
@@ -7,7 +8,7 @@ interface PropertyInputAndResultProps extends Omit<PropertyInputsProps, 'scrollT
   monthlyCashflow: number;
   adjustedForInflation: boolean;
 }
-import { useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import PropertyInputs from './PropertyInputs.tsx';
 import { formatCurrency } from '../../presentation/currency.ts';
 import CalcStat from '../DataVisualisation/CalcStat.tsx';
@@ -21,25 +22,19 @@ function PropertyInputAndResult({
   propertyPrice,
   monthlyCashflow,
   adjustedForInflation,
-  setTimeframe,
 }: PropertyInputAndResultProps) {
   const calculateRef = useRef<HTMLDivElement>(null);
-  const scrollToResults = () => {
+  const scrollToResults = useCallback(() => {
     if (calculateRef.current) {
       calculateRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
   return (
     <div className="property-layout my-6 wide:mx-6 mb-0">
-      <PropertyInputs
-        setPropertyData={setPropertyData}
-        scrollToResults={scrollToResults}
-        timeframe={timeframe}
-        setTimeframe={setTimeframe}
-      />
+      <PropertyInputs setPropertyData={setPropertyData} scrollToResults={scrollToResults} />
       <div className="flex min-w-0 w-full flex-col gap-5" ref={calculateRef}>
         <h3 className="ml-4 text-[#451e70] font-bold text-left text-2xl ">
-          Projection of {timeframe} Years
+          Projection of {timeframe} {timeframe === 1 ? 'Year' : 'Years'}
         </h3>
         <div className="rounded-xl bg-[#f9fafb] p-4 text-sm text-gray-700">
           <p className="font-bold text-[#451e70]">

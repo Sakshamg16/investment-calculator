@@ -3,7 +3,6 @@ import RouteErrorBoundary from './components/OtherLayout/RouteErrorBoundary.tsx'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from './components/OtherLayout/ScrollToTop.tsx';
 import LandingPage from './components/LandingPage.tsx';
-import './index.css';
 
 const CompoundInterestDisplay = lazy(
   () => import('./components/CompoundInterestPage/CompoundInterestDisplay.tsx')

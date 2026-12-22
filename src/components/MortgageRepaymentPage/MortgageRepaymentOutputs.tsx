@@ -19,8 +19,6 @@ interface MortgageRepaymentOutputsProps {
   mortgageData: MortgageScenario;
   setMortgageData: (data: MortgageScenario) => void;
   calculateRef: Ref<HTMLDivElement>;
-  setRepayment: (repayment: number) => void;
-  repayment: number;
 }
 
 function payoffMonths({ loanTermTaken }: MortgageResult) {
@@ -31,12 +29,11 @@ function MortgageRepaymentOutputs({
   mortgageData,
   setMortgageData,
   calculateRef,
-  setRepayment,
-  repayment,
 }: MortgageRepaymentOutputsProps) {
   const { mortgageInputs, mortgageDetails } = mortgageData;
   const { minimumRepayment, interestSaved, interestSavedVsMinimum, totalInterestPaid, timeSaved } =
     mortgageDetails;
+  const repayment = mortgageDetails.repaymentAmount;
   const [labels, datasets] = convertToPIData(mortgageDetails);
   const saved = useSavedBaseline<MortgageOptions, MortgageResult>('mortgage', (raw) =>
     calculateMortgageDetails(validated(parseMortgageInputs(raw)))
@@ -45,17 +42,13 @@ function MortgageRepaymentOutputs({
   const maxRepayment = Math.max(minimumRepayment, Math.ceil((minimumRepayment * 5) / 1000) * 1000);
 
   const handleRepaymentChange = (value: number) => {
-    const mortgageDetails = calculateMortgageDetails({
-      ...mortgageInputs,
-      customMortgageRepayment: value === minimumRepayment ? null : value,
+    setMortgageData({
+      mortgageInputs,
+      mortgageDetails: calculateMortgageDetails({
+        ...mortgageInputs,
+        customMortgageRepayment: value === minimumRepayment ? null : value,
+      }),
     });
-    const mortgageData = {
-      mortgageInputs: mortgageInputs,
-      mortgageDetails: mortgageDetails,
-    };
-
-    setMortgageData(mortgageData);
-    setRepayment(value);
   };
   return (
     <div className="flex min-w-0 w-full flex-col">
@@ -86,12 +79,13 @@ function MortgageRepaymentOutputs({
       </div>
 
       <CalcSlider
-        startRange={Number(minimumRepayment)}
-        endRange={Number(maxRepayment)}
+        startRange={minimumRepayment}
+        step={0.01}
+        endRange={maxRepayment}
         sliderColor="#451e70"
         title={`${mortgageInputs['repaymentFrequency']} Mortgage Repayment (starting at min)`}
         onChangeFunction={handleRepaymentChange}
-        startValue={Math.max(minimumRepayment, repayment)}
+        startValue={repayment}
       />
 
       <div className="mb-5 space-y-4">

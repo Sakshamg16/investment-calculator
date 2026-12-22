@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useCallback, useState, useRef, useEffect } from 'react';
 import MortgageRepaymentInputs from './MortgageRepaymentInputs.tsx';
 import CalcHeader from '../OtherLayout/CalcHeader.tsx';
 import PageTitle from '../OtherLayout/PageTitle.tsx';
@@ -29,16 +29,15 @@ function MortgageRepaymentMain() {
   }, []);
   const calculateRef = useRef<HTMLDivElement>(null);
   const [mortgageData, setMortgageData] = useState(createInitialMortgageData);
-  const mortgageDetails = mortgageData['mortgageDetails'];
-  const [repayment, setRepayment] = useState(mortgageDetails.minimumRepayment);
+  const { mortgageDetails } = mortgageData;
 
   const calculators = [moneyGrowth, homeGrowth, homeLoan];
 
-  const scrollToResults = () => {
+  const scrollToResults = useCallback(() => {
     if (calculateRef.current) {
       calculateRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  };
+  }, []);
 
   return (
     <div>
@@ -52,14 +51,11 @@ function MortgageRepaymentMain() {
           <MortgageRepaymentInputs
             setMortgageData={setMortgageData}
             scrollToResults={scrollToResults}
-            setRepayment={setRepayment}
           />
           <MortgageRepaymentOutputs
             mortgageData={mortgageData}
             setMortgageData={setMortgageData}
             calculateRef={calculateRef}
-            setRepayment={setRepayment}
-            repayment={repayment}
           />
         </div>
         <TableDisplay

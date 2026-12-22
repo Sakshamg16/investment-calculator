@@ -1,6 +1,7 @@
 import type { ChangeEvent } from 'react';
 interface CalcSliderProps {
   startRange: number;
+  step?: number;
   endRange: number;
   sliderColor: string;
   onChangeFunction: (value: number) => void;
@@ -9,6 +10,7 @@ interface CalcSliderProps {
 }
 function CalcSlider({
   startRange,
+  step = 1,
   endRange,
   sliderColor,
   onChangeFunction,
@@ -44,6 +46,7 @@ function CalcSlider({
           type="range"
           aria-label={title}
           min={startRange}
+          step={step}
           max={endRange}
           disabled={endRange <= startRange}
           value={sliderValue}

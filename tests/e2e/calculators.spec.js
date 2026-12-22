@@ -58,6 +58,8 @@ test('mortgage offsets and repayment slider recalculate immediately', async ({ p
   await page.getByRole('slider').fill('6000.12');
   await expect(page.locator('table tbody tr').first()).not.toHaveText(before);
   await expect(page.getByRole('slider')).toHaveValue('6000.12');
+  await page.getByRole('slider').fill('6000.37');
+  await expect(page.getByRole('slider')).toHaveValue('6000.37');
   await page.getByLabel('Repayment Frequency:', { exact: true }).selectOption('Weekly');
   await page.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(page.getByRole('slider')).toHaveAttribute('aria-label', /^Weekly/);
@@ -124,6 +126,8 @@ test('property validation handles cash purchases and invalid advanced amounts', 
   await page.getByText('Advanced Details (Optional)', { exact: false }).click();
   await page.getByLabel('Initial Offset Account Balance:', { exact: true }).fill('.');
   await expect(page.getByRole('button', { name: 'Calculate', exact: true }).last()).toBeDisabled();
+  await page.getByRole('button', { name: /Advanced Details/ }).click();
+  await expect(page.getByRole('alert')).toContainText('Open Advanced Details');
 });
 
 test('numeric entry keeps decimal digits and permits keyboard editing', async ({ page }) => {

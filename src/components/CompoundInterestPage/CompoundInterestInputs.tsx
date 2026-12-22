@@ -4,7 +4,7 @@ interface CompoundInterestInputsProps {
   scrollToResults: () => void;
 }
 import { useCalculatorForm } from '../../hooks/useCalculatorForm.ts';
-import { parseCompoundInputs } from '../../validation/calculators.ts';
+import { frequencies, parseCompoundInputs } from '../../validation/calculators.ts';
 import { compoundDefaults } from '../../data/defaults.ts';
 import CalcInput from '../Inputs/CalcInput.tsx';
 import CalcDropDownMenu from '../Inputs/CalcDropDownMenu.tsx';
@@ -29,8 +29,7 @@ function CompoundInterestInputs({ setScenario, scrollToResults }: CompoundIntere
   } = values;
   const errors = validation.errors;
 
-  const interest_rate_frequencies = ['Daily', 'Weekly', 'Fortnightly', 'Monthly', 'Yearly'];
-  const compound_frequencies = ['Daily', 'Monthly', 'Yearly'];
+  const compoundFrequencies = ['Daily', 'Monthly', 'Yearly'];
 
   const calculateCompoundInterest = () => {
     const compoundInterestYears = calculate(calculateCI);
@@ -55,7 +54,7 @@ function CompoundInterestInputs({ setScenario, scrollToResults }: CompoundIntere
         dropdownLabel="Interest Rate Frequency:"
         icon="%"
         position="right"
-        items={interest_rate_frequencies}
+        items={frequencies}
         value={interestRate}
         errorMessage={errors.interestRate}
         onChange={(value) => setField('interestRate', value)}
@@ -63,7 +62,7 @@ function CompoundInterestInputs({ setScenario, scrollToResults }: CompoundIntere
         dropdownChange={(e) => setField('interestRateFrequency', e.target.value)}
       />
       <CalcDropDownMenu
-        items={compound_frequencies}
+        items={compoundFrequencies}
         dropdownLabel="Compound Frequency:"
         dropdownValue={compoundFrequency}
         dropdownChange={(e) => setField('compoundFrequency', e.target.value)}
@@ -81,7 +80,7 @@ function CompoundInterestInputs({ setScenario, scrollToResults }: CompoundIntere
         labelFaded="(Optional)"
         position="left"
         icon="$"
-        items={interest_rate_frequencies}
+        items={frequencies}
         value={regularDeposits}
         errorMessage={errors.regularDeposits}
         onChange={(value) => setField('regularDeposits', value)}

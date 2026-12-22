@@ -35,26 +35,19 @@ function CompoundInterestOutputs({ scenario, calculateRef }: CompoundInterestOut
       ],
     };
 
-  const graphData = convertToStackedChartFormat(compoundInterestYears);
-  const labels = graphData[0];
-  const datasets = graphData[1];
-  const colors = ['#451e70', '#008080', '#F5B041'];
-
-  const total_amount = compoundInterestYears['yearlyData'].at(-1)?.totalAmount;
-  const initial_investment = compoundInterestYears['yearlyData'].at(-1)?.initialInvestment;
-  const total_deposits = compoundInterestYears['yearlyData'].at(-1)?.totalDeposits;
-  const total_interest = compoundInterestYears['yearlyData'].at(-1)?.interestAccrued;
-
+  const [labels, datasets] = convertToStackedChartFormat(compoundInterestYears);
+  const { totalAmount, initialInvestment, totalDeposits, interestAccrued } =
+    compoundInterestYears.yearlyData[inputs.years - 1];
   return (
     <div className="flex min-w-0 w-full flex-col">
       <div
         className="grid grid-cols-1 wide:grid-cols-2 justify-evenly gap-5 mb-5 items-stretch"
         ref={calculateRef}
       >
-        <CalcStat label="Investment Value:" text={total_amount} />
-        <CalcStat label="Accrued Interest:" text={total_interest} />
-        <CalcStat label="Initial Investment:" text={initial_investment} />
-        <CalcStat label="Total Deposits:" text={total_deposits} />
+        <CalcStat label="Investment Value:" text={totalAmount} />
+        <CalcStat label="Accrued Interest:" text={interestAccrued} />
+        <CalcStat label="Initial Investment:" text={initialInvestment} />
+        <CalcStat label="Total Deposits:" text={totalDeposits} />
       </div>
 
       <p className="mb-4 text-sm text-gray-700">
@@ -72,7 +65,7 @@ function CompoundInterestOutputs({ scenario, calculateRef }: CompoundInterestOut
       <CalcStackedChart
         labels={labels}
         datasets={datasets}
-        colors={colors}
+        colors={['#451e70', '#008080', '#F5B041']}
         x_title="Years"
         y_title="Investment Value"
         height="26rem"

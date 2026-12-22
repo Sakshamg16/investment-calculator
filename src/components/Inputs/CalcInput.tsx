@@ -48,6 +48,8 @@ function CalcInput({
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (isDisabled) return;
     const rawInput = event.target.value.replace(/,/g, '');
+    // Bound formatting work on pasted input without truncating an amount.
+    if (rawInput.length > 32) return;
     const pattern = allowNegative ? /^-?\d*\.?\d*$/ : /^\d*\.?\d*$/;
     if (pattern.test(rawInput)) {
       pendingCaretRef.current = event.target.value

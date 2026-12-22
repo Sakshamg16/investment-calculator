@@ -4,7 +4,7 @@ import { useSavedBaseline } from '../../hooks/useSavedBaseline.ts';
 import { averageMonthlyCashflow } from '../../presentation/scenarios.ts';
 import ScenarioComparison from '../Calculators/ScenarioComparison.tsx';
 import PropertyProjection from './PropertyProjection.tsx';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import PropertyInputAndResult from './PropertyInputAndResult.tsx';
 import { setFavicon } from '../../scripts/setFavicon.ts';
 import { calculatePropertyGrowth } from '../../scripts/propertyCalculations.ts';
@@ -42,16 +42,16 @@ function PropertyMain() {
       propertyGrowthData: calculatePropertyGrowth(inputs),
     };
   });
-  const propertyInputData = propertyData.propertyInputData;
-  const propertyGrowthData = propertyData.propertyGrowthData;
+  const { propertyInputData, propertyGrowthData } = propertyData;
 
-  const minRepayment = propertyGrowthData[0]['minimumRepayment'];
+  const minRepayment = propertyGrowthData[0].minimumRepayment;
   const maxRepayment = Math.max(minRepayment, Math.ceil((minRepayment * 4) / 1000) * 1000);
 
   const [timeframe, setTimeframe] = useState(10);
-  const [newRepayment, setNewRepayment] = useState(minRepayment);
-
-  const loanTermTaken = propertyGrowthData.length;
+  const applyScenario = useCallback((scenario: PropertyScenario) => {
+    setPropertyData(scenario);
+    setTimeframe((year) => Math.min(year, scenario.propertyGrowthData.length));
+  }, []);
 
   const { netProfit, equityInProperty, totalInterestPaid, appreciatedPropertyPrice, cashflow } =
     propertyGrowthData[timeframe - 1];
@@ -61,24 +61,15 @@ function PropertyMain() {
   const prior = baseline?.propertyGrowthData[year - 1];
   const current = propertyGrowthData[year - 1];
 
-  const handleTimeframeChange = (value: number) => {
-    setTimeframe(value);
-  };
   const handleRepaymentChange = (value: number) => {
-    setNewRepayment(value);
-    const newPropertyGrowthData = calculatePropertyGrowth(
-      propertyInputData,
-      value === minRepayment ? null : value
-    );
-    const newPropertyData = {
-      propertyInputData: propertyInputData,
-      propertyGrowthData: newPropertyGrowthData,
+    const inputs = {
+      ...propertyInputData,
+      customMortgageRepayment: value === minRepayment ? null : value,
     };
-    setPropertyData(newPropertyData);
-    const newTimeframe = newPropertyGrowthData.length;
-    if (newTimeframe <= timeframe) {
-      setTimeframe(newTimeframe);
-    }
+    setPropertyData({
+      propertyInputData: inputs,
+      propertyGrowthData: calculatePropertyGrowth(inputs),
+    });
   };
 
   const calculators = [moneyGrowth, homeLoan, homeGrowth];
@@ -92,10 +83,7 @@ function PropertyMain() {
           subtitle="Plan smarter, invest better – understand how your property’s value can grow over time."
         />
         <PropertyInputAndResult
-          setPropertyData={(data) => {
-            setPropertyData(data);
-            setNewRepayment(data.propertyGrowthData[0].minimumRepayment);
-          }}
+          setPropertyData={applyScenario}
           timeframe={timeframe}
           netProfit={netProfit}
           equityInProperty={equityInProperty}
@@ -103,26 +91,26 @@ function PropertyMain() {
           propertyPrice={appreciatedPropertyPrice}
           monthlyCashflow={averageMonthlyCashflow(cashflow)}
           adjustedForInflation={propertyInputData.inflation === 'Yes'}
-          setTimeframe={setTimeframe}
         />
         <div className="grid min-w-0 grid-cols-1 gap-12 wide:grid-cols-2">
           <CalcSlider
             startRange={1}
-            endRange={Number(loanTermTaken)}
+            endRange={propertyGrowthData.length}
             sliderColor="#451e70"
             title="Investment Timeframe (Years)"
-            onChangeFunction={handleTimeframeChange}
+            onChangeFunction={setTimeframe}
             startValue={timeframe}
           />
           <CalcSlider
-            startRange={Number(minRepayment)}
-            endRange={Number(maxRepayment)}
+            startRange={minRepayment}
+            step={0.01}
+            endRange={maxRepayment}
             sliderColor="#451e70"
             title={
               propertyInputData['repaymentFrequency'] + ' Mortgage Repayment (starting at min)'
             }
             onChangeFunction={handleRepaymentChange}
-            startValue={Math.max(minRepayment, newRepayment)}
+            startValue={propertyInputData.customMortgageRepayment ?? minRepayment}
           />
         </div>
         <ScenarioComparison
@@ -154,15 +142,7 @@ function PropertyMain() {
                 }
               : undefined
           }
-          onSave={() =>
-            saved.save(
-              {
-                ...propertyInputData,
-                customMortgageRepayment: newRepayment === minRepayment ? null : newRepayment,
-              },
-              propertyData
-            )
-          }
+          onSave={() => saved.save(propertyInputData, propertyData)}
           onDelete={saved.remove}
           status={saved.message}
         />

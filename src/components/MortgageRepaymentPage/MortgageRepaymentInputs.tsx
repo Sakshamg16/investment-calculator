@@ -1,21 +1,24 @@
+import { memo } from 'react';
 import type { MortgageScenario } from '../../types/calculations.ts';
 interface MortgageRepaymentInputsProps {
   setMortgageData: (data: MortgageScenario) => void;
   scrollToResults: () => void;
-  setRepayment: (repayment: number) => void;
 }
 import { useCalculatorForm } from '../../hooks/useCalculatorForm.ts';
-import { parseMortgageInputs } from '../../validation/calculators.ts';
+import {
+  parseMortgageInputs,
+  repaymentFrequencies,
+  repaymentTypes,
+} from '../../validation/calculators.ts';
 import { mortgageDefaults } from '../../data/defaults.ts';
 import CalcInput from '../Inputs/CalcInput.tsx';
 import CalcDropDownMenu from '../Inputs/CalcDropDownMenu.tsx';
 import CalcButton from '../Inputs/CalcButton.tsx';
-import { calculateMortgageDetails } from '../../scripts/propertyCalculations.ts';
+import { calculateMortgageDetails } from '../../scripts/mortgage.ts';
 
 function MortgageRepaymentInputs({
   setMortgageData,
   scrollToResults,
-  setRepayment,
 }: MortgageRepaymentInputsProps) {
   const { values, setField, validation, calculate, calculationError } = useCalculatorForm(
     { ...mortgageDefaults, initialOffset: '', offsetPayment: '' },
@@ -33,15 +36,6 @@ function MortgageRepaymentInputs({
   } = values;
   const errors = validation.errors;
 
-  const repayment_types = [
-    '1 year Interest only',
-    '2 year Interest only',
-    '3 year Interest only',
-    'Principal and Interest',
-  ];
-
-  const repayment_frequncy_items = ['Weekly', 'Fortnightly', 'Monthly'];
-
   const processMortgageRepaymentData = () => {
     const data = validation.data;
     const mortgageDetails = calculate(calculateMortgageDetails);
@@ -51,7 +45,6 @@ function MortgageRepaymentInputs({
       mortgageDetails: mortgageDetails,
     };
     setMortgageData(mortgageData);
-    setRepayment(mortgageDetails.minimumRepayment);
     if (scrollToResults) {
       scrollToResults();
     }
@@ -85,13 +78,13 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('interestRate', value)}
       />
       <CalcDropDownMenu
-        items={repayment_types}
+        items={repaymentTypes}
         dropdownLabel="Repayment Type:"
         dropdownValue={repaymentType}
         dropdownChange={(e) => setField('repaymentType', e.target.value)}
       />
       <CalcDropDownMenu
-        items={repayment_frequncy_items}
+        items={repaymentFrequencies}
         dropdownLabel="Repayment Frequency:"
         dropdownValue={repaymentFrequency}
         dropdownChange={(e) => setField('repaymentFrequency', e.target.value)}
@@ -115,7 +108,7 @@ function MortgageRepaymentInputs({
         onChange={(value) => setField('offsetPayment', value)}
       />
       <CalcDropDownMenu
-        items={repayment_frequncy_items}
+        items={repaymentFrequencies}
         dropdownLabel="Offset Repayment Frequency:"
         dropdownValue={offsetFrequency}
         dropdownChange={(e) => setField('offsetFrequency', e.target.value)}
@@ -136,4 +129,4 @@ function MortgageRepaymentInputs({
   );
 }
 
-export default MortgageRepaymentInputs;
+export default memo(MortgageRepaymentInputs);

@@ -3,24 +3,21 @@ import type { PropertyScenario } from '../../types/calculations.ts';
 export interface PropertyInputsProps {
   setPropertyData: (data: PropertyScenario) => void;
   scrollToResults: () => void;
-  timeframe: number;
-  setTimeframe: (timeframe: number) => void;
 }
 import { useCalculatorForm } from '../../hooks/useCalculatorForm.ts';
-import { parsePropertyInputs } from '../../validation/calculators.ts';
+import {
+  parsePropertyInputs,
+  repaymentFrequencies,
+  repaymentTypes,
+} from '../../validation/calculators.ts';
 import { propertyDefaults } from '../../data/defaults.ts';
-import { useState, useId } from 'react';
+import { memo, useState, useId } from 'react';
 import CalcInput from '../Inputs/CalcInput.tsx';
 import CalcDropDownMenu from '../Inputs/CalcDropDownMenu.tsx';
 import CalcButton from '../Inputs/CalcButton.tsx';
 import { calculatePropertyGrowth } from '../../scripts/propertyCalculations.ts';
 
-function PropertyInputs({
-  setPropertyData,
-  scrollToResults,
-  timeframe,
-  setTimeframe,
-}: PropertyInputsProps) {
+function PropertyInputs({ setPropertyData, scrollToResults }: PropertyInputsProps) {
   const advancedId = useId();
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
 
@@ -69,9 +66,22 @@ function PropertyInputs({
     offsetFrequency,
   } = values;
   const errors = validation.errors;
+  const advancedError = [
+    'stampDuty',
+    'lmi',
+    'solicitorFees',
+    'landTax',
+    'quarterlyRates',
+    'quarterlyStrata',
+    'propertyMaintenanceFees',
+    'propertyManagerFees',
+    'homeInsurance',
+    'initialOffset',
+    'offsetPayment',
+  ].some((field) => errors[field]);
 
-  const onlyInvestment = propertyPurchaseReason === 'Owner Occupied';
-  const noPayStrata = propertyType === 'House';
+  const ownerOccupied = propertyPurchaseReason === 'Owner Occupied';
+  const isHouse = propertyType === 'House';
 
   const handlePurchaseReasonChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const reason = event.target.value;
@@ -92,29 +102,13 @@ function PropertyInputs({
 
   const property_purchase_reason_items = ['Owner Occupied', 'Investment'];
   const property_type_items = ['Apartment/Unit', 'Townhouse', 'House'];
-  const repayment_frequncy_items = ['Weekly', 'Fortnightly', 'Monthly'];
-  const repayment_types = [
-    '1 year Interest only',
-    '2 year Interest only',
-    '3 year Interest only',
-    'Principal and Interest',
-  ];
   const inflation_values = ['Yes', 'No'];
 
   const processPropertyData = () => {
     const data = validation.data;
     const propertyGrowthData = calculate(calculatePropertyGrowth);
     if (propertyGrowthData === null) return;
-    const propertyData = {
-      propertyInputData: data,
-      propertyGrowthData: propertyGrowthData,
-    };
-
-    setPropertyData(propertyData);
-    const newTimeframe = propertyGrowthData.length;
-    if (newTimeframe <= timeframe) {
-      setTimeframe(newTimeframe);
-    }
+    setPropertyData({ propertyInputData: data, propertyGrowthData });
     setIsAdvancedOpen(false);
     if (scrollToResults) scrollToResults();
   };
@@ -167,13 +161,13 @@ function PropertyInputs({
               dropdownLabel="Repayment Type:"
               dropdownValue={repaymentType}
               dropdownChange={(e) => setField('repaymentType', e.target.value)}
-              items={repayment_types}
+              items={repaymentTypes}
             />
             <CalcDropDownMenu
               dropdownLabel="Repayment Frequency:"
               dropdownValue={repaymentFrequency}
               dropdownChange={(e) => setField('repaymentFrequency', e.target.value)}
-              items={repayment_frequncy_items}
+              items={repaymentFrequencies}
             />
             <CalcInput
               labelName="Loan Term:"
@@ -201,7 +195,7 @@ function PropertyInputs({
               value={rentalIncome}
               errorMessage={errors.rentalIncome}
               onChange={(value) => setField('rentalIncome', value)}
-              isDisabled={onlyInvestment}
+              isDisabled={ownerOccupied}
             />
             <CalcInput
               labelName="Weekly Rent Paid by You:"
@@ -211,7 +205,7 @@ function PropertyInputs({
               value={rentPaid}
               errorMessage={errors.rentPaid}
               onChange={(value) => setField('rentPaid', value)}
-              isDisabled={onlyInvestment}
+              isDisabled={ownerOccupied}
             />
             <CalcDropDownMenu
               dropdownLabel="Inflation (3% p.a.):"
@@ -260,6 +254,12 @@ function PropertyInputs({
             ▼
           </span>
         </button>
+
+        {!isAdvancedOpen && advancedError && (
+          <p role="alert" className="text-center text-sm text-red-700">
+            Open Advanced Details to correct the highlighted fields.
+          </p>
+        )}
 
         {/* Advanced Input Section */}
         <div
@@ -321,7 +321,7 @@ function PropertyInputs({
               value={landTax}
               errorMessage={errors.landTax}
               onChange={(value) => setField('landTax', value)}
-              isDisabled={onlyInvestment}
+              isDisabled={ownerOccupied}
             />
             <CalcInput
               labelName="Quarterly Rates:"
@@ -338,7 +338,7 @@ function PropertyInputs({
               value={quarterlyStrata}
               errorMessage={errors.quarterlyStrata}
               onChange={(value) => setField('quarterlyStrata', value)}
-              isDisabled={noPayStrata}
+              isDisabled={isHouse}
             />
             <CalcInput
               labelName="Annual Property Maintenance Fees:"
@@ -355,7 +355,7 @@ function PropertyInputs({
               value={propertyManagerFees}
               errorMessage={errors.propertyManagerFees}
               onChange={(value) => setField('propertyManagerFees', value)}
-              isDisabled={onlyInvestment}
+              isDisabled={ownerOccupied}
             />
             <CalcInput
               labelName="Annual Home Insurance:"
@@ -385,7 +385,7 @@ function PropertyInputs({
               dropdownLabel="Offset Repayment Frequency:"
               dropdownValue={offsetFrequency}
               dropdownChange={(e) => setField('offsetFrequency', e.target.value)}
-              items={repayment_frequncy_items}
+              items={repaymentFrequencies}
             />
           </div>
 
@@ -410,4 +410,4 @@ function PropertyInputs({
   );
 }
 
-export default PropertyInputs;
+export default memo(PropertyInputs);
