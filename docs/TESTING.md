@@ -47,7 +47,7 @@ This is not a whole-app coverage score. React components and hooks are checked t
 
 ## CI and debugging
 
-CI runs the same commands after a clean install. Browser tests use local assets and fail on unexpected browser errors. A focused responsive check verifies that resizing preserves input focus and caret position, and that narrow layouts contain large results, validation messages, and scrollable tables. A compact security check verifies the production policy, response headers, absence of inline scripts and third-party requests, and removal of footer feedback text. CI also rejects high or critical dependency advisories. A single retry helps diagnose failures; a retry-only pass still fails CI so flaky tests remain visible.
+CI runs the same commands after a clean install. The workflow runs on pushes to main and pull requests from maintainers or automation. It does not deploy the app. Browser tests use local assets and fail on unexpected browser errors. A focused responsive check verifies that resizing preserves input focus and caret position, and that narrow layouts contain large results, validation messages, and scrollable tables. A compact security check verifies the production policy, response headers, absence of inline scripts and third-party requests, and removal of footer feedback text. CI also rejects high or critical dependency advisories. A single retry helps diagnose failures; a retry-only pass still fails CI so flaky tests remain visible.
 
 Failures retain screenshots and traces in `test-results/`, and CI uploads them with its HTML report. Inspect a trace with:
 
