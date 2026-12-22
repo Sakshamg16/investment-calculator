@@ -151,7 +151,7 @@ function MortgageRepaymentOutputs({
         colors={['#451e70', '#f50707']}
         x_title="Years"
         height="35rem"
-        title="Principal vs Interest paid over the Years"
+        title="Cumulative principal and interest paid"
         stacked_title=" Total Paid"
       />
     </div>

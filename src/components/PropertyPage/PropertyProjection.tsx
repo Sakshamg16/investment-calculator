@@ -48,7 +48,7 @@ const PropertyProjection = memo(function PropertyProjection({
           colors={PIColors}
           x_title="Years"
           height="44rem"
-          title="Principal vs Interest paid over the Years"
+          title="Cumulative principal and interest paid"
           stacked_title=" Total Paid"
         />
       </div>

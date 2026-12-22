@@ -51,6 +51,8 @@ function CalcLineChart({
   };
 
   const options: ChartOptions<'line'> = {
+    // A pending opening animation can overwrite a rapid recalculation.
+    animation: false,
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -124,7 +126,6 @@ function CalcLineChart({
       }}
     >
       <Line
-        updateMode="none"
         data={chartData}
         options={options}
         role="img"

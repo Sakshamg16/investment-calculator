@@ -109,7 +109,7 @@ function CalcStackedChart({
     tension: 0.2,
     type: 'line',
     stack: 'total',
-    order: 1, // Ensures the line and its points appear on top of the bars
+    order: -1, // Higher-order datasets are drawn first, behind the line.
   };
 
   const data: ChartData<MixedChart, number[], string> = {
@@ -118,6 +118,8 @@ function CalcStackedChart({
   };
 
   const options: ChartOptions<MixedChart> = {
+    // A pending opening animation can overwrite a rapid recalculation.
+    animation: false,
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
@@ -149,7 +151,6 @@ function CalcStackedChart({
         padding: 10,
         displayColors: true,
         callbacks: {
-          title: (tooltipItems) => `${tooltipItems[0].label}`,
           label: (context) => {
             const label = context.dataset.label || '';
             const value = typeof context.raw === 'number' ? context.raw.toLocaleString() : '';
@@ -187,10 +188,6 @@ function CalcStackedChart({
         },
       },
     },
-    animation: {
-      duration: 1000,
-      easing: 'easeInOutQuad',
-    },
     hover: {
       mode: 'nearest',
       intersect: true,
@@ -205,7 +202,6 @@ function CalcStackedChart({
       }}
     >
       <Chart
-        updateMode="none"
         type="bar"
         data={data}
         options={options}
