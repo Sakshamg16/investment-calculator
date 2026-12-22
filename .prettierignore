@@ -4,5 +4,3 @@ test-results/
 playwright-report/
 package-lock.json
 *.svg
-src/data/notes.md
-src/data/tasks.md

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -22,6 +23,7 @@ const securityHeaders = {
 };
 
 export default defineConfig({
+  build: { license: { fileName: 'third-party-licenses.md' } },
   plugins: [
     react(),
     tailwindcss(),
@@ -39,6 +41,11 @@ export default defineConfig({
         ];
       },
       generateBundle() {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'LICENSE.txt',
+          source: readFileSync(new URL('./LICENSE', import.meta.url)),
+        });
         // Netlify and Cloudflare Pages read this; other hosts need equivalent headers.
         this.emitFile({
           type: 'asset',

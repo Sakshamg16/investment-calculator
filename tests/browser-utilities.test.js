@@ -88,6 +88,7 @@ for (const hasExisting of [true, false]) {
     });
     setFavicon('/icon.svg');
     assert.equal(link.href, '/icon.svg');
+    assert.equal(link.type, 'image/svg+xml');
     assert.equal(link.rel, 'shortcut icon');
     assert.deepEqual(appended, [link]);
   });

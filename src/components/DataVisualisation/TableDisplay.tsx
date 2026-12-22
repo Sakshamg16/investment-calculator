@@ -7,7 +7,6 @@ interface TableDisplayProps<T> {
 }
 import { downloadTableAsCSV } from '../../browser/downloadCsv.ts';
 import CalcTable from './CalcTable.tsx';
-import { FaDownload } from 'react-icons/fa'; // FontAwesome Download Icon
 
 function TableDisplay<T>({ data, convertingFunction, title, fileName }: TableDisplayProps<T>) {
   const tableData = convertingFunction(data);
@@ -28,7 +27,19 @@ function TableDisplay<T>({ data, convertingFunction, title, fileName }: TableDis
             onClick={handleDownloadCSV}
             aria-label="Download CSV"
           >
-            <FaDownload />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+            </svg>
           </button>
           <span
             aria-hidden="true"
