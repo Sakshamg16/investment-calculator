@@ -1,0 +1,10 @@
+[
+  {
+    "question": "What happens if I pay more than the minimum?",
+    "answer": "The extra amount reduces your outstanding principal. Use the repayment slider to see how much earlier you could pay off your loan and how much interest you could save. During an interest-only period, the slider sets the payment that begins after that period."
+  },
+  {
+    "question": "How does changing the repayment frequency affect my loan?",
+    "answer": "The calculator divides the annual rate into 12 monthly, 26 fortnightly or 52 weekly periods. It recalculates the minimum payment for the same term each time.\\n\\nPaying half a monthly amount every fortnight would add up to 13 monthly payments in a year. To model that extra payment, choose fortnightly and adjust the slider."
+  }
+]

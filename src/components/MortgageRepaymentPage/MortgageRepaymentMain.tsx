@@ -14,10 +14,13 @@ import MortgageRepaymentOutputs from './MortgageRepaymentOutputs.tsx';
 import TableDisplay from '../DataVisualisation/TableDisplay.tsx';
 import FAQSection from '../FAQ/FAQSection.tsx';
 import CalculatorGrid from '../Calculators/CalculatorGrid.tsx';
-import MortgageRepaymentFAQData from '../../data/MortgageRepaymentFAQData.json';
+import mortgageFaq from '../../data/MortgageRepaymentFAQData.json';
+import repaymentFaq from '../../data/repaymentFAQData.json';
 import { assets } from '../../assets/assets.ts';
 import { setFavicon } from '../../scripts/setFavicon.ts';
 import CalcFooter from '../OtherLayout/CalcFooter.tsx';
+
+const mortgageQuestions = [...repaymentFaq, ...mortgageFaq];
 
 function MortgageRepaymentMain() {
   useEffect(() => {
@@ -65,7 +68,7 @@ function MortgageRepaymentMain() {
           title="Yearly Repayment Breakdown"
           fileName="mortgage_repayment_breakdown.csv"
         />
-        <FAQSection data={MortgageRepaymentFAQData} />
+        <FAQSection data={mortgageQuestions} />
         <CalculatorGrid calculators={calculators} title="Calculators that might interest you" />
       </div>
       <CalcFooter />

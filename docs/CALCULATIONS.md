@@ -23,10 +23,10 @@ Investulator is a deterministic scenario calculator, not a lender quote or a for
 
 ## Property
 
-- Borrowed amount is derived from price minus deposit. A zero deposit and an entirely cash-funded purchase are supported.
+- Borrowed amount is the difference between price and deposit in cents. A cash purchase skips the interest-only period check. A zero deposit and an entirely cash-funded purchase are supported.
 - The selected loan term doubles as the projection horizon. Property appreciation, rent, and ownership costs continue after early loan payoff. Every row represents a full year, even when the loan is repaid midway through that year.
 - **Equity** = property value minus remaining debt.
-- **Annual cost** = recurring ownership costs plus loan interest, with acquisition costs included in year one. Principal repayments purchase equity and are not included in economic costs.
+- **Annual cost** = recurring ownership costs plus loan interest, with acquisition costs included in year one. Principal repayments purchase equity and are excluded from economic costs. Cumulative costs use cumulative interest to avoid adding up rounded annual amounts.
 - **Average monthly cashflow** divides the selected year’s cashflow by 12. Upfront costs are included in year one and can make its average unusually low.
 - **Cashflow** = annual rental income minus annual costs minus principal repayments. Offset-account contributions remain the owner's cash and are not property expenses; a household liquidity budget would need to show those transfers separately.
 - **Net profit** = property appreciation plus cumulative rent minus cumulative economic costs. It excludes sale costs and tax. This is not an annualized investment return.

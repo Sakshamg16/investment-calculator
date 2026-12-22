@@ -133,7 +133,7 @@ test('compound presentation preserves annual, cumulative, and contributed princi
       'Year',
       'Deposits',
       'Accrued Interest',
-      'Total Deposits',
+      'Total Contributions (including initial investment)',
       'Total Accrued Interest',
       'Investment Value',
     ],

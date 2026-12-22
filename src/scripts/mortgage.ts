@@ -29,14 +29,19 @@ function amortize(input: MortgageOptions) {
   const periodsPerYear = repaymentPeriods[repaymentFrequency];
   const rate = interestRate / 100 / periodsPerYear;
   const interestOnlyPeriods = interestOnlyYears(repaymentType) * periodsPerYear;
-  const repaymentPeriodsLeft = loanTerm * periodsPerYear - interestOnlyPeriods;
+  const totalPeriods = loanTerm * periodsPerYear;
+  const repaymentPeriodsLeft = totalPeriods - interestOnlyPeriods;
+  const discountExponent = -repaymentPeriodsLeft * Math.log1p(rate);
   // expm1/log1p avoid cancellation for very small positive interest rates.
   const minimum =
     rate === 0
       ? borrowedAmount / repaymentPeriodsLeft
-      : (borrowedAmount * rate) / -Math.expm1(-repaymentPeriodsLeft * Math.log1p(rate));
+      : (borrowedAmount * rate) / -Math.expm1(discountExponent);
   const scheduledRepayment = Math.max(customMortgageRepayment ?? 0, minimum);
   assertRepresentable(scheduledRepayment);
+  // Subtracting interest from a nearly equal payment loses the first few cents of
+  // principal on long, high-rate loans. Discount the last payment instead.
+  const firstPrincipal = minimum * Math.exp(discountExponent) + (scheduledRepayment - minimum);
   let balance = borrowedAmount;
   let offset = initialOffset;
   let totalInterestPaid = 0;
@@ -52,18 +57,23 @@ function amortize(input: MortgageOptions) {
     for (let period = 1; period <= periodsPerYear && balance > 0; period++) {
       periodsUsed++;
       offset += offsetPerPeriod;
-      const interest = Math.max(0, balance - offset) * rate;
-      const principal =
-        periodsUsed <= interestOnlyPeriods ? 0 : Math.min(balance, scheduledRepayment - interest);
+      const effectiveOffset = Math.min(offset, balance);
+      const interest = (balance - effectiveOffset) * rate;
+      // Every dollar paid off or offset frees up its interest for principal.
+      let principal = 0;
+      if (periodsUsed > interestOnlyPeriods) {
+        const available = firstPrincipal + (totalPrincipalPaid + effectiveOffset) * rate;
+        principal = periodsUsed === totalPeriods ? balance : Math.min(balance, available);
+      }
       annualInterest += interest;
       annualPrincipal += principal;
-      balance -= principal;
+      totalPrincipalPaid += principal;
+      balance = borrowedAmount - totalPrincipalPaid;
       // Clear floating point dust, without dropping an actual outstanding cent.
       if (balance < 1e-7) balance = 0;
       finalRepayment = principal + interest;
     }
     totalInterestPaid += annualInterest;
-    totalPrincipalPaid += annualPrincipal;
     assertRepresentable(totalInterestPaid + totalPrincipalPaid);
     yearlyBreakdown.push({
       year,
@@ -86,6 +96,11 @@ function amortize(input: MortgageOptions) {
     periodsUsed,
     yearlyBreakdown,
   };
+}
+
+// Property projections need the schedule but no comparison loans.
+export function calculateMortgageSchedule(options: MortgageOptions) {
+  return amortize(validated(parseMortgageInputs(options)));
 }
 
 export function calculateMortgageDetails(options: MortgageOptions) {

@@ -18,11 +18,14 @@ import {
 import CalcSlider from '../Inputs/CalcSlider.tsx';
 import PageTitle from '../OtherLayout/PageTitle.tsx';
 import PropertyGrowthFAQData from '../../data/PropertyGrowthFAQData.json';
+import repaymentFaq from '../../data/repaymentFAQData.json';
 import FAQSection from '../FAQ/FAQSection.tsx';
 import CalculatorGrid from '../Calculators/CalculatorGrid.tsx';
 import CalcHeader from '../OtherLayout/CalcHeader.tsx';
 import { assets } from '../../assets/assets.ts';
 import CalcFooter from '../OtherLayout/CalcFooter.tsx';
+
+const propertyFaq = [...PropertyGrowthFAQData, ...repaymentFaq];
 
 function PropertyMain() {
   useEffect(() => {
@@ -36,7 +39,7 @@ function PropertyMain() {
     const inputs = validated(parsePropertyInputs(raw));
     return {
       propertyInputData: inputs,
-      propertyGrowthData: calculatePropertyGrowth(inputs, inputs.customMortgageRepayment),
+      propertyGrowthData: calculatePropertyGrowth(inputs),
     };
   });
   const propertyInputData = propertyData.propertyInputData;
@@ -165,7 +168,7 @@ function PropertyMain() {
         />
         <PropertyProjection propertyData={propertyData} />
         <div className="w-full mt-20">
-          <FAQSection data={PropertyGrowthFAQData} />
+          <FAQSection data={propertyFaq} />
         </div>
         <div className="w-full mt-20">
           <CalculatorGrid calculators={calculators} title="Calculators that might interest you" />

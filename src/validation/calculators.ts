@@ -154,7 +154,7 @@ export function parseMortgageInputs(
         ? null
         : readNumber(raw, errors, 'customMortgageRepayment'),
   };
-  if (data.loanTerm <= interestOnlyYears(data.repaymentType))
+  if (data.borrowedAmount > 0 && data.loanTerm <= interestOnlyYears(data.repaymentType))
     errors.loanTerm = 'Loan term must exceed the interest-only period';
   return { data, errors, valid: Object.keys(errors).length === 0 };
 }
@@ -165,7 +165,9 @@ export function parsePropertyInputs(input: unknown): Validation<PropertyInputs> 
   const propertyPrice = readNumber(raw, errors, 'propertyPrice', { min: 0.01 });
   const deposit = readNumber(raw, errors, 'deposit');
   if (deposit > propertyPrice) errors.deposit = 'Deposit cannot exceed the property price';
-  const mortgage = parseMortgageInputs({ ...raw, borrowedAmount: propertyPrice - deposit }, true);
+  // Subtract in cents so a one-cent debt cannot drift below the loan minimum.
+  const borrowedAmount = (Math.round(propertyPrice * 100) - Math.round(deposit * 100)) / 100;
+  const mortgage = parseMortgageInputs({ ...raw, borrowedAmount }, true);
   Object.assign(errors, mortgage.errors);
   const data = {
     ...mortgage.data,

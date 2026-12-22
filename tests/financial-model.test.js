@@ -384,3 +384,45 @@ test('engines are deterministic and do not mutate caller-owned defaults', () => 
     assertFiniteTree(first);
   }
 });
+
+test('a long high-rate loan still fully amortizes at the contractual minimum', () => {
+  const loan = calculateMortgageDetails({
+    ...mortgageDefaults,
+    borrowedAmount: 500000,
+    repaymentFrequency: 'Weekly',
+    interestRate: 100,
+  });
+  const rate = 1 / 52;
+  const payment = (500000 * rate) / (1 - (1 + rate) ** -1560);
+  assert.equal(loan.periodsUsed, 1560);
+  assert.equal(loan.yearlyBreakdown.at(-1).remainingBalance, 0);
+  assert.equal(loan.totalPrincipalPaid, 500000);
+  near(loan.finalRepayment, payment);
+  near(loan.totalInterestPaid, payment * 1560 - 500000);
+});
+
+test('property uses the saved payment unless a slider override is supplied', () => {
+  const options = { ...propertyDefaults, interestRate: 0, customMortgageRepayment: 20000 };
+  assert.equal(calculatePropertyGrowth(options)[0].remainingBalance, 210000);
+  assert.equal(calculatePropertyGrowth(options, 30000)[0].remainingBalance, 90000);
+  assert.equal(calculatePropertyGrowth(options, null)[0].remainingBalance, 435000);
+  assert.throws(() => calculatePropertyGrowth(options, -1), /Invalid Input/);
+});
+
+test('property cumulative cost uses total interest before annual rounding', () => {
+  for (const row of calculatePropertyGrowth(propertyDefaults)) {
+    assert.equal(row.totalCost, row.totalInterestPaid);
+  }
+});
+
+test('property accepts a one-cent balance and skips interest-only constraints on a cash purchase', () => {
+  const purchase = { ...propertyDefaults, propertyPrice: 100000.01, deposit: 100000 };
+  assert.equal(calculatePropertyGrowth(purchase).at(-1).totalPrincipalPaid, 0.01);
+  const cash = calculatePropertyGrowth({
+    ...purchase,
+    deposit: purchase.propertyPrice,
+    loanTerm: 1,
+    repaymentType: '2 year Interest only',
+  });
+  assert.equal(cash[0].totalInterestPaid, 0);
+});

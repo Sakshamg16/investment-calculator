@@ -1,13 +1,17 @@
 import type { PropertyInputs } from '../types/calculations.ts';
-import { calculateMortgageDetails } from './mortgage.ts';
+import { calculateMortgageSchedule } from './mortgage.ts';
 import { parsePropertyInputs, validated, assertRepresentable } from '../validation/calculators.ts';
 export { calculateMortgageDetails } from './mortgage.ts';
 
-export function calculatePropertyGrowth(input: PropertyInputs, newRepayment: number | null = null) {
+export function calculatePropertyGrowth(input: PropertyInputs, newRepayment?: number | null) {
   const data = validated(parsePropertyInputs(input));
   const mortgage =
     data.borrowedAmount > 0
-      ? calculateMortgageDetails({ ...data, customMortgageRepayment: newRepayment })
+      ? calculateMortgageSchedule({
+          ...data,
+          customMortgageRepayment:
+            newRepayment === undefined ? data.customMortgageRepayment : newRepayment,
+        })
       : null;
   const acquisitionCosts = data.stampDuty + data.solicitorFees + data.lmi;
   const recurringCosts =
@@ -19,7 +23,6 @@ export function calculatePropertyGrowth(input: PropertyInputs, newRepayment: num
     data.landTax;
   const annualRent = data.rentalIncome * 52;
   let propertyValue = data.propertyPrice;
-  let totalCost = 0;
   let totalPrincipalPaid = 0;
   let totalInterestPaid = 0;
   const yearlyData = [];
@@ -32,9 +35,9 @@ export function calculatePropertyGrowth(input: PropertyInputs, newRepayment: num
     const principal = payment?.principalPaid ?? 0;
     const balance = payment?.remainingBalance ?? 0;
     const annualCost = recurringCosts + interest + (year === 1 ? acquisitionCosts : 0);
-    totalCost += annualCost;
     totalPrincipalPaid = payment?.totalPrincipalPaid ?? totalPrincipalPaid;
     totalInterestPaid = payment?.totalInterestPaid ?? totalInterestPaid;
+    const totalCost = acquisitionCosts + year * recurringCosts + totalInterestPaid;
     propertyValue *= 1 + data.propertyAppreciation / 100;
     const equity = propertyValue - balance;
     // Principal reduces cash available but buys equity: it is not an expense.

@@ -25,6 +25,6 @@
   },
   {
     "question": "How is compound interest calculated?",
-    "answer": "Compound interest is calculated using this formula:\n\nA = P (1 + r/n)^(n*t)\n\nWhere:\n\n- A = Total amount after interest\n- P = Principal (initial amount)\n- r = Annual interest rate (in decimal form)\n- n = Number of compounding periods per year\n- t = Number of years\n\nIf you invest $5,000 in a savings account at 6% interest, compounded monthly for 2 years:\nP = $5,000, r = 0.06, n = 12, t = 2\nA = 5,000 × (1 + 0.06/12)^(12×2) = $5,632.98\n\nAfter 2 years, you’d have $5,632.98, earning $632.98 in interest."
+    "answer": "Compound interest is calculated using this formula:\n\nA = P (1 + r/n)^(n*t)\n\nWhere:\n\n- A = Total amount after interest\n- P = Principal (initial amount)\n- r = Annual interest rate (in decimal form)\n- n = Number of compounding periods per year\n- t = Number of years\n\nIf you invest $5,000 in a savings account at 6% interest, compounded monthly for 2 years:\nP = $5,000, r = 0.06, n = 12, t = 2\nA = 5,000 × (1 + 0.06/12)^(12×2) = $5,635.80\n\nAfter 2 years, you’d have $5,635.80, earning $635.80 in interest."
   }
 ]

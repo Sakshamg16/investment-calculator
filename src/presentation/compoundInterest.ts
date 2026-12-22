@@ -6,7 +6,7 @@ export function convertToTableFormat(result: CompoundResult): TableData {
     'Year',
     'Deposits',
     'Accrued Interest',
-    'Total Deposits',
+    'Total Contributions (including initial investment)',
     'Total Accrued Interest',
     'Investment Value',
   ];
