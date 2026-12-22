@@ -13,7 +13,7 @@ npm run check
 npm run test:e2e
 ```
 
-On Linux, use `npx playwright install --with-deps chromium`. The check command runs formatting, lint, type checks, unit coverage, and a production build. Browser tests start their own preview server on port 4173.
+On Linux, use `npx playwright install --with-deps chromium`. The check command runs formatting, lint, type checks, unit coverage, and a production build. Browser tests start a fresh preview server on port 4173. If that port is busy, set `PREVIEW_PORT` to a free port before running the tests.
 
 Useful focused commands:
 
@@ -47,7 +47,7 @@ This is not a whole-app coverage score. React components and hooks are checked t
 
 ## CI and debugging
 
-CI runs the same commands after a clean install. Browser tests use local assets, stub the Analytics loader, and fail on unexpected browser errors. A focused responsive check verifies that resizing preserves input focus and caret position, and that narrow layouts contain large results, validation messages, and scrollable tables. A compact security check verifies the production policy, response headers, the existing Analytics configuration, absence of other third-party requests, and removal of footer feedback text. CI also rejects high or critical dependency advisories. A single retry helps diagnose failures; a retry-only pass still fails CI so flaky tests remain visible.
+CI runs the same commands after a clean install. Browser tests use local assets and fail on unexpected browser errors. A focused responsive check verifies that resizing preserves input focus and caret position, and that narrow layouts contain large results, validation messages, and scrollable tables. A compact security check verifies the production policy, response headers, absence of inline scripts and third-party requests, and removal of footer feedback text. CI also rejects high or critical dependency advisories. A single retry helps diagnose failures; a retry-only pass still fails CI so flaky tests remain visible.
 
 Failures retain screenshots and traces in `test-results/`, and CI uploads them with its HTML report. Inspect a trace with:
 

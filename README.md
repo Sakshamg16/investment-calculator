@@ -78,7 +78,7 @@ Run a single project while developing:
 npm run test:e2e -- --project=desktop
 ```
 
-Browser tests stub the Google Analytics loader to keep test traffic out of reports. App code, styles, and fonts are served locally. Accessibility checks cover selected WCAG A rules and keyboard interactions; they are not a complete accessibility audit. Failures retain screenshots and traces in `test-results/`.
+App code, styles, and fonts are served locally. Accessibility checks cover selected WCAG A rules and keyboard interactions; they are not a complete accessibility audit. Failures retain screenshots and traces in `test-results/`.
 
 [GitHub Actions](.github/workflows/ci.yml) runs `npm ci`, a dependency security audit, the complete check command, and all browser projects on pushes to `main` and pull requests. Failed runs upload browser reports and traces.
 
@@ -118,7 +118,7 @@ The default build assumes the site is served at the domain root. A subdirectory 
 
 ### Security and privacy
 
-Financial calculations run locally. Choosing **Save baseline** stores the applied inputs in this browser. The existing Google Analytics tag remains in `index.html`; it can collect page/interaction metadata and set analytics cookies. Replace its measurement ID for your own deployment. There is no application storage API or third-party font request. Roboto Mono is bundled locally under its [SIL Open Font License](public/roboto-mono-license.txt).
+Financial calculations run locally. Choosing **Save baseline** stores the applied inputs in this browser. No tracking script is included. There is no application storage API or third-party font request. Roboto Mono is bundled locally under its [SIL Open Font License](public/roboto-mono-license.txt).
 
 Production builds include a content security policy and generate `dist/_headers` for Netlify and Cloudflare Pages. Other hosts need equivalent response headers, particularly the framing restrictions that cannot be set through HTML. Hashed assets can be cached for a year; keep `index.html` revalidated so users receive new releases. See [security and deployment notes](docs/SECURITY.md) for the policy, verification, and limits.
 
